@@ -2,7 +2,7 @@
 
 This document defines what the LLM sees on each call, how large results are opened step by step, and how a session remembers earlier turns without resending them.
 
-> **Status: Design.** None of this is implemented, and no model has run. Token budgets are starting values. It replaces the [context package](04-generation-architecture.md#context-package) and the `messages` field in the [agent state](04-generation-architecture.md#state).
+> **Status: Stage 1 is built.** Cards, the budget, in-memory results, `expand`, and the context report are in `src/depgraph/agent`. Stage 2 and the `insufficient` response from `compose` are still design. Results last for one run. Token budgets are starting values. It replaces the [context package](04-generation-architecture.md#context-package) and the `messages` field in the [agent state](04-generation-architecture.md#state).
 
 ## Design rules
 
@@ -136,7 +136,7 @@ A card is one `derived` evidence item that covers a copy, advisory, simulation, 
 - Citations still resolve to file pointers through `derived_from`.
 - Full evidence stays in the result store and the full report.
 
-Q1 should need about 1,000 tokens of cards. That figure is **Not yet tested**.
+**Measured:** Q1's whole prompt is about 900 tokens by estimate and 1,153 by Ollama's count, against about 45,900 tokens of full results.
 
 ## Token budget
 
@@ -164,7 +164,7 @@ When the prompt is too large, code drops content in this order:
 
 Findings, limits, and warnings are never dropped. If the prompt still does not fit, the LLM is skipped, and `template_explain` answers with a warning.
 
-Ollama may truncate oversized prompts without an error (**Not yet tested**). The builder therefore checks size before each call, and the trace compares that estimate with Ollama's reported prompt count.
+Ollama may truncate oversized prompts without an error (**Not yet tested**). The builder therefore checks size before each call, and the trace records Ollama's reported prompt count. **Measured:** the estimate ran up to about 28% low on 6 prompts, which the safety margin covers.
 
 ## Handling large results
 

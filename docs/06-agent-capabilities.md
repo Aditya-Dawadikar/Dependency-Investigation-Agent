@@ -2,7 +2,7 @@
 
 This document lists what the agent can answer from the current knowledge graph, and maps each question to the query that should run underneath.
 
-> **Status:** The tools exist in `src/depgraph/tools/investigation.py`, and the queries in `src/depgraph/graph/repository.py`. Those queries add some evidence fields to the ones shown here. The agent is not built. The listed results were measured on the NodeGoat graph on 2026-10-31.
+> **Status:** The tools exist in `src/depgraph/tools/investigation.py`, and the queries in `src/depgraph/graph/repository.py`. Those queries add some evidence fields to the ones shown here. The agent is built, and its rule plans cover the assessment scenarios. Other questions go to the LLM planner, so they need a model with tool support. The listed results were measured on the NodeGoat graph on 2026-10-31.
 
 ## How to read this document
 

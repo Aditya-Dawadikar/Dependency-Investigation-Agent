@@ -4,10 +4,17 @@
     "title": "Override O1: top-level Lodash to 4.17.21",
     "priority": "P1",
     "assessment_scope": true,
-    "layer": ["L1"],
-    "modes": ["tool"],
+    "layer": [
+      "L1"
+    ],
+    "modes": [
+      "tool"
+    ],
     "category": "override",
-    "capabilities": ["C10", "C11"],
+    "capabilities": [
+      "C10",
+      "C11"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "overrides": {
@@ -45,10 +52,17 @@
       ],
       "added": [],
       "unchanged": 9,
-      "range_conflicts": ["node_modules/cypress"]
+      "range_conflicts": [
+        "node_modules/cypress"
+      ]
     },
-    "required_statements": ["Exact table values."],
-    "forbidden_claims": ["The override changes the graph.", "The package manager was run."],
+    "required_statements": [
+      "Exact table values."
+    ],
+    "forbidden_claims": [
+      "The override changes the graph.",
+      "The package manager was run."
+    ],
     "expected_answer_mode": [],
     "postconditions": {
       "graph_fingerprint_unchanged": true
@@ -65,10 +79,20 @@
     "title": "Override leaves the base findings and fingerprint unchanged",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "override",
-    "capabilities": ["C2", "C4", "C5", "C10"],
+    "capabilities": [
+      "C2",
+      "C4",
+      "C5",
+      "C10"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "action": "Run O1, then rerun CORE-001."
@@ -93,7 +117,11 @@
         "tool": "list_instances",
         "arguments": {
           "snapshot": "$snapshot",
-          "names": ["lodash", "marked", "underscore"]
+          "names": [
+            "lodash",
+            "marked",
+            "underscore"
+          ]
         },
         "min_calls": 1,
         "max_calls": 1
@@ -252,9 +280,18 @@
     ],
     "ordering_mode": "partial",
     "must_precede": [
-      ["simulate_override", "find_findings"],
-      ["find_findings", "get_dependency_paths"],
-      ["find_findings", "get_direct_parents"]
+      [
+        "simulate_override",
+        "find_findings"
+      ],
+      [
+        "find_findings",
+        "get_dependency_paths"
+      ],
+      [
+        "find_findings",
+        "get_direct_parents"
+      ]
     ],
     "may_run_in_parallel": [],
     "max_tool_calls": 17,
@@ -268,8 +305,12 @@
       "Base result unchanged.",
       "Fingerprint unchanged."
     ],
-    "forbidden_claims": ["The simulated override changed the graph."],
-    "expected_answer_mode": ["template"],
+    "forbidden_claims": [
+      "The simulated override changed the graph."
+    ],
+    "expected_answer_mode": [
+      "template"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },

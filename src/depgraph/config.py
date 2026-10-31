@@ -19,10 +19,20 @@ def _read_env_file(path: Path) -> dict[str, str]:
 
 @dataclass(frozen=True)
 class Settings:
-    """Connection settings for Neo4j."""
+    """Connection settings for Neo4j, and limits for the agent."""
     neo4j_uri: str
     neo4j_user: str
     neo4j_password: str
+    llm_provider: str = "none"
+    llm_model: str = ""
+    ollama_url: str = "http://127.0.0.1:11434"
+    llm_timeout_seconds: int = 120
+    llm_seed: int = 42
+    llm_context: int = 8192
+    max_tool_rounds: int = 4
+    max_tool_calls: int = 12
+    max_repair_attempts: int = 1
+    default_snapshot: str | None = None
 
 
 def load_settings(env_file: Path = Path(".env")) -> Settings:
@@ -39,4 +49,14 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         neo4j_uri=values.get("NEO4J_URI", "bolt://127.0.0.1:7687"),
         neo4j_user=values.get("NEO4J_USER", "neo4j"),
         neo4j_password=password,
+        llm_provider=values.get("LLM_PROVIDER", "none"),
+        llm_model=values.get("LLM_MODEL", ""),
+        ollama_url=values.get("OLLAMA_URL", "http://127.0.0.1:11434"),
+        llm_timeout_seconds=int(values.get("LLM_TIMEOUT_SECONDS", 120)),
+        llm_seed=int(values.get("LLM_SEED", 42)),
+        llm_context=int(values.get("LLM_CONTEXT", 8192)),
+        max_tool_rounds=int(values.get("MAX_TOOL_ROUNDS", 4)),
+        max_tool_calls=int(values.get("MAX_TOOL_CALLS", 12)),
+        max_repair_attempts=int(values.get("MAX_REPAIR_ATTEMPTS", 1)),
+        default_snapshot=values.get("DEFAULT_SNAPSHOT") or None,
     )

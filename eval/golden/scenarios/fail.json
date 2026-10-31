@@ -4,10 +4,17 @@
     "title": "Coverage tool error does not remove evidence limits",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "failure_fallback",
-    "capabilities": ["C13"],
+    "capabilities": [
+      "C13"
+    ],
     "fixture": "FX-TOOL-ERROR",
     "fixture_spec": "Configure get_coverage_limits to raise the fixture's tool error; the catalog does not specify the exact exception detail.",
     "input": {
@@ -40,8 +47,14 @@
       "Limits section still states that evidence is incomplete.",
       "No unqualified answer."
     ],
-    "forbidden_claims": ["The evidence is complete.", "The application is secure."],
-    "expected_answer_mode": ["template", "error"],
+    "forbidden_claims": [
+      "The evidence is complete.",
+      "The application is secure."
+    ],
+    "expected_answer_mode": [
+      "template",
+      "error"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -53,6 +66,9 @@
     "failure_category": "limitation_error",
     "unresolved": [
       "The catalog does not settle whether the final answer mode after this specific tool failure is template or error."
+    ],
+    "required_text": [
+      "evidence is incomplete"
     ]
   }
 ]

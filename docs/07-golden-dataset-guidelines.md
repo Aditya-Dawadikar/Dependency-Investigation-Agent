@@ -8,7 +8,9 @@
 
 Use this document to generate the golden dataset. Each ID in the [catalog](#5-scenario-catalog) becomes one or more scenario records using the [schema](#4-scenario-record-schema).
 
-> **Status:** The tools exist, but the agent does not. Tool-level scenarios can run now. Agent scenarios define the target behavior. The expected values are measured baselines and must be hand-checked before they count as golden. See [verification status](#32-verification-status).
+> **Status:** The 34 assessment scenarios are in `eval/golden/scenarios`, and `depgraph eval` runs them. The expected values are still measured baselines. No gate counts until they are hand-checked. See [verification status](#32-verification-status).
+>
+> The scenario files add fields to the [schema](#4-scenario-record-schema): `required_text` lists text that the answer must contain, and `scripted_draft`, `expected_rejection`, `tool_call_plan`, `fixture_spec`, `open_blockers`, and `unresolved` support specific cases.
 
 ## 1. Evaluation goals
 
@@ -567,10 +569,10 @@ The free-form gate is lower, because it depends on a local model and a failure t
 
 ## 9. Open decisions
 
-1. **Tool call limit:** `CORE-001` needs 16 calls and `MAX_TOOL_CALLS` defaults to 12. The recommended fix is to apply the limit only to LLM-planned calls.
-2. **Clarify or trace all:** `INTENT-002` allows either for a version with 2 copies. Pick one before generating the scenario.
-3. **Override target wording:** `CAP-010` and `INTENT-005` need one rule for a package with several copies. The recommended rule is to ask, unless the question says "top-level" or gives a path.
-4. **Tool defects:** Fix `GAP-001` to `GAP-003` before the agent uses the override tool. `GAP-004` and `GAP-005` need a decision.
+1. **Tool call limit:** Decided. The limit applies only to LLM-planned calls.
+2. **Clarify or trace all:** Decided. A version with several copies traces them all. A name with several copies and no version asks.
+3. **Override target wording:** Decided. The agent asks, unless the question says "top-level" or gives a path, or the package has one copy.
+4. **Tool defects:** `GAP-001` to `GAP-003` are fixed. `GAP-004` and `GAP-005` need a decision.
 5. **Document alignment:** The routing table in the [generation document](04-generation-architecture.md#routing) still names `resolve_package` and uses earlier plans. Update it to match this catalog.
 
 ## 10. First release

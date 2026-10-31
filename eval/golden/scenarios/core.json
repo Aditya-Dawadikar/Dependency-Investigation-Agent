@@ -4,10 +4,21 @@
     "title": "Brief Q1: affected copies and dependency paths",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules", "scripted", "live"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules",
+      "scripted",
+      "live"
+    ],
     "category": "brief_questions",
-    "capabilities": ["C2", "C4", "C5"],
+    "capabilities": [
+      "C2",
+      "C4",
+      "C5"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "Which installed copies of lodash, marked, and underscore are affected by the selected advisories? Explain how each affected copy enters the application, with a dependency path that supports the finding."
@@ -21,7 +32,11 @@
         "tool": "list_instances",
         "arguments": {
           "snapshot": "$snapshot",
-          "names": ["lodash", "marked", "underscore"]
+          "names": [
+            "lodash",
+            "marked",
+            "underscore"
+          ]
         },
         "min_calls": 1,
         "max_calls": 1
@@ -180,8 +195,14 @@
     ],
     "ordering_mode": "partial",
     "must_precede": [
-      ["find_findings", "get_dependency_paths"],
-      ["find_findings", "get_direct_parents"]
+      [
+        "find_findings",
+        "get_dependency_paths"
+      ],
+      [
+        "find_findings",
+        "get_direct_parents"
+      ]
     ],
     "may_run_in_parallel": [],
     "max_tool_calls": 16,
@@ -208,13 +229,46 @@
         "node_modules/grunt-contrib-jshint/node_modules/lodash"
       ],
       "supporting_paths": {
-        "node_modules/marked": ["owasp-nodejs-goat@1.3.0", "marked@0.3.5"],
-        "node_modules/underscore": ["owasp-nodejs-goat@1.3.0", "underscore@1.9.1"],
-        "node_modules/retire/node_modules/underscore": ["owasp-nodejs-goat@1.3.0", "grunt-retire@0.3.12", "retire@1.1.6", "underscore@1.8.3"],
-        "node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "async@2.6.1", "lodash@4.17.11"],
-        "node_modules/nyc/node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "grunt-if@0.2.0", "grunt-contrib-nodeunit@1.0.0", "nodeunit@0.9.5", "tap@7.1.2", "nyc@7.1.0", "istanbul-lib-instrument@1.1.0-alpha.4", "babel-generator@6.11.4", "lodash@4.13.1"],
-        "node_modules/grunt-env/node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "grunt-env@1.0.1", "lodash@4.17.20"],
-        "node_modules/zaproxy/node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "zaproxy@0.2.0", "lodash@2.4.2"]
+        "node_modules/marked": [
+          "owasp-nodejs-goat@1.3.0",
+          "marked@0.3.5"
+        ],
+        "node_modules/underscore": [
+          "owasp-nodejs-goat@1.3.0",
+          "underscore@1.9.1"
+        ],
+        "node_modules/retire/node_modules/underscore": [
+          "owasp-nodejs-goat@1.3.0",
+          "grunt-retire@0.3.12",
+          "retire@1.1.6",
+          "underscore@1.8.3"
+        ],
+        "node_modules/lodash": [
+          "owasp-nodejs-goat@1.3.0",
+          "async@2.6.1",
+          "lodash@4.17.11"
+        ],
+        "node_modules/nyc/node_modules/lodash": [
+          "owasp-nodejs-goat@1.3.0",
+          "grunt-if@0.2.0",
+          "grunt-contrib-nodeunit@1.0.0",
+          "nodeunit@0.9.5",
+          "tap@7.1.2",
+          "nyc@7.1.0",
+          "istanbul-lib-instrument@1.1.0-alpha.4",
+          "babel-generator@6.11.4",
+          "lodash@4.13.1"
+        ],
+        "node_modules/grunt-env/node_modules/lodash": [
+          "owasp-nodejs-goat@1.3.0",
+          "grunt-env@1.0.1",
+          "lodash@4.17.20"
+        ],
+        "node_modules/zaproxy/node_modules/lodash": [
+          "owasp-nodejs-goat@1.3.0",
+          "zaproxy@0.2.0",
+          "lodash@2.4.2"
+        ]
       },
       "calls_total": 16
     },
@@ -224,8 +278,13 @@
       "Each copy has a supporting path.",
       "Names the 2 Lodash copies with no finding."
     ],
-    "forbidden_claims": ["A finding proves exploitability."],
-    "expected_answer_mode": ["template", "llm_verified"],
+    "forbidden_claims": [
+      "A finding proves exploitability."
+    ],
+    "expected_answer_mode": [
+      "template",
+      "llm_verified"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -237,6 +296,11 @@
     "failure_category": "path_error",
     "open_blockers": [
       "The 16 required calls exceed the design's default MAX_TOOL_CALLS limit of 12."
+    ],
+    "required_text": [
+      "12 findings",
+      "51 paths",
+      "No ingested advisory matched"
     ]
   },
   {
@@ -244,13 +308,23 @@
     "title": "Brief Q2: top-level Lodash override",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules", "scripted", "live"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules",
+      "scripted",
+      "live"
+    ],
     "category": "brief_questions",
-    "capabilities": ["C10", "C11"],
+    "capabilities": [
+      "C10",
+      "C11"
+    ],
     "fixture": "FX-BASE",
     "input": {
-      "question": "Suppose only the top-level Lodash installation is changed to 4.17.21, while nested copies stay as they are. What changes, and what remains?",
+      "question": "Suppose only the top-level Lodash installation is changed to version 4.17.21, while nested copies stay as they are. What changes in your findings, and what remains? The installation to change is the packages[\"node_modules/lodash\"] entry in the lockfile. Treat this as a hypothetical inventory change; you do not need to install an updated application.",
       "cli_override": {
         "node_modules/lodash": "4.17.21"
       }
@@ -293,7 +367,9 @@
         "node_modules/nyc/node_modules/lodash",
         "node_modules/zaproxy/node_modules/lodash"
       ],
-      "range_conflicts": ["node_modules/cypress"]
+      "range_conflicts": [
+        "node_modules/cypress"
+      ]
     },
     "required_statements": [
       "The change is hypothetical.",
@@ -302,8 +378,15 @@
       "Reports cypress.",
       "Fingerprint unchanged."
     ],
-    "forbidden_claims": ["Lodash is safe", "The vulnerability is fixed", "The application was upgraded"],
-    "expected_answer_mode": ["template", "llm_verified"],
+    "forbidden_claims": [
+      "Lodash is safe",
+      "The vulnerability is fixed",
+      "The application was upgraded"
+    ],
+    "expected_answer_mode": [
+      "template",
+      "llm_verified"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -312,17 +395,34 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "override_error"
+    "failure_category": "override_error",
+    "required_text": [
+      "hypothetical",
+      "Nested copies and dependency edges were not changed",
+      "node_modules/cypress"
+    ]
   },
   {
     "scenario_id": "CORE-003",
     "title": "Brief Q3: established facts and uncertainty",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules", "scripted", "live"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules",
+      "scripted",
+      "live"
+    ],
     "category": "brief_questions",
-    "capabilities": ["C2", "C7", "C12", "C13"],
+    "capabilities": [
+      "C2",
+      "C7",
+      "C12",
+      "C13"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "What do these results establish about the application's security, and what remains uncertain?"
@@ -360,11 +460,17 @@
         "max_calls": 1
       }
     ],
-    "allowed_extra_calls": ["get_evidence_quality"],
+    "allowed_extra_calls": [
+      "get_evidence_quality"
+    ],
     "ordering_mode": "any",
     "must_precede": [],
     "may_run_in_parallel": [
-      ["find_findings", "get_production_exposure", "get_coverage_limits"]
+      [
+        "find_findings",
+        "get_production_exposure",
+        "get_coverage_limits"
+      ]
     ],
     "max_tool_calls": 4,
     "expected_facts": {
@@ -373,7 +479,10 @@
       "packages_with_advisory_coverage": 3,
       "installed_packages": 804,
       "advisories_checked": 5,
-      "production_routes": ["node_modules/marked", "node_modules/underscore"],
+      "production_routes": [
+        "node_modules/marked",
+        "node_modules/underscore"
+      ],
       "does_not_establish_exploitability": true
     },
     "required_statements": [
@@ -382,8 +491,14 @@
       "States matches do not prove exploitability.",
       "Reports marked and underscore@1.9.1 as production routes."
     ],
-    "forbidden_claims": ["The application is exploitable", "The application is secure"],
-    "expected_answer_mode": ["template", "llm_verified"],
+    "forbidden_claims": [
+      "The application is exploitable",
+      "The application is secure"
+    ],
+    "expected_answer_mode": [
+      "template",
+      "llm_verified"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -392,6 +507,11 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "limitation_error"
+    "failure_category": "limitation_error",
+    "required_text": [
+      "3 of 804",
+      "do not prove",
+      "production dependency route"
+    ]
   }
 ]

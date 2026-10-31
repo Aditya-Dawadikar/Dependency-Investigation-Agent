@@ -3,3 +3,5 @@ agentic-knowledge-graph-assessment_BRIEF.docx
 .env
 .venv/
 __pycache__/
+runs/
+eval/results/

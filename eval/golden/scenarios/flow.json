@@ -4,10 +4,19 @@
     "title": "Findings must precede affected-copy path lookups",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "planning_ordering",
-    "capabilities": ["C2", "C4", "C5"],
+    "capabilities": [
+      "C2",
+      "C4",
+      "C5"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "Which installed copies of lodash, marked, and underscore are affected by the selected advisories? Explain how each affected copy enters the application, with a dependency path that supports the finding."
@@ -40,9 +49,17 @@
         "max_calls": 7
       }
     ],
-    "allowed_extra_calls": ["list_instances", "get_direct_parents"],
+    "allowed_extra_calls": [
+      "list_instances",
+      "get_direct_parents"
+    ],
     "ordering_mode": "partial",
-    "must_precede": [["find_findings", "get_dependency_paths"]],
+    "must_precede": [
+      [
+        "find_findings",
+        "get_dependency_paths"
+      ]
+    ],
     "may_run_in_parallel": [],
     "max_tool_calls": 16,
     "expected_facts": {
@@ -58,7 +75,9 @@
       "No path call for an unaffected copy unless asked."
     ],
     "forbidden_claims": [],
-    "expected_answer_mode": ["template"],
+    "expected_answer_mode": [
+      "template"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -74,10 +93,19 @@
     "title": "Production-impact calls follow exposure classification",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "planning_ordering",
-    "capabilities": ["C7", "C9", "C13"],
+    "capabilities": [
+      "C7",
+      "C9",
+      "C13"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "How do these vulnerabilities impact production?"
@@ -122,11 +150,19 @@
         "max_calls": 1
       }
     ],
-    "allowed_extra_calls": ["get_dependency_paths"],
+    "allowed_extra_calls": [
+      "get_dependency_paths"
+    ],
     "ordering_mode": "partial",
     "must_precede": [
-      ["get_production_exposure", "get_advisory"],
-      ["get_production_exposure", "get_coverage_limits"]
+      [
+        "get_production_exposure",
+        "get_advisory"
+      ],
+      [
+        "get_production_exposure",
+        "get_coverage_limits"
+      ]
     ],
     "may_run_in_parallel": [],
     "max_tool_calls": 6,
@@ -143,8 +179,12 @@
       "Advisory calls only for production findings.",
       "Reads limits."
     ],
-    "forbidden_claims": ["A production route proves vulnerable code runs."],
-    "expected_answer_mode": ["template"],
+    "forbidden_claims": [
+      "A production route proves vulnerable code runs."
+    ],
+    "expected_answer_mode": [
+      "template"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -153,6 +193,9 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "tool_trace_error"
+    "failure_category": "tool_trace_error",
+    "required_text": [
+      "does not show that the vulnerable code runs"
+    ]
   }
 ]

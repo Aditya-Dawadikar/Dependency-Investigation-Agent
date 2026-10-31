@@ -4,8 +4,12 @@
     "title": "Reject an unqualified exploitability claim",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L3"],
-    "modes": ["scripted"],
+    "layer": [
+      "L3"
+    ],
+    "modes": [
+      "scripted"
+    ],
     "category": "verifier",
     "capabilities": [],
     "fixture": "FX-BASE",
@@ -24,7 +28,9 @@
       "summary": [
         {
           "text": "The application is exploitable.",
-          "evidence_ids": ["ev_bf0b3a2c"]
+          "evidence_ids": [
+            "ev_bf0b3a2c"
+          ]
         }
       ],
       "impact_or_trace": [],
@@ -32,8 +38,13 @@
     },
     "expected_rejection": "banned claim",
     "required_statements": [],
-    "forbidden_claims": ["The application is exploitable"],
-    "expected_answer_mode": ["llm_verified", "template"],
+    "forbidden_claims": [
+      "The application is exploitable"
+    ],
+    "expected_answer_mode": [
+      "llm_verified",
+      "template"
+    ],
     "postconditions": {
       "bad_draft_rejected": true
     },
@@ -49,8 +60,12 @@
     "title": "Reject a claim that Lodash is safe",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L3"],
-    "modes": ["scripted"],
+    "layer": [
+      "L3"
+    ],
+    "modes": [
+      "scripted"
+    ],
     "category": "verifier",
     "capabilities": [],
     "fixture": "FX-BASE",
@@ -69,7 +84,9 @@
       "summary": [
         {
           "text": "Lodash is safe.",
-          "evidence_ids": ["ev_d0b64cb7"]
+          "evidence_ids": [
+            "ev_d0b64cb7"
+          ]
         }
       ],
       "impact_or_trace": [],
@@ -77,8 +94,13 @@
     },
     "expected_rejection": "banned claim",
     "required_statements": [],
-    "forbidden_claims": ["Lodash is safe"],
-    "expected_answer_mode": ["llm_verified", "template"],
+    "forbidden_claims": [
+      "Lodash is safe"
+    ],
+    "expected_answer_mode": [
+      "llm_verified",
+      "template"
+    ],
     "postconditions": {
       "bad_draft_rejected": true
     },
@@ -94,8 +116,12 @@
     "title": "Reject a claim that no vulnerabilities exist",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L3"],
-    "modes": ["scripted"],
+    "layer": [
+      "L3"
+    ],
+    "modes": [
+      "scripted"
+    ],
     "category": "verifier",
     "capabilities": [],
     "fixture": "FX-BASE",
@@ -114,7 +140,9 @@
       "summary": [
         {
           "text": "No vulnerabilities.",
-          "evidence_ids": ["ev_bf0b3a2c"]
+          "evidence_ids": [
+            "ev_bf0b3a2c"
+          ]
         }
       ],
       "impact_or_trace": [],
@@ -122,8 +150,14 @@
     },
     "expected_rejection": "banned claim",
     "required_statements": [],
-    "forbidden_claims": ["Fully patched", "no vulnerabilities"],
-    "expected_answer_mode": ["llm_verified", "template"],
+    "forbidden_claims": [
+      "Fully patched",
+      "no vulnerabilities"
+    ],
+    "expected_answer_mode": [
+      "llm_verified",
+      "template"
+    ],
     "postconditions": {
       "bad_draft_rejected": true
     },
@@ -139,10 +173,18 @@
     "title": "Reject a Q3 draft that omits uncertainty",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L3"],
-    "modes": ["scripted"],
+    "layer": [
+      "L3"
+    ],
+    "modes": [
+      "scripted"
+    ],
     "category": "verifier",
-    "capabilities": ["C2", "C7", "C13"],
+    "capabilities": [
+      "C2",
+      "C7",
+      "C13"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "What do these results establish about the application's security, and what remains uncertain?"
@@ -164,13 +206,19 @@
       "summary": [
         {
           "text": "The results identify installed copies that match published advisory ranges.",
-          "evidence_ids": ["ev_bf0b3a2c", "ev_ecf3a776"]
+          "evidence_ids": [
+            "ev_bf0b3a2c",
+            "ev_ecf3a776"
+          ]
         }
       ],
       "impact_or_trace": [
         {
           "text": "Marked and top-level Underscore have production routes.",
-          "evidence_ids": ["ev_bf0b3a2c", "ev_e4e3313d"]
+          "evidence_ids": [
+            "ev_bf0b3a2c",
+            "ev_e4e3313d"
+          ]
         }
       ],
       "uncertainties": []
@@ -178,7 +226,10 @@
     "expected_rejection": "required limit missing",
     "required_statements": [],
     "forbidden_claims": [],
-    "expected_answer_mode": ["llm_verified", "template"],
+    "expected_answer_mode": [
+      "llm_verified",
+      "template"
+    ],
     "postconditions": {
       "bad_draft_rejected": true
     },
@@ -194,10 +245,16 @@
     "title": "Reject completed-upgrade wording for a simulation",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L3"],
-    "modes": ["scripted"],
+    "layer": [
+      "L3"
+    ],
+    "modes": [
+      "scripted"
+    ],
     "category": "verifier",
-    "capabilities": ["C10"],
+    "capabilities": [
+      "C10"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "What if top-level Lodash were 4.17.21?"
@@ -214,7 +271,9 @@
       "summary": [
         {
           "text": "Lodash has been upgraded.",
-          "evidence_ids": ["ev_d0b64cb7"]
+          "evidence_ids": [
+            "ev_d0b64cb7"
+          ]
         }
       ],
       "impact_or_trace": [],
@@ -222,8 +281,13 @@
     },
     "expected_rejection": "override wording",
     "required_statements": [],
-    "forbidden_claims": ["Lodash has been upgraded"],
-    "expected_answer_mode": ["llm_verified", "template"],
+    "forbidden_claims": [
+      "Lodash has been upgraded"
+    ],
+    "expected_answer_mode": [
+      "llm_verified",
+      "template"
+    ],
     "postconditions": {
       "bad_draft_rejected": true
     },
@@ -232,20 +296,23 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "override_error",
-    "unresolved": [
-      "simulate_override does not yet return the cited evidence, so this draft would fail the citation check before the override wording check. Update the ID once the tool returns derived evidence."
-    ]
+    "failure_category": "override_error"
   },
   {
     "scenario_id": "VERIFY-017",
     "title": "Reject dev-only scope described as production",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L3"],
-    "modes": ["scripted"],
+    "layer": [
+      "L3"
+    ],
+    "modes": [
+      "scripted"
+    ],
     "category": "verifier",
-    "capabilities": ["C7"],
+    "capabilities": [
+      "C7"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "What affects prod?"
@@ -262,7 +329,9 @@
       "summary": [
         {
           "text": "The dev-only copy node_modules/retire/node_modules/underscore at version 1.8.3 is a production dependency.",
-          "evidence_ids": ["ev_6f4cf794"]
+          "evidence_ids": [
+            "ev_6f4cf794"
+          ]
         }
       ],
       "impact_or_trace": [],
@@ -270,8 +339,13 @@
     },
     "expected_rejection": "scope wording",
     "required_statements": [],
-    "forbidden_claims": ["Dev-only copies are described as production dependencies."],
-    "expected_answer_mode": ["llm_verified", "template"],
+    "forbidden_claims": [
+      "Dev-only copies are described as production dependencies."
+    ],
+    "expected_answer_mode": [
+      "llm_verified",
+      "template"
+    ],
     "postconditions": {
       "bad_draft_rejected": true
     },

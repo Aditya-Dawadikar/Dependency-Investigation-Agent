@@ -2,7 +2,14 @@
 
 Generation turns tool results into an answer. It uses a LangGraph state machine in which the LLM selects tools for open-ended questions and writes the explanation. Rule-based code supplies every fact and checks the final text.
 
-> **Status:** Nothing in this document has been run. Ollama is not installed, and no model has been tested.
+> **Status:** Implemented in `src/depgraph/agent`, with the differences below. Rule mode, scripted models, and `compose` on `deepseek-r1:8b` have run. Free-form planning has only run on scripted models. The model is not selected.
+>
+> Differences from this document:
+>
+> - `fixed_plan` and `llm_plan` run their own tools, so there is no `execute_tools` node, and `handle_error` is part of `template_explain`.
+> - A plan can ask a clarifying question, which ends the run with `answer_mode` set to `clarify`.
+> - The [golden catalog](07-golden-dataset-guidelines.md#5-scenario-catalog) sets the rule plans, not the routing table below.
+> - The verifier adds the checks in [limits found in live runs](#limits-found-in-live-runs).
 
 ## Design goals
 
@@ -350,6 +357,22 @@ Mitigations:
 - Citations let a reader check each sentence.
 - Evaluation measures errors across a question set.
 - Model explanations are labelled as such in the output.
+
+### Limits found in live runs
+
+On 2026-10-31, `deepseek-r1:8b` passed the first verifier on 18 of 18 live runs while writing false text. It said that all copies but one Underscore copy were dev-only, named a weakness that was in no evidence, and dropped every Lodash copy from Q1. The tables stayed correct, because code renders them.
+
+These checks were added, with the model's sentences as regression tests:
+
+| Check | Rule |
+|---|---|
+| Weakness grounding | A named weakness must be in the cited evidence, the facts, or the advisory text |
+| Package scope | Scope wording must match the copy's evidence, and a sentence that compares scopes must name exact copies |
+| Copy omitted | Q1 must cite each affected copy, and production impact each production copy |
+| Label in text | Evidence labels appear only in `evidence_ids` |
+| Vulnerable | "Is vulnerable" is a banned claim |
+
+With these checks, the same model produced 9 verified answers and 9 template fallbacks in 18 runs. Q1 and Q2 always fell back. **Passing the verifier does not prove that an explanation is true,** so read a sample of live output.
 
 ### Repair and fallback
 

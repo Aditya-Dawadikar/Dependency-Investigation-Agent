@@ -15,7 +15,7 @@
 | Graph store | Neo4j Community in local Docker | Image `neo4j:2026.07.1` |
 | Database client | Official `neo4j` Python driver | 6.4.1 |
 | Agent orchestration | LangGraph `StateGraph` | 1.2.19 |
-| LLM runtime | Local Ollama through `langchain-ollama` | 1.1.0; Ollama is not installed yet |
+| LLM runtime | Local Ollama through `langchain-ollama` | 1.1.0; Ollama 0.9.5 is running here |
 | Version logic | `node-semver` port, imported as `nodesemver` | 0.9.1 |
 | Tool interface | In-process typed Python functions | Not applicable |
 | Exploration | Neo4j Browser on localhost, plus CLI commands | Not applicable |
@@ -151,7 +151,7 @@ Ingestion is a write path, so `graph/writer.py` uses the service's transactions 
 ## Open items
 
 1. **LLM model.** The machine has an RTX 4060 with 8 GB of VRAM, 32 GB of RAM, and 24 logical CPUs. Public sources conflict on tool-calling support for small Qwen models, and most are unverified blogs. Qwen3 8B and Qwen2.5 7B are starting candidates. Run them on this machine and pick by measurement using [these criteria](04-generation-architecture.md#model-selection-benchmark).
-2. **Ollama installation.** It is not installed here, so no part of the LLM flow has been run.
+2. **Available model.** Only `deepseek-r1:8b` is installed. It has no tool support, so free-form planning has not run on a real model. It is not one of the benchmark candidates.
 3. **Reviewer setup.** Docker and a model download add steps. The README must list them, along with no-LLM mode.
 4. **Neo4j licensing.** Search results for the Community licence were only third-party. Confirm it on Neo4j's licensing page before relying on it.
 5. **Issue tracker.** The GitHub issues still describe the earlier in-memory Node design and need updating.

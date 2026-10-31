@@ -1,18 +1,25 @@
-"""Command-line entry point for ingestion, saved queries, and validation."""
+"""Command-line entry point for ingestion, saved queries, validation, and the agent."""
 
 import argparse
 import json
 from pathlib import Path
 
-from depgraph.config import load_settings
+from depgraph.agent.graph import Agent
+from depgraph.agent.llm import ConfigurationError, build_llm
+from depgraph.agent.router import BRIEF_QUESTIONS
+from depgraph.config import Settings, load_settings
+from depgraph.evaluation import MODES, evaluate
+from depgraph.graph.repository import GraphRepository
 from depgraph.graph.saved_queries import load_queries, run_query
 from depgraph.graph.schema import apply_schema
 from depgraph.graph.service import GraphService, GraphUnavailable
 from depgraph.ingest.pipeline import ingest_advisory, ingest_manifest, ingest_snapshot
+from depgraph.tools.investigation import InvestigationTools
 
 QUERY_DIR = Path("queries")
 QUERY_FILES = ("explore.cypher", "validate-invariants.cypher", "validate-nodegoat.cypher")
 VALIDATION_FILES = QUERY_FILES[1:]
+TRACE_PATH = Path("runs/trace.jsonl")
 
 
 def _print_results(results) -> None:
@@ -44,6 +51,15 @@ def _parser() -> argparse.ArgumentParser:
     query.add_parser("run").add_argument("id")
 
     commands.add_parser("validate")
+
+    ask = commands.add_parser("ask")
+    ask.add_argument("question", help="A question, or q1, q2, or q3 for the brief's questions")
+    ask.add_argument("--override", action="append", default=[], metavar="PATH=VERSION")
+    ask.add_argument("--trace", action="store_true")
+
+    run_eval = commands.add_parser("eval")
+    run_eval.add_argument("--mode", action="append", choices=MODES)
+    run_eval.add_argument("--output", type=Path, default=Path("eval/results/latest.json"))
     return parser
 
 
@@ -90,6 +106,34 @@ def _ingest(service: GraphService, args: argparse.Namespace) -> None:
         _print_results([ingest_advisory(service, args.file, force=args.force)])
 
 
+def _ask(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
+    """Answer a question and print the answer, with the route and calls if asked."""
+    overrides = dict(item.split("=", 1) for item in args.override)
+    try:
+        llm = build_llm(settings)
+    except ConfigurationError as error:
+        raise SystemExit(str(error)) from error
+    agent = Agent(InvestigationTools(GraphRepository(service)), settings, llm, TRACE_PATH)
+    state = agent.ask(BRIEF_QUESTIONS.get(args.question.lower(), args.question), overrides or None)
+    print(state["answer"])
+    if args.trace:
+        route = state.get("route")
+        runner = state.get("runner")
+        print(f"\n--- trace\nintent: {route.intent if route else None}")
+        print(f"mode: {state.get('answer_mode')}")
+        print(f"tool calls: {len(runner.calls) if runner else 0}")
+        for call in runner.calls if runner else []:
+            print(f"  {call['tool']} {json.dumps({k: v for k, v in call['arguments'].items() if k != 'snapshot'})}")
+        print(f"context: {state.get('context_report')}")
+
+
+def _evaluate(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
+    """Run the golden scenarios and exit with status 1 if any fail."""
+    tools = InvestigationTools(GraphRepository(service))
+    if evaluate(tools, settings, args.mode or list(MODES), args.output):
+        raise SystemExit(1)
+
+
 def main() -> None:
     """Run the requested depgraph command."""
     args = _parser().parse_args()
@@ -97,8 +141,9 @@ def main() -> None:
         _list_queries()
         return
 
+    settings = load_settings()
     try:
-        service = GraphService.connect(load_settings())
+        service = GraphService.connect(settings)
     except GraphUnavailable as error:
         raise SystemExit(str(error)) from error
 
@@ -107,6 +152,10 @@ def main() -> None:
             _run_saved_query(service, args.id)
         elif args.command == "validate":
             _validate(service)
+        elif args.command == "ask":
+            _ask(service, settings, args)
+        elif args.command == "eval":
+            _evaluate(service, settings, args)
         else:
             _ingest(service, args)
 

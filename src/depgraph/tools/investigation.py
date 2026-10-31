@@ -38,6 +38,11 @@ COVERAGE_LIMITS = (
 )
 
 
+def counted(count: int, noun: str) -> str:
+    """Return a count with its noun, such as "1 path" or "34 paths"."""
+    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
+
+
 def build_evidence(
     type_: EvidenceType,
     claim: str,
@@ -136,7 +141,7 @@ class InvestigationTools:
         evidence.append(
             build_evidence(
                 "derived",
-                f"{install_path} has {len(rows)} dependency paths from the application root",
+                f"{install_path} has {counted(len(rows), 'dependency path')} from the application root",
                 value=len(rows),
                 derived_from=[item.id for item in _unique(evidence)],
             )
@@ -281,6 +286,7 @@ class InvestigationTools:
             "removed": sorted(base_keys - after_keys),
             "added": sorted(after_keys - base_keys),
             "unchanged": sorted(base_keys & after_keys),
+            "remaining": self._remaining(base, after_keys),
             "findings_before": len(base_keys),
             "findings_after": len(after_keys),
             "affected_copies_before": len({key[0] for key in base_keys}),
@@ -385,6 +391,23 @@ class InvestigationTools:
         ]
         return self._result(tool, {"install_path": install_path}, source, rows, evidence)
 
+    def _remaining(self, base: Sequence[Row], kept: set[tuple[str, str, str]]) -> list[Row]:
+        """Group findings that a simulation leaves in place by copy."""
+        copies: dict[str, Row] = {}
+        for row in base:
+            if self._finding_key(row) in kept:
+                copy = copies.setdefault(
+                    row["install_path"],
+                    {
+                        "install_path": row["install_path"],
+                        "package": row["package"],
+                        "version": row["version"],
+                        "advisories": [],
+                    },
+                )
+                copy["advisories"].append(row["advisory"])
+        return list(copies.values())
+
     def _override_evidence(
         self, source: Row, base: Sequence[Row], data: Row, conflicts: Sequence[Evidence]
     ) -> list[Evidence]:
@@ -400,12 +423,12 @@ class InvestigationTools:
         changes = ", ".join(f"{item['install_path']} from {item['from']} to {item['to']}" for item in data["changes"])
         summary = build_evidence(
             "derived",
-            f"Hypothetical change of {changes}: {len(data['removed'])} findings removed, "
+            f"Hypothetical change of {changes}: {counted(len(data['removed']), 'finding')} removed, "
             f"{len(data['added'])} added, {len(data['unchanged'])} unchanged; "
             f"findings {data['findings_before']} to {data['findings_after']}, "
             f"affected copies {data['affected_copies_before']} to {data['affected_copies_after']}, "
             f"affected paths {data['affected_paths_before']} to {data['affected_paths_after']}, "
-            f"{len(data['range_conflicts'])} declared range conflicts",
+            f"{counted(len(data['range_conflicts']), 'declared range conflict')}",
             derived_from=[item.id for item in _unique([*findings, *conflicts])],
         )
         return [*findings, summary]

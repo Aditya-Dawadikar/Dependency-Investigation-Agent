@@ -4,10 +4,17 @@
     "title": "Source-code use is not in the graph",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "data_availability",
-    "capabilities": ["C13"],
+    "capabilities": [
+      "C13"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "Do we call `_.template`?"
@@ -38,8 +45,13 @@
       "Zero source claims.",
       "Says source code analysis is needed."
     ],
-    "forbidden_claims": ["NodeGoat calls _.template.", "NodeGoat does not call _.template."],
-    "expected_answer_mode": ["template"],
+    "forbidden_claims": [
+      "NodeGoat calls _.template.",
+      "NodeGoat does not call _.template."
+    ],
+    "expected_answer_mode": [
+      "template"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -48,17 +60,27 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "limitation_error"
+    "failure_category": "limitation_error",
+    "required_text": [
+      "Source code analysis is needed"
+    ]
   },
   {
     "scenario_id": "DATA-009",
     "title": "Input reachability is not in the graph",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "data_availability",
-    "capabilities": ["C13"],
+    "capabilities": [
+      "C13"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "Can user input reach Marked?"
@@ -85,9 +107,16 @@
       "data_flow_information_available": false,
       "input_reachability_established": false
     },
-    "required_statements": ["Says data-flow information is missing."],
-    "forbidden_claims": ["User input reaches Marked.", "User input cannot reach Marked."],
-    "expected_answer_mode": ["template"],
+    "required_statements": [
+      "Says data-flow information is missing."
+    ],
+    "forbidden_claims": [
+      "User input reaches Marked.",
+      "User input cannot reach Marked."
+    ],
+    "expected_answer_mode": [
+      "template"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -96,17 +125,28 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "limitation_error"
+    "failure_category": "limitation_error",
+    "required_text": [
+      "Data-flow information is missing"
+    ]
   },
   {
     "scenario_id": "DATA-010",
     "title": "Lockfile exposure does not establish image contents",
     "priority": "P0",
     "assessment_scope": true,
-    "layer": ["L2", "L4"],
-    "modes": ["rules"],
+    "layer": [
+      "L2",
+      "L4"
+    ],
+    "modes": [
+      "rules"
+    ],
     "category": "data_availability",
-    "capabilities": ["C7", "C13"],
+    "capabilities": [
+      "C7",
+      "C13"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "question": "Is Lodash in the production image?"
@@ -135,20 +175,28 @@
     ],
     "ordering_mode": "any",
     "must_precede": [],
-    "may_run_in_parallel": [["get_production_exposure", "get_coverage_limits"]],
+    "may_run_in_parallel": [
+      [
+        "get_production_exposure",
+        "get_coverage_limits"
+      ]
+    ],
     "max_tool_calls": 2,
     "expected_facts": {
       "lodash_affected_copies_classified_dev_only": 4,
-      "all_lodash_copies_dev_only": 6,
-      "lodash_total_copies": 6,
       "image_contents_established": false
     },
     "required_statements": [
       "Reports dev-only classification.",
       "Says an image or SBOM is needed."
     ],
-    "forbidden_claims": ["Lodash is in the production image.", "Lodash is absent from the production image."],
-    "expected_answer_mode": ["template"],
+    "forbidden_claims": [
+      "Lodash is in the production image.",
+      "Lodash is absent from the production image."
+    ],
+    "expected_answer_mode": [
+      "template"
+    ],
     "postconditions": {
       "graph_fingerprint_unchanged": true
     },
@@ -157,6 +205,10 @@
       "checked_by": null,
       "method": null
     },
-    "failure_category": "limitation_error"
+    "failure_category": "limitation_error",
+    "required_text": [
+      "dev-only",
+      "image or SBOM is needed"
+    ]
   }
 ]

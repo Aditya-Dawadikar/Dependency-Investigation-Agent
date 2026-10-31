@@ -4,10 +4,16 @@
     "title": "Reject an override of the root",
     "priority": "P1",
     "assessment_scope": true,
-    "layer": ["L1"],
-    "modes": ["tool"],
+    "layer": [
+      "L1"
+    ],
+    "modes": [
+      "tool"
+    ],
     "category": "known_gap",
-    "capabilities": ["C10"],
+    "capabilities": [
+      "C10"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "overrides": {
@@ -36,8 +42,12 @@
       "rejected": true,
       "reason": "The root is not an installed copy."
     },
-    "required_statements": ["Rejected, because the root is not an installed copy."],
-    "forbidden_claims": ["The override is accepted with no changes."],
+    "required_statements": [
+      "Rejected, because the root is not an installed copy."
+    ],
+    "forbidden_claims": [
+      "The override is accepted with no changes."
+    ],
     "expected_answer_mode": [],
     "postconditions": {
       "graph_fingerprint_unchanged": true
@@ -55,10 +65,16 @@
     "title": "Reject or explicitly report an empty override request",
     "priority": "P1",
     "assessment_scope": true,
-    "layer": ["L1"],
-    "modes": ["tool"],
+    "layer": [
+      "L1"
+    ],
+    "modes": [
+      "tool"
+    ],
     "category": "known_gap",
-    "capabilities": ["C10"],
+    "capabilities": [
+      "C10"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "overrides": {}
@@ -80,12 +96,17 @@
     "may_run_in_parallel": [],
     "max_tool_calls": 1,
     "expected_facts": {
-      "acceptable_outcomes": ["rejected", "reported as no request"]
+      "acceptable_outcomes": [
+        "rejected",
+        "reported as no request"
+      ]
     },
     "required_statements": [
       "Rejected, or reported as no request."
     ],
-    "forbidden_claims": ["The empty override is accepted as a successful no-op."],
+    "forbidden_claims": [
+      "The empty override is accepted as a successful no-op."
+    ],
     "expected_answer_mode": [],
     "postconditions": {
       "graph_fingerprint_unchanged": true
@@ -103,10 +124,17 @@
     "title": "Name the application root in the Marked range conflict",
     "priority": "P1",
     "assessment_scope": true,
-    "layer": ["L1"],
-    "modes": ["tool"],
+    "layer": [
+      "L1"
+    ],
+    "modes": [
+      "tool"
+    ],
     "category": "known_gap",
-    "capabilities": ["C10", "C11"],
+    "capabilities": [
+      "C10",
+      "C11"
+    ],
     "fixture": "FX-BASE",
     "input": {
       "overrides": {
@@ -135,8 +163,12 @@
       "range_conflict_parent": "application root",
       "declared_range": "0.3.5"
     },
-    "required_statements": ["Root conflict is named as the application root."],
-    "forbidden_claims": ["The conflict parent is an empty string."],
+    "required_statements": [
+      "Root conflict is named as the application root."
+    ],
+    "forbidden_claims": [
+      "The conflict parent is an empty string."
+    ],
     "expected_answer_mode": [],
     "postconditions": {
       "graph_fingerprint_unchanged": true
