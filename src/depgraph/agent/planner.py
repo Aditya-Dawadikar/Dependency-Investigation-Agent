@@ -5,6 +5,7 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError
 
 from depgraph.agent.context import build_plan_context, digest
+from depgraph.agent.events import RunLog, invoke_logged
 from depgraph.agent.results import ToolRunner
 from depgraph.tools.investigation import DEFAULT_PATH_LIMIT
 from depgraph.tools.schemas import ToolError, ToolResult
@@ -116,7 +117,9 @@ def _run_call(runner: ToolRunner, name: str, arguments: dict[str, Any]) -> tuple
     return result, digest(runner, result)
 
 
-def plan_with_llm(llm: Any, runner: ToolRunner, question: str, max_rounds: int, max_calls: int) -> list[str]:
+def plan_with_llm(
+    llm: Any, runner: ToolRunner, question: str, max_rounds: int, max_calls: int, log: RunLog
+) -> list[str]:
     """Let the model choose tools within the limits.
 
     Returns:
@@ -125,15 +128,22 @@ def plan_with_llm(llm: Any, runner: ToolRunner, question: str, max_rounds: int, 
     model = llm.bind_tools(tool_schemas())
     digests: list[str] = []
     made = 0
-    for _ in range(max_rounds):
-        response = model.invoke(build_plan_context(question, digests))
+    for round_number in range(1, max_rounds + 1):
+        response = invoke_logged(model, build_plan_context(question, digests), log, "plan")
         requests = getattr(response, "tool_calls", None) or []
         if not requests:
+            log.add("decision", "plan", decision="stop", round=round_number, calls_made=made)
             return []
         for request in requests:
             if made >= max_calls:
+                log.add("decision", "plan", decision="call_limit", round=round_number, calls_made=made)
                 return [f"The tool call limit of {max_calls} was reached, so this answer may be partial."]
             made += 1
-            _, line = _run_call(runner, request["name"], request.get("args") or {})
+            result, line = _run_call(runner, request["name"], request.get("args") or {})
+            log.add(
+                "decision", "plan", decision="tool_requested", round=round_number, tool=request["name"],
+                arguments=request.get("args"), accepted=result is not None, outcome=line,
+            )
             digests.append(line)
+    log.add("decision", "plan", decision="round_limit", round=max_rounds, calls_made=made)
     return [f"The planning limit of {max_rounds} rounds was reached, so this answer may be partial."]

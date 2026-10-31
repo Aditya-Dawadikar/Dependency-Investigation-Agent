@@ -3,6 +3,7 @@
 import json
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ from langgraph.graph import END, StateGraph
 
 from depgraph.agent.cards import build_cards
 from depgraph.agent.context import build_compose_context, build_repair_context
+from depgraph.agent.events import RunLog, invoke_logged
 from depgraph.agent.llm import parse_draft
 from depgraph.agent.models import AgentState, ExplanationDraft, Issue, Route
 from depgraph.agent.planner import plan_with_llm
@@ -69,8 +71,10 @@ class Agent:
     def ask(self, question: str, overrides: dict[str, str] | None = None) -> AgentState:
         """Answer one question and return the final state."""
         started = time.monotonic()
+        log = RunLog()
+        log.add("question", "start", question=question, overrides=overrides)
         state = self._graph.invoke(
-            {"question": question, "overrides": overrides, "warnings": [], "results": [], "failures": []}
+            {"question": question, "overrides": overrides, "warnings": [], "results": [], "failures": [], "log": log}
         )
         self._write_trace(state, time.monotonic() - started)
         return state
@@ -91,7 +95,7 @@ class Agent:
             "finalize": self._finalize,
         }
         for name, node in nodes.items():
-            graph.add_node(name, node)
+            graph.add_node(name, _timed(name, node))
         graph.set_entry_point("load_context")
         graph.add_conditional_edges(
             "load_context", lambda state: "finalize" if state.get("answer") else "route"
@@ -123,11 +127,17 @@ class Agent:
         snapshot = next((row for row in rows if row["id"] == wanted), rows[-1])
         return {
             "snapshot_id": snapshot["id"],
-            "runner": ToolRunner(self._tools, snapshot["id"]),
+            "runner": ToolRunner(self._tools, snapshot["id"], state["log"]),
         }
 
     def _route(self, state: AgentState) -> dict[str, Any]:
-        return {"route": route_question(state["question"], state.get("overrides")), "route_source": "rule"}
+        route = route_question(state["question"], state.get("overrides"))
+        state["log"].add(
+            "decision", "route", decision="route", intent=route.intent, plan=route.plan, packages=route.packages,
+            version=route.version, overrides=route.overrides, advisory=route.advisory, gap=route.gap,
+            reply=route.reply,
+        )
+        return {"route": route, "route_source": "rule"}
 
     def _after_route(self, state: AgentState) -> str:
         route = state["route"]
@@ -142,6 +152,7 @@ class Agent:
         runner = state["runner"]
         question = run_plan(runner, state["route"])
         if question:
+            state["log"].add("decision", "fixed_plan", decision="clarify", reply=question)
             return {"route": _with_reply(state["route"], question)}
         return {"results": runner.results(), "failures": runner.failures}
 
@@ -155,9 +166,11 @@ class Agent:
                 state["question"],
                 self._settings.max_tool_rounds,
                 self._settings.max_tool_calls,
+                state["log"],
             )
         except Exception as error:
             warnings.append(f"The model could not plan this question: {error}")
+            state["log"].add("decision", "plan", decision="planner_failed", error=str(error))
         return {"results": runner.results(), "failures": runner.failures, "warnings": warnings, "route_source": "llm"}
 
     def _unsupported(self, state: AgentState) -> dict[str, Any]:
@@ -169,6 +182,10 @@ class Agent:
     def _render_facts(self, state: AgentState) -> dict[str, Any]:
         results = state["results"]
         cards, _ = build_cards(results)
+        state["log"].add(
+            "cards", "render_facts", count=len(cards),
+            cards=[{"label": card.label, "key": card.key, "claim": card.evidence.claim} for card in cards],
+        )
         warnings = list(state["warnings"])
         warnings += [warning for result in results for warning in result.warnings]
         warnings += [
@@ -189,12 +206,12 @@ class Agent:
             return "compose"
         return "template_explain"
 
-    def _invoke_model(self, state: AgentState, messages: list[Any]) -> dict[str, Any]:
+    def _invoke_model(self, state: AgentState, messages: list[Any], stage: str) -> dict[str, Any]:
         """Call the model for a draft. A bad draft becomes an issue, and a dead model a warning."""
         model = self._llm.bind(format=ExplanationDraft.model_json_schema())
         calls = state["llm_calls"] + 1
         try:
-            response = model.invoke(messages)
+            response = invoke_logged(model, messages, state["log"], stage)
         except Exception as error:
             warnings = [*state["warnings"], f"The model was unavailable, so a rule-based template was used: {error}"]
             return {"draft": None, "llm_calls": calls, "warnings": warnings}
@@ -218,10 +235,11 @@ class Agent:
             state["warnings"],
             self._settings.llm_context,
         )
+        state["log"].add("context", "compose", **report)
         if messages is None:
             warning = "The evidence did not fit the model's context, so a rule-based template was used."
             return {"draft": None, "context_report": report, "warnings": [*state["warnings"], warning]}
-        return {**self._invoke_model(state, messages), "context_report": report}
+        return {**self._invoke_model(state, messages, "compose"), "context_report": report}
 
     def _verify(self, state: AgentState) -> dict[str, Any]:
         issues = list(state.get("issues") or [])
@@ -234,7 +252,11 @@ class Agent:
                 f"{state['facts_markdown']} {_advisory_details(state['results'])}",
                 _dev_paths(state["results"]),
             )
-        return {"issues": issues}
+        state["log"].add(
+            "verification", "verify", attempt=state["repair_attempts"] + 1, passed=not issues,
+            issues=[{"category": issue.category, "message": issue.message} for issue in issues],
+        )
+        return {"issues": issues, "ever_rejected": bool(state.get("ever_rejected")) or bool(issues)}
 
     def _after_verify(self, state: AgentState) -> str:
         if not state["issues"]:
@@ -247,7 +269,7 @@ class Agent:
         """Give the model one chance to fix the listed errors."""
         attempts = state["repair_attempts"] + 1
         messages = build_repair_context(state["draft"], state["issues"], state["cards"])
-        update = self._invoke_model(state, messages)
+        update = self._invoke_model(state, messages, "repair")
         if update["draft"] is None:
             update["draft"] = ExplanationDraft()
             update["issues"] = [Issue("schema", "The model was unavailable during repair.")]
@@ -255,6 +277,10 @@ class Agent:
 
     def _template_explain(self, state: AgentState) -> dict[str, Any]:
         """Replace any unverified text. Partly verified text is never mixed in."""
+        reason = "no_llm" if self._llm is None else "draft_rejected" if state.get("issues") else "model_unavailable"
+        if not state["results"]:
+            reason = "no_results"
+        state["log"].add("decision", "template_explain", decision="template", reason=reason)
         return {
             "draft": None,
             "explanation": template_explanation(state["route"], state["results"], state["failures"]),
@@ -290,6 +316,7 @@ class Agent:
             evidence,
             state["warnings"],
         )
+        state["log"].add("answer", "finalize", answer_mode=update.get("answer_mode") or state.get("answer_mode"))
         return {**update, "answer": answer}
 
     def _write_trace(self, state: AgentState, seconds: float) -> None:
@@ -319,6 +346,18 @@ class Agent:
         self._trace_path.parent.mkdir(parents=True, exist_ok=True)
         with self._trace_path.open("a", encoding="utf-8") as file:
             file.write(json.dumps(record, default=str) + "\n")
+
+
+def _timed(name: str, node: Callable[[AgentState], dict[str, Any]]) -> Callable[[AgentState], dict[str, Any]]:
+    """Record when each graph node runs and how long it takes."""
+
+    def run(state: AgentState) -> dict[str, Any]:
+        started = time.monotonic()
+        update = node(state)
+        state["log"].add("node", name, wall_ms=round((time.monotonic() - started) * 1000))
+        return update
+
+    return run
 
 
 def _with_reply(route: Route, reply: str) -> Route:

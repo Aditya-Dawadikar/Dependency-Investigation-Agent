@@ -2,9 +2,11 @@
 
 import hashlib
 import json
+import time
 from collections.abc import Callable
 from typing import Any
 
+from depgraph.agent.events import RunLog
 from depgraph.tools.investigation import InvestigationTools
 from depgraph.tools.schemas import ToolError, ToolResult
 
@@ -18,9 +20,10 @@ class ToolRunner:
     call is reused rather than repeated.
     """
 
-    def __init__(self, tools: InvestigationTools, snapshot: str):
+    def __init__(self, tools: InvestigationTools, snapshot: str, log: RunLog | None = None):
         self._tools = tools
         self._snapshot = snapshot
+        self._log = log or RunLog()
         self._by_call: dict[str, str] = {}
         self.store: dict[str, ToolResult] = {}
         self.calls: list[dict[str, Any]] = []
@@ -32,21 +35,31 @@ class ToolRunner:
             arguments = {"snapshot": self._snapshot, **arguments}
         key = json.dumps([tool, arguments], sort_keys=True, default=str)
         if key in self._by_call:
+            self._log.add("tool_call", "execute", tool=tool, arguments=arguments, status="reused")
             return self.store[self._by_call[key]]
 
         self.calls.append({"tool": tool, "arguments": arguments})
         operation: Callable[..., ToolResult] = getattr(self._tools, tool)
+        started = time.monotonic()
         try:
             result = operation(**arguments)
-        except ToolError as error:
-            self.failures.append(str(error))
-            return None
         except Exception as error:
-            self.failures.append(f"{tool} failed: {error}")
+            message = str(error) if isinstance(error, ToolError) else f"{tool} failed: {error}"
+            self.failures.append(message)
+            self._log.add(
+                "tool_call", "execute", tool=tool, arguments=arguments, status="failed", error=message,
+                wall_ms=round((time.monotonic() - started) * 1000),
+            )
             return None
         handle = "r_" + hashlib.sha256(key.encode()).hexdigest()[:8]
         self._by_call[key] = handle
         self.store[handle] = result
+        self._log.add(
+            "tool_call", "execute", tool=tool, arguments=arguments, status="ok", handle=handle,
+            returned=result.returned, total=result.total, truncated=result.truncated,
+            evidence=len(result.evidence), warnings=result.warnings,
+            wall_ms=round((time.monotonic() - started) * 1000),
+        )
         return result
 
     def handle_of(self, result: ToolResult) -> str:

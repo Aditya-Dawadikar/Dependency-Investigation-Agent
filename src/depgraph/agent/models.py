@@ -81,6 +81,7 @@ class AgentState(TypedDict, total=False):
     snapshot_id: str
     graph_fingerprint: str
     runner: Any
+    log: Any
 
     route: Route
     results: list[ToolResult]
@@ -97,6 +98,7 @@ class AgentState(TypedDict, total=False):
     context_report: dict[str, Any]
     llm_calls: int
     prompt_tokens: int | None
+    ever_rejected: bool
 
     answer: str
     answer_mode: AnswerMode

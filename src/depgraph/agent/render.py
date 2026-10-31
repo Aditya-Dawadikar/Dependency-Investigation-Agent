@@ -262,8 +262,6 @@ def template_explanation(route: Route, results: Sequence[ToolResult], failures: 
         lines.append("An advisory describes the package in general. A match does not prove that this application is exploitable.")
     if route.intent == "assurance_limits" and findings:
         lines.append("The findings above are what the records establish. The limits below are what remains uncertain.")
-    if route.gap:
-        lines.append(_GAPS[route.gap])
     lines += [f"Unavailable: {failure}" for failure in failures]
     return lines or ["The records returned no matching data. This does not establish that nothing is present elsewhere."]
 
@@ -279,6 +277,8 @@ def render_limits(route: Route, results: Sequence[ToolResult], failures: Sequenc
         "Findings do not prove that the application is exploitable, and a production route does not show that "
         "the vulnerable code runs.",
     )
+    if route.gap:
+        lines.insert(1, f"- **Missing information:** {_GAPS[route.gap]}")
     coverage = next((result for result in results if result.tool == "get_coverage_limits"), None)
     if coverage is None and failures:
         lines.insert(1, "- **Incomplete evidence:** Coverage data could not be read, so this evidence is incomplete.")

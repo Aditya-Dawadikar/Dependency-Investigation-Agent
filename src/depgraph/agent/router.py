@@ -49,6 +49,9 @@ _TRACE = re.compile(
     rf"|\btrace (?:the )?(?P<traced>[\w@./-]+?)(?: (?P<traced_version>{_VERSION}))?\s*[?.!]?$",
     re.IGNORECASE,
 )
+_NEEDS_PLANNER = re.compile(
+    r"\b(provenance|come from|comes from|look at first|pull in|pulls in|depends? on|scans? contain)\b", re.IGNORECASE
+)
 _FINDINGS = re.compile(r"\b(affected|flagged|findings?|copies)\b", re.IGNORECASE)
 _TOP_LEVEL = re.compile(r"\btop[- ]level (?P<name>[\w@./-]+)", re.IGNORECASE)
 _NAMED_CHANGE = re.compile(r"\b(?:upgrade|if|change|move|moving)\s+(?P<name>[a-z][\w@./-]*)", re.IGNORECASE)
@@ -126,6 +129,8 @@ def route_question(question: str, overrides: dict[str, str] | None = None) -> Ro
         version = trace.group("version") or trace.group("traced_version")
         return Route("trace_instance", plan="trace", packages=(name,), version=version)
 
+    if _NEEDS_PLANNER.search(text):
+        return Route("free_form")
     if _FINDINGS.search(text):
         return Route("investigate_findings", plan="findings")
     if _GRAPH_TERMS.search(text):

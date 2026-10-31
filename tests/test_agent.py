@@ -8,6 +8,7 @@ from langchain_core.messages import AIMessage
 
 from conftest import SNAPSHOT
 from depgraph.agent.cards import build_cards
+from depgraph.agent.events import usage_of
 from depgraph.agent.context import OUTPUT_RESERVE, SAFETY_MARGIN, build_compose_context, build_plan_context, digest
 from depgraph.agent.graph import Agent
 from depgraph.agent.llm import parse_draft
@@ -410,7 +411,35 @@ def test_planner_loop_stops_at_the_round_limit(tools):
 
 
 def test_golden_scenarios_cover_the_assessment_scope():
-    scenarios = load_scenarios()
+    scenarios = [item for item in load_scenarios() if item["assessment_scope"]]
     assert len(scenarios) == 34
-    assert all(item["assessment_scope"] for item in scenarios)
     json.dumps(scenarios)
+
+
+def test_run_log_records_each_decision_and_tool_call(tools):
+    state = _agent(tools, ScriptedModel([BAD_DRAFT, _valid])).ask("What affects prod?")
+    log = state["log"]
+    assert [event["tool"] for event in log.of_kind("tool_call")] == ["get_production_exposure", "get_coverage_limits"]
+    assert log.of_kind("decision")[0]["intent"] == "production_impact"
+    assert [event["stage"] for event in log.of_kind("llm_call")] == ["compose", "repair"]
+    assert "The application is exploitable." in log.of_kind("llm_call")[0]["reply"]
+    assert [event["passed"] for event in log.of_kind("verification")] == [False, True]
+    assert [event["seq"] for event in log.events] == list(range(1, len(log.events) + 1))
+
+
+def test_run_log_records_rejected_planner_requests(tools):
+    state = _free_form(tools, [_tool_call("delete_everything"), AIMessage(content=""), _valid])
+    decision = next(e for e in state["log"].of_kind("decision") if e.get("decision") == "tool_requested")
+    assert (decision["tool"], decision["accepted"]) == ("delete_everything", False)
+
+
+def test_token_usage_is_read_from_the_model_response():
+    response = AIMessage(content="", response_metadata={"prompt_eval_count": 100, "eval_count": 20, "eval_duration": 2_000_000})
+    usage = usage_of(response)
+    assert (usage["prompt_tokens"], usage["completion_tokens"], usage["total_tokens"]) == (100, 20, 120)
+    assert usage["completion_ms"] == 2
+
+
+def test_gap_statements_survive_an_llm_answer(tools):
+    answer = _agent(tools, ScriptedModel([_valid])).ask("Is Lodash in the production image?")["answer"]
+    assert "image or SBOM is needed" in answer

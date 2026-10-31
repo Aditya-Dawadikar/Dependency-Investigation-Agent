@@ -151,7 +151,7 @@ Ingestion is a write path, so `graph/writer.py` uses the service's transactions 
 ## Open items
 
 1. **LLM model.** The machine has an RTX 4060 with 8 GB of VRAM, 32 GB of RAM, and 24 logical CPUs. Public sources conflict on tool-calling support for small Qwen models, and most are unverified blogs. Qwen3 8B and Qwen2.5 7B are starting candidates. Run them on this machine and pick by measurement using [these criteria](04-generation-architecture.md#model-selection-benchmark).
-2. **Available model.** Only `deepseek-r1:8b` is installed. It has no tool support, so free-form planning has not run on a real model. It is not one of the benchmark candidates.
+2. **Available model.** `qwen3:8b` runs in the `llm` Compose profile on port 11435, entirely on GPU at 6.19 GB. `scripts/run_evals.py` measured it on 2026-10-31. It missed the targets for free-form tool selection (66.7%) and verified answers (76.2%), so `LLM_PROVIDER=none` stays the default. Those three runs were identical, because a seed has no effect at temperature 0, so they show repeatability and not variance. The planner's tool descriptions also need fixing before this result is final.
 3. **Reviewer setup.** Docker and a model download add steps. The README must list them, along with no-LLM mode.
 4. **Neo4j licensing.** Search results for the Community licence were only third-party. Confirm it on Neo4j's licensing page before relying on it.
 5. **Issue tracker.** The GitHub issues still describe the earlier in-memory Node design and need updating.
