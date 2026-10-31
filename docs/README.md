@@ -1,0 +1,69 @@
+# Dependency Investigation Agent: Design Documentation
+
+This folder describes the knowledge graph and the agent that investigates it.
+
+> **Status: partly implemented.** Ingestion and version matching exist in `src/depgraph`, and the fixed inputs load into Neo4j with `depgraph ingest all`. Delete commands, retrieval tools, the override simulation, and the agent are still design. Their names, signatures, prompts, and limits may change during implementation. Graph and data figures were measured on the fixed assessment inputs.
+>
+> Two ingestion rules are currently stricter than the retrieval document: an advisory with a `limit` event or an explicit `versions` list is rejected rather than evaluated.
+
+## Documents
+
+| Document | Contents |
+|---|---|
+| [Architecture decisions](01-architecture-decisions.md) | Chosen stack, alternatives rejected, measured evidence, and open items |
+| [Knowledge graph](02-knowledge-graph.md) | Nodes, relationships, properties, constraints, provenance, CRUD lifecycle, and expected counts |
+| [Retrieval architecture](03-retrieval-architecture.md) | Ingestion, resolution, matching, Cypher queries, tools, evidence, and the override simulation |
+| [Generation architecture](04-generation-architecture.md) | LangGraph state machine, LLM use, prompts, answer verification, fallback, and failure handling |
+| [Saved queries](05-saved-queries.md) | Exploration and validation queries, and how to run them |
+
+## System summary
+
+```mermaid
+flowchart LR
+    subgraph Inputs
+        L[package.json and lockfile]
+        A[OSV advisories]
+    end
+    subgraph Rules["Deterministic Python"]
+        I[Ingestion and CRUD]
+        M[Version matcher]
+        T[Read-only retrieval tools]
+    end
+    DB[(Neo4j)]
+    subgraph Agent["LangGraph agent"]
+        P[Route and plan]
+        C[Compose explanation]
+        V[Verify answer]
+    end
+    LLM[Local LLM through Ollama]
+    U[CLI user]
+
+    L --> I
+    A --> I
+    I --> DB
+    I --> M
+    M --> DB
+    DB --> T
+    T --> P
+    P --> C
+    C <--> LLM
+    C --> V
+    V --> U
+    U --> P
+```
+
+Three rules hold across the whole design:
+
+1. **Rules establish facts.** Version matching, dependency paths, counts, and override results come from deterministic code and stored data. The LLM never computes them.
+2. **The LLM explains and never writes.** It can call read-only, parameterized tools. It cannot generate Cypher or change the graph.
+3. **A match is not proof of exploitability.** Answers report what the records show and state what they do not establish.
+
+## Evidence labels
+
+| Label | Meaning |
+|---|---|
+| **Measured** | Observed by running code against the fixed inputs |
+| **Design** | Intended behavior that has not been implemented |
+| **Not yet tested** | An assumption that implementation must confirm |
+
+All measurements were taken on 2026-10-31 with exploratory scripts. Treat them as baselines until hand-checked golden data confirms them.

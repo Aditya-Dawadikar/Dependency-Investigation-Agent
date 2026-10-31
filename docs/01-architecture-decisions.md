@@ -1,0 +1,143 @@
+# Architecture Decisions
+
+## Requirements behind these decisions
+
+- New lockfiles, manifests, and advisories will be added over time.
+- The graph needs create, read, update, delete, and query operations.
+- Rule-based tools produce the facts, and the agent uses those tools.
+- The agent explains production impact and traces vulnerabilities in natural language.
+- The project runs locally without Azure, a hosted service, or a paid API.
+
+## Decision summary
+
+| Area | Decision | Observed version |
+|---|---|---|
+| Language | Python 3.13 in one process | 3.13.1 |
+| Graph store | Neo4j Community in local Docker | Image `neo4j:2026.07.1` |
+| Database client | Official `neo4j` Python driver | 6.4.1 |
+| Agent orchestration | LangGraph `StateGraph` | 1.2.19 |
+| LLM runtime | Local Ollama through `langchain-ollama` | 1.1.0; Ollama is not installed yet |
+| Version logic | `node-semver` port, imported as `nodesemver` | 0.9.1 |
+| Tool interface | In-process typed Python functions | Not applicable |
+| Exploration | Neo4j Browser on localhost, plus CLI commands | Not applicable |
+| LLM model | Not selected; chosen by benchmark | See [open items](#open-items) |
+
+## ADR-1: Use Neo4j as the graph store
+
+**Decision:** Use Neo4j Community in Docker, bound to `127.0.0.1`.
+
+**Why:** It gives persistence, transactions, a mature query language, and a browser for exploring relationships. It was the only tested candidate that returned correct results for every query shape.
+
+| Check | Neo4j 2026.07.1 | LadybugDB 0.15.3 |
+|---|---|---|
+| Load 1,480 nodes and about 2,295 edges | 2.62 s in batches | 9.4 s, one statement per row |
+| Transaction rollback | Passed | Passed |
+| Exact target path query | Not run separately; covered by the path set check | Correct: 12 paths |
+| `name = 'lodash'` grouped path query | Correct | Correct: 12 paths for `nyc` Lodash |
+| `name IN [...]` grouped path query | Correct: 12 paths for `nyc` Lodash | **Wrong: 17 paths** |
+| Path sets equal independent walk | Passed for all 53 paths | Not run across all targets |
+| Idle memory | About 600 MB | Embedded |
+| Memory with 50 snapshots | About 1.1 GB | Not tested |
+| Image size | 1.09 GB | Not applicable |
+
+LadybugDB's load time used a different loading method, so it is not a fair speed comparison. The disqualifying result is the wrong count, which repeated across runs.
+
+**Scale test (Measured):** 50 copies of the snapshot produced 74,000 nodes and 114,750 relationships. Forty-nine snapshots loaded in 11.0 s. Snapshot-scoped path queries took 0.148 to 0.322 s, and deleting one snapshot took 0.475 s.
+
+**Limit of that test:** These were 50 identical snapshots. It shows that queries scoped by snapshot remain usable as the store grows. It does not show how path enumeration behaves on one much larger or more densely connected lockfile.
+
+**Rejected:**
+
+- **Kùzu:** The repository is archived. Its final release is 0.11.3.
+- **LadybugDB:** It is the active Kùzu fork and offers no-server setup, but it failed the correctness check above. Newer versions were reported in package listings, while PyPI offered 0.15.3 here. A retest would need a newer build.
+- **SQLite or a JSON file:** Either would work for one snapshot. The requirement is now a persistent graph with CRUD, and hand-written traversal and migration would become the project's own graph layer.
+
+**Costs accepted:** Reviewers need Docker. Neo4j uses more memory than an embedded store. Its image is large.
+
+## ADR-2: Use one Python process, without a Node MCP server
+
+**Decision:** Build the rules, tools, and agent in Python. Tools are ordinary typed functions called in process.
+
+**Why:**
+
+- LangGraph is a Python-first choice, so a Python-only design means one runtime and one test setup.
+- An MCP server would add a process boundary, a second language, and duplicate schemas. Only one client needs these tools today.
+- Node's main advantage was npm's own `semver`. The Python port removed that reason: `nodesemver.satisfies` agreed with npm `semver` on **2,246 of 2,246** real dependency ranges from this lockfile, using loose mode and with no parser errors.
+
+**When to revisit:** Add MCP if a second client needs the same tools. Clean typed tools make that a thin wrapper around the existing functions. A Python MCP server would still avoid a second language. `mcp` and `langchain-mcp-adapters` are both available.
+
+**Limit of the semver test:** It covered `satisfies` on dependency ranges. Advisory comparisons need their own tests against the OSV boundaries.
+
+## ADR-3: Keep facts deterministic and restrict the LLM
+
+**Decision:** The LLM selects tools for free-form questions and writes the explanation. It does not calculate facts, generate Cypher, or write to the graph.
+
+**Why:** This is a security investigation, and a confident wrong path or version is worse than a plain answer. Tools with fixed queries can be unit tested, while generated Cypher can be valid and still wrong. The LadybugDB result above shows how easily a count can be wrong without any error.
+
+**Consequence:** Tables, counts, paths, and versions in each answer are rendered by code. The LLM writes only the explanation around them. See [answer assembly](04-generation-architecture.md#answer-assembly).
+
+**Rejected:** LangChain text-to-Cypher and a purely template-based agent. The first breaks repeatability and widens the attack surface. The second cannot deliver the natural explanations now required.
+
+## ADR-4: Require a no-LLM mode
+
+**Decision:** `LLM_PROVIDER=none` runs the whole system through the rule router and deterministic templates.
+
+**Why:**
+
+- Graph and retrieval evaluation stay repeatable without a model.
+- A failed or slow LLM produces a plainer answer rather than no answer.
+- Reviewers can run the core solution even if a model download fails.
+
+## ADR-5: Store each lockfile as a separate snapshot
+
+**Decision:** Every ingested lockfile becomes an immutable `Snapshot` with its own `Instance` nodes. Package and advisory nodes are shared.
+
+**Why:** It supports multiple applications and repeated scans, comparison over time, clean deletion, and fast scoped queries. Identity by content hash makes re-ingestion a no-op.
+
+**Rejected:** One global package graph. It cannot represent NodeGoat's six separate Lodash copies at different install paths. It would also lose which version came from which scan.
+
+## ADR-6: Simulate overrides without writing
+
+**Decision:** Overrides run as an in-memory overlay over data read from the graph.
+
+**Why:** The brief calls this hypothetical. The base graph must stay unchanged, and a live override during review must not leave any state behind.
+
+**Rejected:** Writing a temporary copy, or updating and rolling back. Both add failure modes for a read-only question.
+
+## ADR-7: Use Neo4j Browser for exploration
+
+**Decision:** Expose Neo4j Browser on localhost and document saved Cypher queries, alongside the CLI commands.
+
+**Why:** The brief asks that relationships be easy to explore, and the constraints exclude a full UI. This meets the need with no application UI to build.
+
+**Not yet tested:** The spike exposed only the Bolt port, so the browser port and saved queries need checking during implementation.
+
+## Effect on existing project instructions
+
+| Instruction | Effect |
+|---|---|
+| "Build the graph once from those inputs" | Replaced by persistent ingestion with CRUD |
+| No hosted service | Still met: Neo4j and Ollama run locally |
+| No Azure credentials or paid APIs | Still met: Ollama is the Phase 1 provider |
+| No full UI | Still met: Neo4j Browser is an existing tool |
+| No continuous monitoring or automatic upgrades | Still met: all ingestion and analysis is on demand |
+| Inputs unchanged, NodeGoat not installed or run | Still met |
+| Matching and queries deterministic | Still met: rules own them |
+
+## Open items
+
+1. **LLM model.** The machine has an RTX 4060 with 8 GB of VRAM, 32 GB of RAM, and 24 logical CPUs. Public sources conflict on tool-calling support for small Qwen models, and most are unverified blogs. Qwen3 8B and Qwen2.5 7B are starting candidates. Run them on this machine and pick by measurement using [these criteria](04-generation-architecture.md#model-selection-benchmark).
+2. **Ollama installation.** It is not installed here, so no part of the LLM flow has been run.
+3. **Reviewer setup.** Docker and a model download add steps. The README must list them, along with no-LLM mode.
+4. **Neo4j licensing.** Search results for the Community licence were only third-party. Confirm it on Neo4j's licensing page before relying on it.
+5. **Issue tracker.** The GitHub issues still describe the earlier in-memory Node design and need updating.
+
+## Sources
+
+- [Kùzu on PyPI](https://pypi.org/project/kuzu/)
+- [The Register on Kùzu being abandoned](https://hn.jakechampion.name/reader/https://www.theregister.com/2025/10/14/kuzudb_abandoned/)
+- [LadybugDB port listing](https://ports.macports.org/port/ladybug/)
+- [Neo4j Docker documentation](https://neo4j.com/docs/operations-manual/current/docker/introduction/index.html)
+- [OSV schema](https://ossf.github.io/osv-schema/)
+- [Conflicting report: Local LLM setup](https://docs.conduction.nl/nl/claude/local-llm/)
+- [Conflicting report: Best Ollama models for agents](https://localaimaster.com/blog/best-ollama-models-for-agents)
