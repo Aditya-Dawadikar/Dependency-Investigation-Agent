@@ -1,3 +1,5 @@
+"""Neo4j constraints and indexes for the knowledge graph."""
+
 from depgraph.graph.service import GraphService
 
 SCHEMA_STATEMENTS = (
@@ -17,6 +19,7 @@ SCHEMA_STATEMENTS = (
 
 
 def apply_schema(service: GraphService) -> None:
+    """Create any missing constraints and indexes, then wait until they are online."""
     for statement in SCHEMA_STATEMENTS:
         service.execute(statement)
     service.execute("CALL db.awaitIndexes()")

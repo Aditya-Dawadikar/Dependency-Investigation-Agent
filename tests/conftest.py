@@ -1,3 +1,5 @@
+"""Shared fixtures. Tests that need Neo4j are skipped when it is unavailable."""
+
 import pytest
 
 from depgraph.config import load_settings

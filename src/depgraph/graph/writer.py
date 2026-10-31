@@ -1,3 +1,8 @@
+"""Transactional graph writes for ingestion.
+
+Each public function runs in one transaction, so a failure leaves the graph unchanged.
+"""
+
 import hashlib
 import json
 from datetime import UTC, datetime
@@ -31,6 +36,11 @@ def _finding_id(snapshot_id: str, install_path: str, advisory_id: str, range_id:
 
 
 def _refresh_findings(tx, snapshot_id: str | None, advisory_id: str | None) -> list[str]:
+    """Recalculate findings for one snapshot, one advisory, or both.
+
+    Returns:
+        Warnings for versions that could not be evaluated.
+    """
     ranges = tx.run(
         """
         MATCH (a:Advisory)-[:HAS_AFFECTED_RANGE]->(r:AffectedRange {ecosystem: 'npm'})
@@ -112,6 +122,7 @@ def _refresh_findings(tx, snapshot_id: str | None, advisory_id: str | None) -> l
 
 
 def _update_fingerprints(tx) -> None:
+    """Store a hash of each snapshot's instances, edges, and findings."""
     snapshots = [row["id"] for row in tx.run("MATCH (s:Snapshot) RETURN s.id AS id").data()]
     for snapshot_id in snapshots:
         instances = tx.run(
@@ -143,6 +154,11 @@ def _update_fingerprints(tx) -> None:
 
 
 def _advisory_tx(tx, data: AdvisoryData, source: SourceFile, meta: dict, force: bool) -> tuple[str, list[str]]:
+    """Insert or replace an advisory and its findings.
+
+    Returns:
+        A status and any warnings. Unchanged and older files are not written.
+    """
     advisory = data.advisory
     existing = tx.run(
         "MATCH (a:Advisory {id: $id}) RETURN a.content_sha256 AS sha256, a.modified AS modified",
@@ -188,6 +204,7 @@ def _advisory_tx(tx, data: AdvisoryData, source: SourceFile, meta: dict, force: 
 
 
 def write_advisory(service: GraphService, data: AdvisoryData, source: SourceFile, meta: dict, force: bool = False):
+    """Store an advisory unless it is unchanged, or older and not forced."""
     return service.write_transaction(_advisory_tx, data, source, meta, force)
 
 
@@ -201,6 +218,11 @@ def _snapshot_tx(
     manifest_meta: dict,
     label: str | None,
 ) -> tuple[str, list[str]]:
+    """Create a snapshot, its graph, and its findings.
+
+    Returns:
+        A status and any warnings. A known snapshot is not written again.
+    """
     if tx.run("MATCH (s:Snapshot {id: $id}) RETURN s.id", id=snapshot_id).single():
         return "unchanged", []
 
@@ -275,6 +297,7 @@ def _snapshot_tx(
 
 
 def write_snapshot(service: GraphService, data, snapshot_id, lock, manifest, lock_meta, manifest_meta, label=None):
+    """Store a new snapshot. Snapshots are immutable, so a known one is left as it is."""
     return service.write_transaction(
         _snapshot_tx, data, snapshot_id, lock, manifest, lock_meta, manifest_meta, label
     )

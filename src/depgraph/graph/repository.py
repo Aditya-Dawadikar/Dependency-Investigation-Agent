@@ -1,3 +1,5 @@
+"""Predefined read-only Cypher queries for investigation."""
+
 from collections.abc import Mapping, Sequence
 from typing import Any, Protocol
 
@@ -185,6 +187,7 @@ ORDER BY application, snapshot, install_path
 
 
 class GraphReader(Protocol):
+    """The read access that the repository needs from a graph client."""
     def read(self, query: str, parameters: Mapping[str, Any] | None = None) -> list[Row]: ...
 
 
@@ -195,15 +198,19 @@ class GraphRepository:
         self._reader = reader
 
     def list_snapshots(self) -> list[Row]:
+        """List snapshots, newest first."""
         return self._reader.read(_LIST_SNAPSHOTS)
 
     def get_snapshot(self, snapshot: str) -> Row | None:
+        """Return a snapshot with its lockfile details, or None."""
         return self._first(self._reader.read(_GET_SNAPSHOT, {"snapshot": snapshot}))
 
     def list_instances(self, snapshot: str, names: Sequence[str]) -> list[Row]:
+        """List installed copies of the named packages."""
         return self._reader.read(_LIST_INSTANCES, {"snapshot": snapshot, "names": list(names)})
 
     def get_instance(self, snapshot: str, install_path: str) -> Row | None:
+        """Return one installed copy, or None."""
         return self._first(self._reader.read(_GET_INSTANCE, {"snapshot": snapshot, "install_path": install_path}))
 
     def find_findings(
@@ -213,49 +220,68 @@ class GraphRepository:
         advisory: str | None = None,
         install_path: str | None = None,
     ) -> list[Row]:
+        """List active findings with rule and source details.
+
+        Each filter is optional. An advisory can be given by ID or alias.
+        """
         return self._reader.read(
             _FIND_FINDINGS,
             {"snapshot": snapshot, "package": package, "advisory": advisory, "install_path": install_path},
         )
 
     def get_dependency_paths(self, snapshot: str, install_path: str, production_only: bool = False) -> list[Row]:
+        """List every path from the root to a copy that repeats no node, shortest first.
+
+        With production_only, paths must use only production and optional dependency edges.
+        """
         return self._reader.read(
             _DEPENDENCY_PATHS,
             {"snapshot": snapshot, "install_path": install_path, "production_only": production_only},
         )
 
     def get_direct_parents(self, snapshot: str, install_path: str) -> list[Row]:
+        """List the packages that resolve directly to a copy."""
         return self._reader.read(_DIRECT_PARENTS, {"snapshot": snapshot, "install_path": install_path})
 
     def get_direct_dependencies(self, snapshot: str, install_path: str) -> list[Row]:
+        """List the copies that a package resolves to directly."""
         return self._reader.read(_DIRECT_DEPENDENCIES, {"snapshot": snapshot, "install_path": install_path})
 
     def get_production_exposure(self, snapshot: str) -> list[Row]:
+        """Classify each affected copy by whether a production route reaches it."""
         return self._reader.read(_PRODUCTION_EXPOSURE, {"snapshot": snapshot})
 
     def get_review_order(self, snapshot: str) -> list[Row]:
+        """List findings by production tier, then advisory severity."""
         return self._reader.read(_REVIEW_ORDER, {"snapshot": snapshot})
 
     def get_advisory(self, snapshot: str, advisory: str) -> Row | None:
+        """Return an advisory by ID or alias with its ranges and matched copies, or None."""
         return self._first(self._reader.read(_ADVISORY, {"snapshot": snapshot, "advisory": advisory}))
 
     def get_package_rules(self, name: str) -> list[Row]:
+        """List the npm advisory ranges that name a package."""
         return self._reader.read(_PACKAGE_RULES, {"name": name})
 
     def get_affected_path_counts(self, snapshot: str) -> dict[str, int]:
+        """Return the number of paths to each copy with an active finding."""
         rows = self._reader.read(_AFFECTED_PATH_COUNTS, {"snapshot": snapshot})
         return {row["install_path"]: row["paths"] for row in rows}
 
     def get_declared_ranges(self, snapshot: str, install_path: str) -> list[Row]:
+        """List each declared range on the edges into a copy."""
         return self._reader.read(_DECLARED_RANGES, {"snapshot": snapshot, "install_path": install_path})
 
     def get_evidence_quality(self, snapshot: str) -> list[Row]:
+        """List affected copies with their provenance details."""
         return self._reader.read(_EVIDENCE_QUALITY, {"snapshot": snapshot})
 
     def get_coverage(self, snapshot: str) -> Row | None:
+        """Return inventory and advisory coverage counts for a snapshot, or None."""
         return self._first(self._reader.read(_COVERAGE, {"snapshot": snapshot}))
 
     def find_version_across_snapshots(self, name: str, version: str) -> list[Row]:
+        """List copies of an exact package version in every snapshot."""
         return self._reader.read(_VERSION_ACROSS_SNAPSHOTS, {"name": name, "version": version})
 
     @staticmethod

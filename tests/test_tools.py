@@ -1,3 +1,5 @@
+"""Tests for layer boundaries and the investigation tools on the NodeGoat graph."""
+
 import ast
 from pathlib import Path
 

@@ -1,3 +1,5 @@
+"""Evaluation of OSV version ranges with npm semantics."""
+
 import nodesemver
 
 MATCHER_VERSION = "1"
@@ -8,6 +10,13 @@ def _introduced(value: str) -> str:
 
 
 def in_range(version: str, events: list[dict]) -> bool:
+    """Return whether a version falls inside a list of OSV range events.
+
+    A fixed version is excluded, and a last_affected version is included.
+
+    Raises:
+        ValueError: If a version cannot be parsed.
+    """
     active_since = None
     for event in events:
         if "introduced" in event:

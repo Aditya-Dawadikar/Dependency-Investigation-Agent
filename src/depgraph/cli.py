@@ -1,3 +1,5 @@
+"""Command-line entry point for ingestion, saved queries, and validation."""
+
 import argparse
 import json
 from pathlib import Path
@@ -63,6 +65,7 @@ def _run_saved_query(service: GraphService, query_id: str) -> None:
 
 
 def _validate(service: GraphService) -> None:
+    """Run every validation query and exit with status 1 if any check fails."""
     failures = 0
     queries = _saved_queries(VALIDATION_FILES)
     for query in queries:
@@ -88,6 +91,7 @@ def _ingest(service: GraphService, args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    """Run the requested depgraph command."""
     args = _parser().parse_args()
     if args.command == "query" and args.action == "list":
         _list_queries()

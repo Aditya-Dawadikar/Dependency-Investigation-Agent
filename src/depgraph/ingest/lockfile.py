@@ -1,3 +1,5 @@
+"""Parsing npm lockfiles into installed copies and dependency edges."""
+
 from collections.abc import Mapping
 from dataclasses import dataclass
 
@@ -8,11 +10,15 @@ MAX_WALK_STEPS = 5_000_000
 
 
 class UnsupportedLockfile(ValueError):
-    pass
+    """The lockfile has no usable packages section."""
 
 
 @dataclass
 class LockfileData:
+    """Instances and edges parsed from one lockfile.
+
+    max_path_hops is None when the depth walk exceeded its work budget.
+    """
     app_name: str
     app_version: str
     lockfile_version: int
@@ -23,6 +29,13 @@ class LockfileData:
 
 
 def resolve(packages: Mapping[str, dict], source: str, dep: str) -> str | None:
+    """Find the copy of a dependency that Node would load from a package.
+
+    Checks the package's own node_modules, then each ancestor up to the top level.
+
+    Returns:
+        The resolved install path, or None if no copy exists.
+    """
     current = source
     while True:
         prefix = f"{current}/" if current else ""
@@ -58,6 +71,11 @@ def _instance(snapshot_id: str, path: str, entry: dict, root_name: str) -> dict:
 
 
 def _edges(packages: Mapping[str, dict]) -> tuple[list[dict], list[dict]]:
+    """Build one edge per parent and child, plus a list of unresolved dependencies.
+
+    Declarations of the same edge in several sections share one edge, so paths are not
+    counted twice.
+    """
     grouped: dict[tuple[str, str], dict] = {}
     unresolved = []
     for source, entry in packages.items():
@@ -85,6 +103,7 @@ def _edges(packages: Mapping[str, dict]) -> tuple[list[dict], list[dict]]:
 
 
 def _max_path_hops(edges: list[dict]) -> int | None:
+    """Return the longest path that repeats no node, or None if the walk is too large."""
     children: dict[str, list[str]] = {}
     for edge in edges:
         children.setdefault(edge["source"], []).append(edge["target"])
@@ -106,6 +125,11 @@ def _max_path_hops(edges: list[dict]) -> int | None:
 
 
 def parse_lockfile(raw: dict, snapshot_id: str) -> LockfileData:
+    """Parse a lockfile into instances and edges for one snapshot.
+
+    Raises:
+        UnsupportedLockfile: If the file is not a version 2 or 3 lockfile.
+    """
     version = raw.get("lockfileVersion")
     packages = raw.get("packages")
     if version not in (2, 3) or not isinstance(packages, dict) or "" not in packages:

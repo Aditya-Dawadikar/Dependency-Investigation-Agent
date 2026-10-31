@@ -1,3 +1,5 @@
+"""Loading and running the named queries in the queries folder."""
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -8,12 +10,14 @@ HEADER = "// name: "
 
 @dataclass(frozen=True)
 class SavedQuery:
+    """One named Cypher query from a saved query file."""
     id: str
     title: str
     cypher: str
 
 
 def load_queries(path: Path) -> list[SavedQuery]:
+    """Split a .cypher file into queries using its "// name:" headers."""
     queries = []
     title = None
     lines: list[str] = []
@@ -35,4 +39,5 @@ def load_queries(path: Path) -> list[SavedQuery]:
 
 
 def run_query(reader: GraphReader, query: SavedQuery) -> list[dict]:
+    """Run a saved query in a read-only transaction."""
     return reader.read(query.cypher)

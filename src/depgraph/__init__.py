@@ -1,0 +1,1 @@
+"""Dependency investigation knowledge graph."""

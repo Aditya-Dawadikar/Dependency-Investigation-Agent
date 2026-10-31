@@ -1,3 +1,5 @@
+"""Tests for the core graph service."""
+
 from datetime import UTC, date, datetime
 
 import pytest

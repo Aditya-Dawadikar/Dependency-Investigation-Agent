@@ -1,3 +1,5 @@
+"""Ingestion workflows that load, parse, and store input files."""
+
 import json
 from pathlib import Path
 
@@ -9,6 +11,11 @@ from depgraph.ingest.lockfile import parse_lockfile
 
 
 def ingest_advisory(service: GraphService, path: Path, meta: dict | None = None, force: bool = False):
+    """Store one advisory and refresh its findings.
+
+    Returns:
+        The advisory ID, a status, and any warnings.
+    """
     source = load_json(path)
     data = parse_advisory(source.data, source.sha256)
     status, warnings = write_advisory(service, data, source, meta or {}, force)
@@ -18,6 +25,11 @@ def ingest_advisory(service: GraphService, path: Path, meta: dict | None = None,
 def ingest_snapshot(
     service: GraphService, lock_path: Path, manifest_path: Path, label=None, lock_meta=None, manifest_meta=None
 ):
+    """Store one lockfile and manifest as a snapshot and match its copies.
+
+    Returns:
+        The snapshot ID, a status, and any warnings.
+    """
     lock = load_json(lock_path)
     manifest = load_json(manifest_path)
     snapshot_id = f"snap_{lock.sha256[:12]}"
@@ -31,6 +43,7 @@ def ingest_snapshot(
 
 
 def ingest_manifest(service: GraphService, manifest_path: Path) -> list[tuple[str, str, list[str]]]:
+    """Ingest the lockfile, package manifest, and advisories listed in a manifest file."""
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     base = manifest_path.parent
     files = manifest["files"]

@@ -1,3 +1,5 @@
+"""Parsing OSV advisories into advisory records and affected ranges."""
+
 import json
 from dataclasses import dataclass
 from datetime import datetime
@@ -9,11 +11,12 @@ EVENT_TYPES = {"introduced", "fixed", "last_affected"}
 
 
 class UnsupportedAdvisory(ValueError):
-    pass
+    """The advisory uses a form the matcher cannot evaluate."""
 
 
 @dataclass
 class AdvisoryData:
+    """One advisory and its affected ranges, ready to store."""
     advisory: dict
     ranges: list[dict]
 
@@ -23,6 +26,7 @@ def _timestamp(value: str | None) -> datetime | None:
 
 
 def _rule_text(events: list[dict]) -> str:
+    """Format OSV events as a readable rule, such as ">=0 <4.17.21"."""
     rules = []
     start = None
     for event in events:
@@ -40,6 +44,7 @@ def _rule_text(events: list[dict]) -> str:
 
 
 def _validate(advisory_id: str, entry: dict, range_: dict) -> None:
+    """Reject forms that could otherwise be silently treated as not affected."""
     if "versions" in entry:
         raise UnsupportedAdvisory(f"{advisory_id}: explicit versions lists are not supported")
     if range_.get("type") not in RANGE_TYPES:
@@ -50,6 +55,11 @@ def _validate(advisory_id: str, entry: dict, range_: dict) -> None:
 
 
 def parse_advisory(raw: dict, content_sha256: str) -> AdvisoryData:
+    """Parse an OSV advisory, creating one range for each entry in affected[].ranges[].
+
+    Raises:
+        UnsupportedAdvisory: If a range, event, or versions list is not supported.
+    """
     advisory_id = raw["id"]
     ranges = []
     for entry_index, entry in enumerate(raw.get("affected", [])):

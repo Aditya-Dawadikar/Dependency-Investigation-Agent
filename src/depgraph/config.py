@@ -1,3 +1,5 @@
+"""Runtime settings from the environment and an optional .env file."""
+
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,12 +19,18 @@ def _read_env_file(path: Path) -> dict[str, str]:
 
 @dataclass(frozen=True)
 class Settings:
+    """Connection settings for Neo4j."""
     neo4j_uri: str
     neo4j_user: str
     neo4j_password: str
 
 
 def load_settings(env_file: Path = Path(".env")) -> Settings:
+    """Load settings, with environment variables taking priority over the .env file.
+
+    Raises:
+        SystemExit: If NEO4J_PASSWORD is not set.
+    """
     values = {**_read_env_file(env_file), **os.environ}
     password = values.get("NEO4J_PASSWORD")
     if not password:
