@@ -106,7 +106,8 @@ WITH i, a,
      END AS severity_rank
 RETURN CASE WHEN i.dev THEN 2 ELSE 1 END AS tier,
        i.name AS package, i.version AS version, i.install_path AS install_path,
-       a.id AS advisory, a.severity_label AS severity, a.cvss_vector AS cvss_vector
+       a.id AS advisory, a.severity_label AS severity, a.cvss_vector AS cvss_vector,
+       i.source_pointer AS evidence
 ORDER BY tier, severity_rank DESC, package, install_path, advisory
 """
 

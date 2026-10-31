@@ -8,7 +8,7 @@ import pytest
 from conftest import SNAPSHOT
 from depgraph.graph.repository import GraphRepository
 from depgraph.tools.investigation import InvestigationTools
-from depgraph.tools.schemas import InvalidVersion, UnknownAdvisory, UnknownInstance, UnknownSnapshot
+from depgraph.tools.schemas import InvalidOverride, InvalidVersion, UnknownAdvisory, UnknownInstance, UnknownSnapshot
 
 TOP_LODASH = "node_modules/lodash"
 
@@ -150,6 +150,40 @@ def test_override_rejects_bad_input(tools):
         tools.simulate_override(SNAPSHOT, {TOP_LODASH: "not-a-version"})
     with pytest.raises(UnknownInstance):
         tools.simulate_override(SNAPSHOT, {"node_modules/missing": "1.0.0"})
+
+
+def test_override_rejects_root_and_empty_requests(tools):
+    with pytest.raises(InvalidOverride):
+        tools.simulate_override(SNAPSHOT, {"": "9.9.9"})
+    with pytest.raises(InvalidOverride):
+        tools.simulate_override(SNAPSHOT, {})
+
+
+def test_override_names_the_application_root(tools):
+    data = tools.simulate_override(SNAPSHOT, {"node_modules/marked": "0.3.6"}).data
+    assert [item["parent"] for item in data["range_conflicts"]] == ["application root"]
+
+
+def test_override_evidence_supports_its_counts(tools):
+    evidence = tools.simulate_override(SNAPSHOT, {TOP_LODASH: "4.17.21"}).evidence
+    summary = next(item for item in evidence if item.type == "derived")
+    assert "3 findings removed" in summary.claim
+    assert "affected paths 51 to 17" in summary.claim
+    known = {item.id for item in evidence}
+    assert summary.derived_from and set(summary.derived_from) <= known
+
+
+def test_paths_keep_rows_past_the_limit(tools):
+    result = tools.get_dependency_paths(SNAPSHOT, TOP_LODASH, limit=5)
+    assert len(result.overflow) == 29
+    assert "overflow" not in result.model_dump()
+    assert any(item.claim.startswith(f"{TOP_LODASH} has 34") for item in result.evidence)
+
+
+def test_limits_can_be_cited(tools):
+    evidence = tools.get_coverage_limits(SNAPSHOT).evidence
+    assert sum(item.type == "limit" for item in evidence) == 9
+    assert any("3 of 804" in item.claim for item in evidence)
 
 
 def test_evidence_quality(tools):

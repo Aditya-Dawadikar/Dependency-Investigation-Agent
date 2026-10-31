@@ -12,6 +12,7 @@ from depgraph.matching.osv import in_range
 from depgraph.tools.schemas import (
     Evidence,
     EvidenceType,
+    InvalidOverride,
     InvalidVersion,
     ToolResult,
     UnknownAdvisory,
@@ -22,6 +23,7 @@ from depgraph.tools.schemas import (
 Row = dict[str, Any]
 
 DEFAULT_PATH_LIMIT = 50
+APPLICATION_ROOT = "application root"
 
 COVERAGE_LIMITS = (
     ("Vulnerable function use", "Application and package source code are not in the graph."),
@@ -36,13 +38,14 @@ COVERAGE_LIMITS = (
 )
 
 
-def _evidence(
+def build_evidence(
     type_: EvidenceType,
     claim: str,
     source_path: str | None = None,
     source_sha256: str | None = None,
     json_pointer: str | None = None,
     value: Any = None,
+    derived_from: Sequence[str] = (),
 ) -> Evidence:
     """Build an evidence record with an ID derived from its content."""
     key = json.dumps([type_, claim, source_sha256, json_pointer, value], default=str, sort_keys=True)
@@ -54,6 +57,7 @@ def _evidence(
         source_sha256=source_sha256,
         json_pointer=json_pointer,
         value=value,
+        derived_from=list(derived_from),
     )
 
 
@@ -125,15 +129,23 @@ class InvestigationTools:
         rows = self._repository.get_dependency_paths(snapshot, install_path, production_only)
         shown = rows[:limit]
         evidence = [
-            _evidence("edge", " > ".join(row["path"]), source["lockfile"], source["lockfile_sha256"], pointer)
+            build_evidence("edge", " > ".join(row["path"]), source["lockfile"], source["lockfile_sha256"], pointer)
             for row in shown
             for pointer in row["evidence"]
         ]
+        evidence.append(
+            build_evidence(
+                "derived",
+                f"{install_path} has {len(rows)} dependency paths from the application root",
+                value=len(rows),
+                derived_from=[item.id for item in _unique(evidence)],
+            )
+        )
         warnings = []
         if source["max_path_hops"] is None:
             warnings.append("The longest path is unknown, so this path list may be incomplete.")
         arguments = {"install_path": install_path, "production_only": production_only, "limit": limit}
-        return self._result(
+        result = self._result(
             "get_dependency_paths",
             arguments,
             source,
@@ -142,6 +154,8 @@ class InvestigationTools:
             warnings,
             total=len(rows),
         )
+        result.overflow = rows[limit:]
+        return result
 
     def get_direct_parents(self, snapshot: str, install_path: str) -> ToolResult:
         """List the packages that resolve directly to a copy."""
@@ -171,7 +185,8 @@ class InvestigationTools:
         """Suggest a review order. This is not a risk score."""
         source = self._snapshot(snapshot)
         rows = self._repository.get_review_order(snapshot)
-        return self._result("get_review_order", {}, source, rows)
+        evidence = [self._version_evidence(source, row) for row in rows]
+        return self._result("get_review_order", {}, source, rows, evidence)
 
     def get_advisory(self, snapshot: str, advisory: str) -> ToolResult:
         """Return an advisory by ID or alias with its matched copies.
@@ -186,7 +201,7 @@ class InvestigationTools:
         if row is None:
             raise UnknownAdvisory(f"Unknown advisory: {advisory}")
         evidence = [
-            _evidence(
+            build_evidence(
                 "advisory_rule",
                 f"{row['advisory']} applies to {item['package']} at {item['rule']}",
                 row["advisory_file"],
@@ -211,9 +226,14 @@ class InvestigationTools:
         Raises:
             UnknownInstance: If an install path does not exist.
             InvalidVersion: If a version cannot be parsed.
+            InvalidOverride: If there is nothing to change, or a key is the application root.
         """
         source = self._snapshot(snapshot)
+        if not overrides:
+            raise InvalidOverride("No override was requested.")
         for install_path, version in overrides.items():
+            if not install_path:
+                raise InvalidOverride("The application root is not an installed copy.")
             self._instance(snapshot, install_path)
             if not nodesemver.valid(version, True):
                 raise InvalidVersion(f"Invalid version: {version}")
@@ -275,7 +295,7 @@ class InvestigationTools:
             ],
         }
         evidence = [
-            _evidence(
+            build_evidence(
                 "edge",
                 f"{item['parent']} declares {item['declared_range']}",
                 source["lockfile"],
@@ -285,6 +305,7 @@ class InvestigationTools:
             )
             for item in conflicts
         ]
+        evidence += self._override_evidence(source, base, data, evidence)
         return self._result("simulate_override", {"overrides": dict(overrides)}, source, data, evidence, warnings)
 
     def get_evidence_quality(self, snapshot: str) -> ToolResult:
@@ -302,7 +323,16 @@ class InvestigationTools:
             "coverage": coverage,
             "limits": [{"limit": limit, "reason": reason} for limit, reason in COVERAGE_LIMITS],
         }
-        return self._result("get_coverage_limits", {}, source, data)
+        evidence = [build_evidence("limit", f"{limit}: {reason}") for limit, reason in COVERAGE_LIMITS]
+        evidence.append(
+            build_evidence(
+                "derived",
+                f"{coverage['packages_with_advisory_coverage']} of {coverage['installed_packages']} installed "
+                f"packages are named by the {coverage['advisories_checked']} ingested advisories",
+                value=coverage,
+            )
+        )
+        return self._result("get_coverage_limits", {}, source, data, evidence)
 
     def find_version_across_snapshots(self, name: str, version: str) -> ToolResult:
         """Find an exact package version in every snapshot."""
@@ -343,7 +373,7 @@ class InvestigationTools:
         self._instance(snapshot, install_path)
         rows = read(snapshot, install_path)
         evidence = [
-            _evidence(
+            build_evidence(
                 "edge",
                 f"Dependency edge recorded for {install_path}",
                 source["lockfile"],
@@ -355,10 +385,35 @@ class InvestigationTools:
         ]
         return self._result(tool, {"install_path": install_path}, source, rows, evidence)
 
+    def _override_evidence(
+        self, source: Row, base: Sequence[Row], data: Row, conflicts: Sequence[Evidence]
+    ) -> list[Evidence]:
+        """Return the base findings and a derived summary of a simulation."""
+        changed = {key[0] for key in data["removed"]} | {key[0] for key in data["added"]}
+        changed |= {item["install_path"] for item in data["changes"]}
+        findings = [
+            item
+            for row in base
+            if row["install_path"] in changed
+            for item in self._finding_evidence(source, row)
+        ]
+        changes = ", ".join(f"{item['install_path']} from {item['from']} to {item['to']}" for item in data["changes"])
+        summary = build_evidence(
+            "derived",
+            f"Hypothetical change of {changes}: {len(data['removed'])} findings removed, "
+            f"{len(data['added'])} added, {len(data['unchanged'])} unchanged; "
+            f"findings {data['findings_before']} to {data['findings_after']}, "
+            f"affected copies {data['affected_copies_before']} to {data['affected_copies_after']}, "
+            f"affected paths {data['affected_paths_before']} to {data['affected_paths_after']}, "
+            f"{len(data['range_conflicts'])} declared range conflicts",
+            derived_from=[item.id for item in _unique([*findings, *conflicts])],
+        )
+        return [*findings, summary]
+
     def _range_conflicts(self, snapshot: str, install_path: str, version: str) -> list[Row]:
         """Return declared ranges that a hypothetical version does not satisfy."""
         return [
-            {**row, "install_path": install_path, "version": version}
+            {**row, "parent": row["parent"] or APPLICATION_ROOT, "install_path": install_path, "version": version}
             for row in self._repository.get_declared_ranges(snapshot, install_path)
             if not nodesemver.satisfies(version, row["declared_range"], loose=True)
         ]
@@ -369,7 +424,7 @@ class InvestigationTools:
 
     @staticmethod
     def _version_evidence(source: Row, row: Row) -> Evidence:
-        return _evidence(
+        return build_evidence(
             "inventory",
             f"{row['package']}@{row['version']} is installed at {row['install_path']}",
             source["lockfile"],
@@ -381,7 +436,7 @@ class InvestigationTools:
     @staticmethod
     def _finding_evidence(source: Row, row: Row) -> list[Evidence]:
         return [
-            _evidence(
+            build_evidence(
                 "inventory",
                 f"{row['package']}@{row['version']} is installed at {row['install_path']}",
                 source["lockfile"],
@@ -389,7 +444,7 @@ class InvestigationTools:
                 row["version_pointer"],
                 row["version"],
             ),
-            _evidence(
+            build_evidence(
                 "advisory_rule",
                 f"{row['advisory']} affects {row['package']} at {row['matched_rule']}",
                 row["advisory_file"],
