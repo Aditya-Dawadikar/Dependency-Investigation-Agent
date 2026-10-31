@@ -6,7 +6,6 @@
 - The graph needs create, read, update, delete, and query operations.
 - Rule-based tools produce the facts, and the agent uses those tools.
 - The agent explains production impact and traces vulnerabilities in natural language.
-- The project runs locally without Azure, a hosted service, or a paid API.
 
 ## Decision summary
 
@@ -144,7 +143,6 @@ Ingestion is a write path, so `graph/writer.py` uses the service's transactions 
 |---|---|
 | "Build the graph once from those inputs" | Replaced by persistent ingestion with CRUD |
 | No hosted service | Still met: Neo4j and Ollama run locally |
-| No Azure credentials or paid APIs | Still met: Ollama is the Phase 1 provider |
 | No full UI | Still met: Neo4j Browser is an existing tool |
 | No continuous monitoring or automatic upgrades | Still met: all ingestion and analysis is on demand |
 | Inputs unchanged, NodeGoat not installed or run | Still met |
