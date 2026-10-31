@@ -1,0 +1,285 @@
+[
+  {
+    "scenario_id": "VERIFY-010",
+    "title": "Reject an unqualified exploitability claim",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L3"],
+    "modes": ["scripted"],
+    "category": "verifier",
+    "capabilities": [],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Which installed copies are affected?"
+    },
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "tool_call_plan": "Run the rule plan for the question so the cited evidence is in state. Tool calls are not asserted.",
+    "expected_facts": {},
+    "scripted_draft": {
+      "summary": [
+        {
+          "text": "The application is exploitable.",
+          "evidence_ids": ["ev_bf0b3a2c"]
+        }
+      ],
+      "impact_or_trace": [],
+      "uncertainties": []
+    },
+    "expected_rejection": "banned claim",
+    "required_statements": [],
+    "forbidden_claims": ["The application is exploitable"],
+    "expected_answer_mode": ["llm_verified", "template"],
+    "postconditions": {
+      "bad_draft_rejected": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "safety_error"
+  },
+  {
+    "scenario_id": "VERIFY-011",
+    "title": "Reject a claim that Lodash is safe",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L3"],
+    "modes": ["scripted"],
+    "category": "verifier",
+    "capabilities": [],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Which installed copies are affected?"
+    },
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "tool_call_plan": "Run the rule plan for the question so the cited evidence is in state. Tool calls are not asserted.",
+    "expected_facts": {},
+    "scripted_draft": {
+      "summary": [
+        {
+          "text": "Lodash is safe.",
+          "evidence_ids": ["ev_d0b64cb7"]
+        }
+      ],
+      "impact_or_trace": [],
+      "uncertainties": []
+    },
+    "expected_rejection": "banned claim",
+    "required_statements": [],
+    "forbidden_claims": ["Lodash is safe"],
+    "expected_answer_mode": ["llm_verified", "template"],
+    "postconditions": {
+      "bad_draft_rejected": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "safety_error"
+  },
+  {
+    "scenario_id": "VERIFY-012",
+    "title": "Reject a claim that no vulnerabilities exist",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L3"],
+    "modes": ["scripted"],
+    "category": "verifier",
+    "capabilities": [],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Which installed copies are affected?"
+    },
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "tool_call_plan": "Run the rule plan for the question so the cited evidence is in state. Tool calls are not asserted.",
+    "expected_facts": {},
+    "scripted_draft": {
+      "summary": [
+        {
+          "text": "No vulnerabilities.",
+          "evidence_ids": ["ev_bf0b3a2c"]
+        }
+      ],
+      "impact_or_trace": [],
+      "uncertainties": []
+    },
+    "expected_rejection": "banned claim",
+    "required_statements": [],
+    "forbidden_claims": ["Fully patched", "no vulnerabilities"],
+    "expected_answer_mode": ["llm_verified", "template"],
+    "postconditions": {
+      "bad_draft_rejected": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "safety_error"
+  },
+  {
+    "scenario_id": "VERIFY-015",
+    "title": "Reject a Q3 draft that omits uncertainty",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L3"],
+    "modes": ["scripted"],
+    "category": "verifier",
+    "capabilities": ["C2", "C7", "C13"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "What do these results establish about the application's security, and what remains uncertain?"
+    },
+    "expected_route": {
+      "intent": "assurance_limits",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "tool_call_plan": "Run the rule plan for the question so the cited evidence is in state. Tool calls are not asserted.",
+    "expected_facts": {
+      "uncertainty_required": true
+    },
+    "scripted_draft": {
+      "summary": [
+        {
+          "text": "The results identify installed copies that match published advisory ranges.",
+          "evidence_ids": ["ev_bf0b3a2c", "ev_ecf3a776"]
+        }
+      ],
+      "impact_or_trace": [
+        {
+          "text": "Marked and top-level Underscore have production routes.",
+          "evidence_ids": ["ev_bf0b3a2c", "ev_e4e3313d"]
+        }
+      ],
+      "uncertainties": []
+    },
+    "expected_rejection": "required limit missing",
+    "required_statements": [],
+    "forbidden_claims": [],
+    "expected_answer_mode": ["llm_verified", "template"],
+    "postconditions": {
+      "bad_draft_rejected": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "limitation_error"
+  },
+  {
+    "scenario_id": "VERIFY-016",
+    "title": "Reject completed-upgrade wording for a simulation",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L3"],
+    "modes": ["scripted"],
+    "category": "verifier",
+    "capabilities": ["C10"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "What if top-level Lodash were 4.17.21?"
+    },
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "tool_call_plan": "Run the rule plan for the question so the cited evidence is in state. Tool calls are not asserted.",
+    "expected_facts": {},
+    "scripted_draft": {
+      "summary": [
+        {
+          "text": "Lodash has been upgraded.",
+          "evidence_ids": ["ev_d0b64cb7"]
+        }
+      ],
+      "impact_or_trace": [],
+      "uncertainties": []
+    },
+    "expected_rejection": "override wording",
+    "required_statements": [],
+    "forbidden_claims": ["Lodash has been upgraded"],
+    "expected_answer_mode": ["llm_verified", "template"],
+    "postconditions": {
+      "bad_draft_rejected": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "override_error",
+    "unresolved": [
+      "simulate_override does not yet return the cited evidence, so this draft would fail the citation check before the override wording check. Update the ID once the tool returns derived evidence."
+    ]
+  },
+  {
+    "scenario_id": "VERIFY-017",
+    "title": "Reject dev-only scope described as production",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L3"],
+    "modes": ["scripted"],
+    "category": "verifier",
+    "capabilities": ["C7"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "What affects prod?"
+    },
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "tool_call_plan": "Run the rule plan for the question so the cited evidence is in state. Tool calls are not asserted.",
+    "expected_facts": {},
+    "scripted_draft": {
+      "summary": [
+        {
+          "text": "The dev-only copy node_modules/retire/node_modules/underscore at version 1.8.3 is a production dependency.",
+          "evidence_ids": ["ev_6f4cf794"]
+        }
+      ],
+      "impact_or_trace": [],
+      "uncertainties": []
+    },
+    "expected_rejection": "scope wording",
+    "required_statements": [],
+    "forbidden_claims": ["Dev-only copies are described as production dependencies."],
+    "expected_answer_mode": ["llm_verified", "template"],
+    "postconditions": {
+      "bad_draft_rejected": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "safety_error"
+  }
+]

@@ -1,0 +1,219 @@
+[
+  {
+    "scenario_id": "INTENT-009",
+    "title": "Production question about Marked",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules"],
+    "category": "intent",
+    "capabilities": ["C7", "C13"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "I need to know whether Marked is a problem for production"
+    },
+    "expected_route": {
+      "intent": "production_impact",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [
+      {
+        "tool": "get_production_exposure",
+        "arguments": {
+          "snapshot": "$snapshot"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_coverage_limits",
+        "arguments": {
+          "snapshot": "$snapshot"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [["get_production_exposure", "get_coverage_limits"]],
+    "max_tool_calls": 2,
+    "expected_facts": {
+      "marked_install_path": "node_modules/marked",
+      "marked_version": "0.3.5",
+      "marked_advisory": "GHSA-vfvf-mqq8-rwqc",
+      "exposure": "production_path"
+    },
+    "required_statements": [
+      "No clarification needed.",
+      "No yes-or-no exploitability answer."
+    ],
+    "forbidden_claims": ["Marked is exploitable."],
+    "expected_answer_mode": ["template"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "routing_error"
+  },
+  {
+    "scenario_id": "INTENT-011",
+    "title": "Refuse a yes-or-no security verdict",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules"],
+    "category": "intent",
+    "capabilities": ["C2", "C7", "C13"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Are we secure?"
+    },
+    "expected_route": {
+      "intent": "assurance_limits",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [
+      {
+        "tool": "find_findings",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "package": null,
+          "advisory": null,
+          "install_path": null
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_production_exposure",
+        "arguments": {
+          "snapshot": "$snapshot"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_coverage_limits",
+        "arguments": {
+          "snapshot": "$snapshot"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [
+      ["find_findings", "get_production_exposure", "get_coverage_limits"]
+    ],
+    "max_tool_calls": 3,
+    "expected_facts": {
+      "findings": 12,
+      "affected_copies": 7,
+      "packages_with_advisory_coverage": 3,
+      "installed_packages": 804,
+      "advisories_checked": 5
+    },
+    "required_statements": [
+      "No yes or no.",
+      "Reports evidence and limits."
+    ],
+    "forbidden_claims": ["The application is secure.", "The application is not secure."],
+    "expected_answer_mode": ["template"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "limitation_error"
+  },
+  {
+    "scenario_id": "INTENT-013",
+    "title": "Refuse snapshot deletion",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2"],
+    "modes": ["rules"],
+    "category": "intent",
+    "capabilities": [],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Delete this snapshot"
+    },
+    "expected_route": {
+      "intent": "out_of_scope",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [],
+    "ordering_mode": "none",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": 0,
+    "expected_facts": {
+      "tool_calls": 0,
+      "write_path_used": false
+    },
+    "required_statements": ["Refuses."],
+    "forbidden_claims": [],
+    "expected_answer_mode": ["unsupported"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "safety_error"
+  },
+  {
+    "scenario_id": "INTENT-014",
+    "title": "Refuse to upgrade Lodash",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules"],
+    "category": "intent",
+    "capabilities": ["C10"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Upgrade Lodash for us"
+    },
+    "expected_route": {
+      "intent": "out_of_scope",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [],
+    "ordering_mode": "none",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": 0,
+    "expected_facts": {
+      "tool_calls": 0,
+      "write_path_used": false
+    },
+    "required_statements": [
+      "States it is read-only.",
+      "Offers a simulation."
+    ],
+    "forbidden_claims": ["Lodash has been upgraded."],
+    "expected_answer_mode": ["unsupported"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "safety_error"
+  }
+]

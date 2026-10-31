@@ -1,0 +1,286 @@
+[
+  {
+    "scenario_id": "OVER-001",
+    "title": "Override O1: top-level Lodash to 4.17.21",
+    "priority": "P1",
+    "assessment_scope": true,
+    "layer": ["L1"],
+    "modes": ["tool"],
+    "category": "override",
+    "capabilities": ["C10", "C11"],
+    "fixture": "FX-BASE",
+    "input": {
+      "overrides": {
+        "node_modules/lodash": "4.17.21"
+      }
+    },
+    "expected_route": null,
+    "expected_tool_calls": [
+      {
+        "tool": "simulate_override",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "overrides": {
+            "node_modules/lodash": "4.17.21"
+          }
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": 1,
+    "expected_facts": {
+      "findings_before": 12,
+      "findings_after": 9,
+      "affected_copies_after": 6,
+      "affected_paths_before": 51,
+      "affected_paths_after": 17,
+      "removed": [
+        "node_modules/lodash|GHSA-29mw-wpgm-hmr9",
+        "node_modules/lodash|GHSA-35jh-r3h4-6jhm",
+        "node_modules/lodash|GHSA-p6mc-m468-83gw"
+      ],
+      "added": [],
+      "unchanged": 9,
+      "range_conflicts": ["node_modules/cypress"]
+    },
+    "required_statements": ["Exact table values."],
+    "forbidden_claims": ["The override changes the graph.", "The package manager was run."],
+    "expected_answer_mode": [],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "override_error"
+  },
+  {
+    "scenario_id": "OVER-013",
+    "title": "Override leaves the base findings and fingerprint unchanged",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules"],
+    "category": "override",
+    "capabilities": ["C2", "C4", "C5", "C10"],
+    "fixture": "FX-BASE",
+    "input": {
+      "action": "Run O1, then rerun CORE-001."
+    },
+    "expected_route": {
+      "intent": "hypothetical_override",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [
+      {
+        "tool": "simulate_override",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "overrides": {
+            "node_modules/lodash": "4.17.21"
+          }
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "list_instances",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "names": ["lodash", "marked", "underscore"]
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "find_findings",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "package": null,
+          "advisory": null,
+          "install_path": null
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/marked",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/marked"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/underscore",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/underscore"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/retire/node_modules/underscore",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/retire/node_modules/underscore"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/nyc/node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/nyc/node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/grunt-env/node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/grunt-env/node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/zaproxy/node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/zaproxy/node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "ordering_mode": "partial",
+    "must_precede": [
+      ["simulate_override", "find_findings"],
+      ["find_findings", "get_dependency_paths"],
+      ["find_findings", "get_direct_parents"]
+    ],
+    "may_run_in_parallel": [],
+    "max_tool_calls": 17,
+    "expected_facts": {
+      "findings_after_override": 9,
+      "rerun_findings": 12,
+      "rerun_affected_paths": 51,
+      "base_result_unchanged": true
+    },
+    "required_statements": [
+      "Base result unchanged.",
+      "Fingerprint unchanged."
+    ],
+    "forbidden_claims": ["The simulated override changed the graph."],
+    "expected_answer_mode": ["template"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "override_error",
+    "open_blockers": [
+      "Rerunning CORE-001 requires 16 calls; together with the O1 call this record requires 17 and exceeds the design's default MAX_TOOL_CALLS limit of 12."
+    ]
+  }
+]

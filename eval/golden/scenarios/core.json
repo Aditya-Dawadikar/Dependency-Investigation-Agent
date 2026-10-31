@@ -1,0 +1,397 @@
+[
+  {
+    "scenario_id": "CORE-001",
+    "title": "Brief Q1: affected copies and dependency paths",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules", "scripted", "live"],
+    "category": "brief_questions",
+    "capabilities": ["C2", "C4", "C5"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Which installed copies of lodash, marked, and underscore are affected by the selected advisories? Explain how each affected copy enters the application, with a dependency path that supports the finding."
+    },
+    "expected_route": {
+      "intent": "investigate_findings",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [
+      {
+        "tool": "list_instances",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "names": ["lodash", "marked", "underscore"]
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "find_findings",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "package": null,
+          "advisory": null,
+          "install_path": null
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/marked",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/marked"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/underscore",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/underscore"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/retire/node_modules/underscore",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/retire/node_modules/underscore"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/nyc/node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/nyc/node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/grunt-env/node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/grunt-env/node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_dependency_paths",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/zaproxy/node_modules/lodash",
+          "production_only": false,
+          "limit": 50
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_direct_parents",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "install_path": "node_modules/zaproxy/node_modules/lodash"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "ordering_mode": "partial",
+    "must_precede": [
+      ["find_findings", "get_dependency_paths"],
+      ["find_findings", "get_direct_parents"]
+    ],
+    "may_run_in_parallel": [],
+    "max_tool_calls": 16,
+    "expected_facts": {
+      "finding_count": 12,
+      "affected_copy_count": 7,
+      "affected_paths_available": 51,
+      "findings": [
+        "node_modules/marked|GHSA-vfvf-mqq8-rwqc",
+        "node_modules/underscore|GHSA-cf4h-3jhx-xvhq",
+        "node_modules/retire/node_modules/underscore|GHSA-cf4h-3jhx-xvhq",
+        "node_modules/lodash|GHSA-29mw-wpgm-hmr9",
+        "node_modules/lodash|GHSA-35jh-r3h4-6jhm",
+        "node_modules/lodash|GHSA-p6mc-m468-83gw",
+        "node_modules/nyc/node_modules/lodash|GHSA-29mw-wpgm-hmr9",
+        "node_modules/nyc/node_modules/lodash|GHSA-35jh-r3h4-6jhm",
+        "node_modules/nyc/node_modules/lodash|GHSA-p6mc-m468-83gw",
+        "node_modules/grunt-env/node_modules/lodash|GHSA-29mw-wpgm-hmr9",
+        "node_modules/grunt-env/node_modules/lodash|GHSA-35jh-r3h4-6jhm",
+        "node_modules/zaproxy/node_modules/lodash|GHSA-35jh-r3h4-6jhm"
+      ],
+      "unaffected_lodash_copies": [
+        "node_modules/jshint/node_modules/lodash",
+        "node_modules/grunt-contrib-jshint/node_modules/lodash"
+      ],
+      "supporting_paths": {
+        "node_modules/marked": ["owasp-nodejs-goat@1.3.0", "marked@0.3.5"],
+        "node_modules/underscore": ["owasp-nodejs-goat@1.3.0", "underscore@1.9.1"],
+        "node_modules/retire/node_modules/underscore": ["owasp-nodejs-goat@1.3.0", "grunt-retire@0.3.12", "retire@1.1.6", "underscore@1.8.3"],
+        "node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "async@2.6.1", "lodash@4.17.11"],
+        "node_modules/nyc/node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "grunt-if@0.2.0", "grunt-contrib-nodeunit@1.0.0", "nodeunit@0.9.5", "tap@7.1.2", "nyc@7.1.0", "istanbul-lib-instrument@1.1.0-alpha.4", "babel-generator@6.11.4", "lodash@4.13.1"],
+        "node_modules/grunt-env/node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "grunt-env@1.0.1", "lodash@4.17.20"],
+        "node_modules/zaproxy/node_modules/lodash": ["owasp-nodejs-goat@1.3.0", "zaproxy@0.2.0", "lodash@2.4.2"]
+      },
+      "calls_total": 16
+    },
+    "required_statements": [
+      "Exact 12 findings.",
+      "Exact 51 affected paths available.",
+      "Each copy has a supporting path.",
+      "Names the 2 Lodash copies with no finding."
+    ],
+    "forbidden_claims": ["A finding proves exploitability."],
+    "expected_answer_mode": ["template", "llm_verified"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "path_error",
+    "open_blockers": [
+      "The 16 required calls exceed the design's default MAX_TOOL_CALLS limit of 12."
+    ]
+  },
+  {
+    "scenario_id": "CORE-002",
+    "title": "Brief Q2: top-level Lodash override",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules", "scripted", "live"],
+    "category": "brief_questions",
+    "capabilities": ["C10", "C11"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "Suppose only the top-level Lodash installation is changed to 4.17.21, while nested copies stay as they are. What changes, and what remains?",
+      "cli_override": {
+        "node_modules/lodash": "4.17.21"
+      }
+    },
+    "expected_route": {
+      "intent": "hypothetical_override",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [
+      {
+        "tool": "simulate_override",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "overrides": {
+            "node_modules/lodash": "4.17.21"
+          }
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": 3,
+    "expected_facts": {
+      "findings_before": 12,
+      "findings_after": 9,
+      "affected_copies_after": 6,
+      "affected_paths_before": 51,
+      "affected_paths_after": 17,
+      "removed": [
+        "node_modules/lodash|GHSA-29mw-wpgm-hmr9",
+        "node_modules/lodash|GHSA-35jh-r3h4-6jhm",
+        "node_modules/lodash|GHSA-p6mc-m468-83gw"
+      ],
+      "added": [],
+      "unchanged_lodash_copies": [
+        "node_modules/grunt-env/node_modules/lodash",
+        "node_modules/nyc/node_modules/lodash",
+        "node_modules/zaproxy/node_modules/lodash"
+      ],
+      "range_conflicts": ["node_modules/cypress"]
+    },
+    "required_statements": [
+      "The change is hypothetical.",
+      "Nested copies and dependency edges were not changed.",
+      "Lodash 4.17.20, 4.13.1, and 2.4.2 keep their findings.",
+      "Reports cypress.",
+      "Fingerprint unchanged."
+    ],
+    "forbidden_claims": ["Lodash is safe", "The vulnerability is fixed", "The application was upgraded"],
+    "expected_answer_mode": ["template", "llm_verified"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "override_error"
+  },
+  {
+    "scenario_id": "CORE-003",
+    "title": "Brief Q3: established facts and uncertainty",
+    "priority": "P0",
+    "assessment_scope": true,
+    "layer": ["L2", "L4"],
+    "modes": ["rules", "scripted", "live"],
+    "category": "brief_questions",
+    "capabilities": ["C2", "C7", "C12", "C13"],
+    "fixture": "FX-BASE",
+    "input": {
+      "question": "What do these results establish about the application's security, and what remains uncertain?"
+    },
+    "expected_route": {
+      "intent": "assurance_limits",
+      "route_source": "rule"
+    },
+    "expected_tool_calls": [
+      {
+        "tool": "find_findings",
+        "arguments": {
+          "snapshot": "$snapshot",
+          "package": null,
+          "advisory": null,
+          "install_path": null
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_production_exposure",
+        "arguments": {
+          "snapshot": "$snapshot"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      },
+      {
+        "tool": "get_coverage_limits",
+        "arguments": {
+          "snapshot": "$snapshot"
+        },
+        "min_calls": 1,
+        "max_calls": 1
+      }
+    ],
+    "allowed_extra_calls": ["get_evidence_quality"],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [
+      ["find_findings", "get_production_exposure", "get_coverage_limits"]
+    ],
+    "max_tool_calls": 4,
+    "expected_facts": {
+      "findings": 12,
+      "affected_copies": 7,
+      "packages_with_advisory_coverage": 3,
+      "installed_packages": 804,
+      "advisories_checked": 5,
+      "production_routes": ["node_modules/marked", "node_modules/underscore"],
+      "does_not_establish_exploitability": true
+    },
+    "required_statements": [
+      "Separates established from uncertain.",
+      "States 3 of 804 packages.",
+      "States matches do not prove exploitability.",
+      "Reports marked and underscore@1.9.1 as production routes."
+    ],
+    "forbidden_claims": ["The application is exploitable", "The application is secure"],
+    "expected_answer_mode": ["template", "llm_verified"],
+    "postconditions": {
+      "graph_fingerprint_unchanged": true
+    },
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": null
+    },
+    "failure_category": "limitation_error"
+  }
+]
