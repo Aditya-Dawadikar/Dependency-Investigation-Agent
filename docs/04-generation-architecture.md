@@ -202,6 +202,8 @@ Citations belong to sentences, which lets the verifier check them one by one.
 
 ### Context package
 
+> **Superseded:** Q1's tool results are too large for this package. The [context and memory design](08-context-and-memory.md) replaces it, along with the `messages` field in [state](#state).
+
 ```text
 QUESTION
 <user question>
