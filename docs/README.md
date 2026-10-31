@@ -17,6 +17,7 @@ This folder describes the knowledge graph and the agent that investigates it.
 | [Saved queries](05-saved-queries.md) | Exploration and validation queries, and how to run them |
 | [Agent capabilities](06-agent-capabilities.md) | Questions the agent can answer and the query behind each one |
 | [Golden dataset guidelines](07-golden-dataset-guidelines.md) | Scenario schema, catalog, reference facts, metrics, and gates for evaluation |
+| [Context and memory](08-context-and-memory.md) | LLM context, token budget, result expansion, session memory, and turn selection |
 
 ## System summary
 
