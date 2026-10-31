@@ -1,33 +1,36 @@
 import json
 from pathlib import Path
 
+from depgraph.graph.service import GraphService
 from depgraph.graph.writer import write_advisory, write_snapshot
 from depgraph.ingest.advisories import parse_advisory
 from depgraph.ingest.loader import load_json
 from depgraph.ingest.lockfile import parse_lockfile
 
 
-def ingest_advisory(session, path: Path, meta: dict | None = None, force: bool = False):
+def ingest_advisory(service: GraphService, path: Path, meta: dict | None = None, force: bool = False):
     source = load_json(path)
     data = parse_advisory(source.data, source.sha256)
-    status, warnings = write_advisory(session, data, source, meta or {}, force)
+    status, warnings = write_advisory(service, data, source, meta or {}, force)
     return data.advisory["id"], status, warnings
 
 
-def ingest_snapshot(session, lock_path: Path, manifest_path: Path, label=None, lock_meta=None, manifest_meta=None):
+def ingest_snapshot(
+    service: GraphService, lock_path: Path, manifest_path: Path, label=None, lock_meta=None, manifest_meta=None
+):
     lock = load_json(lock_path)
     manifest = load_json(manifest_path)
     snapshot_id = f"snap_{lock.sha256[:12]}"
     data = parse_lockfile(lock.data, snapshot_id)
     status, warnings = write_snapshot(
-        session, data, snapshot_id, lock, manifest, lock_meta or {}, manifest_meta or {}, label
+        service, data, snapshot_id, lock, manifest, lock_meta or {}, manifest_meta or {}, label
     )
     if data.unresolved:
         warnings = warnings + [f"{len(data.unresolved)} unresolved dependencies"]
     return snapshot_id, status, warnings
 
 
-def ingest_manifest(session, manifest_path: Path) -> list[tuple[str, str, list[str]]]:
+def ingest_manifest(service: GraphService, manifest_path: Path) -> list[tuple[str, str, list[str]]]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     base = manifest_path.parent
     files = manifest["files"]
@@ -39,10 +42,10 @@ def ingest_manifest(session, manifest_path: Path) -> list[tuple[str, str, list[s
     package = next(entry for entry in files if entry["kind"] == "manifest")
     results = [
         ingest_snapshot(
-            session, base / lock["file"], base / package["file"], manifest["label"], meta(lock), meta(package)
+            service, base / lock["file"], base / package["file"], manifest["label"], meta(lock), meta(package)
         )
     ]
     for entry in files:
         if entry["kind"] == "advisory":
-            results.append(ingest_advisory(session, base / entry["file"], meta(entry)))
+            results.append(ingest_advisory(service, base / entry["file"], meta(entry)))
     return results

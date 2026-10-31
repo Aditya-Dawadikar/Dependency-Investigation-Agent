@@ -2,6 +2,7 @@ import hashlib
 import json
 from datetime import UTC, datetime
 
+from depgraph.graph.service import GraphService
 from depgraph.ingest.advisories import AdvisoryData
 from depgraph.ingest.lockfile import LockfileData
 from depgraph.ingest.loader import SourceFile
@@ -186,8 +187,8 @@ def _advisory_tx(tx, data: AdvisoryData, source: SourceFile, meta: dict, force: 
     return "updated" if existing else "created", warnings
 
 
-def write_advisory(session, data: AdvisoryData, source: SourceFile, meta: dict, force: bool = False):
-    return session.execute_write(_advisory_tx, data, source, meta, force)
+def write_advisory(service: GraphService, data: AdvisoryData, source: SourceFile, meta: dict, force: bool = False):
+    return service.write_transaction(_advisory_tx, data, source, meta, force)
 
 
 def _snapshot_tx(
@@ -273,7 +274,7 @@ def _snapshot_tx(
     return "created", warnings
 
 
-def write_snapshot(session, data, snapshot_id, lock, manifest, lock_meta, manifest_meta, label=None):
-    return session.execute_write(
+def write_snapshot(service: GraphService, data, snapshot_id, lock, manifest, lock_meta, manifest_meta, label=None):
+    return service.write_transaction(
         _snapshot_tx, data, snapshot_id, lock, manifest, lock_meta, manifest_meta, label
     )

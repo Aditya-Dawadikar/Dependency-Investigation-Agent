@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from depgraph.graph.repository import GraphReader
+
 HEADER = "// name: "
 
 
@@ -32,8 +34,5 @@ def load_queries(path: Path) -> list[SavedQuery]:
     return queries
 
 
-def run_query(session, query: SavedQuery) -> list[dict]:
-    def read(tx) -> list[dict]:
-        return tx.run(query.cypher).data()
-
-    return session.execute_read(read)
+def run_query(reader: GraphReader, query: SavedQuery) -> list[dict]:
+    return reader.read(query.cypher)

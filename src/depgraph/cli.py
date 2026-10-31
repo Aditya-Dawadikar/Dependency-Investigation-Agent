@@ -1,35 +1,16 @@
 import argparse
 import json
-import logging
-import time
 from pathlib import Path
-
-from neo4j import GraphDatabase
-from neo4j.exceptions import ServiceUnavailable
 
 from depgraph.config import load_settings
 from depgraph.graph.saved_queries import load_queries, run_query
 from depgraph.graph.schema import apply_schema
+from depgraph.graph.service import GraphService, GraphUnavailable
 from depgraph.ingest.pipeline import ingest_advisory, ingest_manifest, ingest_snapshot
 
-CONNECT_TIMEOUT_SECONDS = 90
 QUERY_DIR = Path("queries")
 QUERY_FILES = ("explore.cypher", "validate-invariants.cypher", "validate-nodegoat.cypher")
 VALIDATION_FILES = QUERY_FILES[1:]
-
-
-def _connect():
-    settings = load_settings()
-    driver = GraphDatabase.driver(settings.neo4j_uri, auth=(settings.neo4j_user, settings.neo4j_password))
-    deadline = time.monotonic() + CONNECT_TIMEOUT_SECONDS
-    while True:
-        try:
-            driver.verify_connectivity()
-            return driver
-        except ServiceUnavailable:
-            if time.monotonic() > deadline:
-                raise SystemExit("Neo4j is unavailable. Start it with: docker compose up -d")
-            time.sleep(2)
 
 
 def _print_results(results) -> None:
@@ -73,19 +54,19 @@ def _list_queries() -> None:
         print(f"{query.id}  {query.title}")
 
 
-def _run_saved_query(session, query_id: str) -> None:
+def _run_saved_query(service: GraphService, query_id: str) -> None:
     matches = [query for query in _saved_queries(QUERY_FILES) if query.id == query_id.upper()]
     if not matches:
         raise SystemExit(f"Unknown query: {query_id}. Run: depgraph query list")
-    for row in run_query(session, matches[0]):
+    for row in run_query(service, matches[0]):
         print(json.dumps(row, default=str))
 
 
-def _validate(session) -> None:
+def _validate(service: GraphService) -> None:
     failures = 0
     queries = _saved_queries(VALIDATION_FILES)
     for query in queries:
-        rows = run_query(session, query)
+        rows = run_query(service, query)
         passed = len(rows) == 1 and rows[0]["passed"] is True
         failures += not passed
         print(f"{'PASS' if passed else 'FAIL'}  {query.id}  {query.title}")
@@ -96,33 +77,34 @@ def _validate(session) -> None:
         raise SystemExit(1)
 
 
+def _ingest(service: GraphService, args: argparse.Namespace) -> None:
+    apply_schema(service)
+    if args.source == "all":
+        _print_results(ingest_manifest(service, args.manifest))
+    elif args.source == "lockfile":
+        _print_results([ingest_snapshot(service, args.lock, args.manifest, args.label)])
+    else:
+        _print_results([ingest_advisory(service, args.file, force=args.force)])
+
+
 def main() -> None:
     args = _parser().parse_args()
     if args.command == "query" and args.action == "list":
         _list_queries()
         return
 
-    # Optional properties such as Advisory.withdrawn may not exist yet, which Neo4j reports as a warning.
-    logging.getLogger("neo4j.notifications").setLevel(logging.ERROR)
-    driver = _connect()
     try:
-        with driver.session() as session:
-            if args.command == "query":
-                _run_saved_query(session, args.id)
-                return
-            if args.command == "validate":
-                _validate(session)
-                return
+        service = GraphService.connect(load_settings())
+    except GraphUnavailable as error:
+        raise SystemExit(str(error)) from error
 
-            apply_schema(session)
-            if args.source == "all":
-                _print_results(ingest_manifest(session, args.manifest))
-            elif args.source == "lockfile":
-                _print_results([ingest_snapshot(session, args.lock, args.manifest, args.label)])
-            else:
-                _print_results([ingest_advisory(session, args.file, force=args.force)])
-    finally:
-        driver.close()
+    with service:
+        if args.command == "query":
+            _run_saved_query(service, args.id)
+        elif args.command == "validate":
+            _validate(service)
+        else:
+            _ingest(service, args)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+from depgraph.graph.service import GraphService
+
 SCHEMA_STATEMENTS = (
     "CREATE CONSTRAINT application_id IF NOT EXISTS FOR (n:Application) REQUIRE n.id IS UNIQUE",
     "CREATE CONSTRAINT snapshot_id IF NOT EXISTS FOR (n:Snapshot) REQUIRE n.id IS UNIQUE",
@@ -14,7 +16,7 @@ SCHEMA_STATEMENTS = (
 )
 
 
-def apply_schema(session) -> None:
+def apply_schema(service: GraphService) -> None:
     for statement in SCHEMA_STATEMENTS:
-        session.run(statement).consume()
-    session.run("CALL db.awaitIndexes()").consume()
+        service.execute(statement)
+    service.execute("CALL db.awaitIndexes()")
