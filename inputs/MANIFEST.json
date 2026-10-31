@@ -1,0 +1,48 @@
+{
+  "label": "nodegoat-9336e34",
+  "fetched_at": null,
+  "files": [
+    {
+      "file": "package.json",
+      "kind": "manifest",
+      "url": "https://raw.githubusercontent.com/OWASP/NodeGoat/9336e34a7c0a440a24c20807469523bd0c1ee8aa/package.json",
+      "sha256": "138377cf0f19b955d6ba043e49c24fb5eec4041a789fea5134e1fecda620c829"
+    },
+    {
+      "file": "package-lock.json",
+      "kind": "lockfile",
+      "url": "https://raw.githubusercontent.com/OWASP/NodeGoat/9336e34a7c0a440a24c20807469523bd0c1ee8aa/package-lock.json",
+      "sha256": "b9ed49893a9d3bcf6fe567cd38fe8168850591e0018f19d3bb0d1f80a4c2eecc"
+    },
+    {
+      "file": "GHSA-35jh-r3h4-6jhm.json",
+      "kind": "advisory",
+      "url": "https://raw.githubusercontent.com/github/advisory-database/b23af63242664ce191cd801df505b264a1a7005e/advisories/github-reviewed/2021/05/GHSA-35jh-r3h4-6jhm/GHSA-35jh-r3h4-6jhm.json",
+      "sha256": "3060fadb9a686e5041d53fe5c20c7844b2a0a49ce8d7b3d89d70703be02ec4f1"
+    },
+    {
+      "file": "GHSA-29mw-wpgm-hmr9.json",
+      "kind": "advisory",
+      "url": "https://raw.githubusercontent.com/github/advisory-database/b23af63242664ce191cd801df505b264a1a7005e/advisories/github-reviewed/2022/01/GHSA-29mw-wpgm-hmr9/GHSA-29mw-wpgm-hmr9.json",
+      "sha256": "9144b12df529c7d7eedba9b61a9691732779279a55b47395f413f89cb0ae8ad2"
+    },
+    {
+      "file": "GHSA-p6mc-m468-83gw.json",
+      "kind": "advisory",
+      "url": "https://raw.githubusercontent.com/github/advisory-database/b23af63242664ce191cd801df505b264a1a7005e/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json",
+      "sha256": "3c0edf5556b7771a7bba4ec53f05abf701299c1916be6907b1b6671f88c51ed5"
+    },
+    {
+      "file": "GHSA-cf4h-3jhx-xvhq.json",
+      "kind": "advisory",
+      "url": "https://raw.githubusercontent.com/github/advisory-database/b23af63242664ce191cd801df505b264a1a7005e/advisories/github-reviewed/2021/05/GHSA-cf4h-3jhx-xvhq/GHSA-cf4h-3jhx-xvhq.json",
+      "sha256": "bd76dd2cc73459b055d201c3558ec0ce4f65b9b3acfa5d4e6c7244a11bf7b003"
+    },
+    {
+      "file": "GHSA-vfvf-mqq8-rwqc.json",
+      "kind": "advisory",
+      "url": "https://raw.githubusercontent.com/github/advisory-database/b23af63242664ce191cd801df505b264a1a7005e/advisories/github-reviewed/2019/02/GHSA-vfvf-mqq8-rwqc/GHSA-vfvf-mqq8-rwqc.json",
+      "sha256": "cbac111fd744ba660ff137c1d8c67fc483d8629a7f00352454e6f63dc367a766"
+    }
+  ]
+}
