@@ -2,7 +2,7 @@
 
 This folder describes the knowledge graph and the agent that investigates it.
 
-> **Status: partly implemented.** Ingestion and version matching exist in `src/depgraph`, and the fixed inputs load into Neo4j with `depgraph ingest all`. Delete commands, retrieval tools, the override simulation, and the agent are still design. Their names, signatures, prompts, and limits may change during implementation. Graph and data figures were measured on the fixed assessment inputs.
+> **Status: partly implemented.** Ingestion, version matching, the graph service, the query repository, and the read-only tools with the override simulation exist in `src/depgraph`. The fixed inputs load into Neo4j with `depgraph ingest all`. Delete commands and the agent are still design, so their names, prompts, and limits may change during implementation. Graph and data figures were measured on the fixed assessment inputs.
 >
 > Two ingestion rules are currently stricter than the retrieval document: an advisory with a `limit` event or an explicit `versions` list is rejected rather than evaluated.
 

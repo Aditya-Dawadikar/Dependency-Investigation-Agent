@@ -2,7 +2,7 @@
 
 This document lists what the agent can answer from the current knowledge graph, and maps each question to the query that should run underneath.
 
-> **Status:** The agent and its tools are not built. Every Cypher query here was run against the NodeGoat graph on 2026-10-31, and the listed results come from those runs. The override steps in [C10](#c10-simulate-a-version-change) were run with a test script that uses the real matcher.
+> **Status:** The tools exist in `src/depgraph/tools/investigation.py`, and the queries in `src/depgraph/graph/repository.py`. Those queries add some evidence fields to the ones shown here. The agent is not built. The listed results were measured on the NodeGoat graph on 2026-10-31.
 
 ## How to read this document
 
@@ -26,11 +26,11 @@ The agent does not write Cypher. For each capability:
 | C5 | Direct parents | "What depends on top-level Lodash?" | `get_direct_parents` | E10 |
 | C6 | Direct dependencies | "What does `grunt-env` pull in?" | `get_direct_dependencies` | E11 |
 | C7 | Production exposure | "What affects prod?" | `get_production_exposure` | E06 |
-| C8 | Review order | "What should we look at first?" | `get_production_exposure` | None |
+| C8 | Review order | "What should we look at first?" | `get_review_order` | None |
 | C9 | Advisory impact | "Does this advisory affect us?" | `get_advisory` | E14 |
 | C10 | Version change simulation | "What if top-level Lodash were 4.17.21?" | `simulate_override` | None |
 | C11 | Constraint conflicts | "Would that break any declared range?" | `simulate_override` | E10 |
-| C12 | Evidence quality | "Which findings have weaker provenance?" | `get_instance` | E19 |
+| C12 | Evidence quality | "Which findings have weaker provenance?" | `get_evidence_quality` | E19 |
 | C13 | Coverage and limits | "What do these results not establish?" | `get_coverage_limits` | None |
 | C14 | Cross-scan search | "Which scans contain this version?" | `find_version_across_snapshots` | E16 |
 

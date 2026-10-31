@@ -112,6 +112,32 @@ LadybugDB's load time used a different loading method, so it is not a fair speed
 
 **Not yet tested:** The spike exposed only the Bolt port, so the browser port and saved queries need checking during implementation.
 
+## ADR-8: Separate graph access into three layers
+
+**Decision:** Each layer depends only on the one directly below it.
+
+```text
+Agent, CLI, or a future MCP server
+        |
+depgraph.tools.investigation   Typed operations, evidence, validation, override logic
+        |
+depgraph.graph.repository      Predefined read-only Cypher
+        |
+depgraph.graph.service         Connections, execution, transactions, generic CRUD
+        |
+Neo4j
+```
+
+**Why:**
+
+- **Single responsibility:** Execution, query text, and investigation logic can each change alone.
+- **Dependency inversion:** The repository needs only a `GraphReader` with a `read` method, so tests can supply a fake.
+- **Interface segregation:** That same interface gives the repository and tools no write path, which enforces the read-only rule in code.
+- **Encapsulation:** Driver objects and Neo4j value types stay inside the service.
+- **Reuse:** An MCP server would be an adapter over the tools, with no change to the layers below.
+
+Ingestion is a write path, so `graph/writer.py` uses the service's transactions directly. Its Cypher needs to stay in one transaction with its logic. The generic CRUD methods are for simple operations, and they validate labels, relationship types, and property names, since Neo4j cannot parameterize them.
+
 ## Effect on existing project instructions
 
 | Instruction | Effect |
