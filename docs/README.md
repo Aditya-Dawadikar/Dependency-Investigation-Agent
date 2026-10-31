@@ -16,6 +16,7 @@ This folder describes the knowledge graph and the agent that investigates it.
 | [Generation architecture](04-generation-architecture.md) | LangGraph state machine, LLM use, prompts, answer verification, fallback, and failure handling |
 | [Saved queries](05-saved-queries.md) | Exploration and validation queries, and how to run them |
 | [Agent capabilities](06-agent-capabilities.md) | Questions the agent can answer and the query behind each one |
+| [Golden dataset guidelines](07-golden-dataset-guidelines.md) | Scenario schema, catalog, reference facts, metrics, and gates for evaluation |
 
 ## System summary
 
