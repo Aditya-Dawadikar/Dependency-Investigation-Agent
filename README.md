@@ -92,6 +92,8 @@ uv run python scripts/run_evals.py --provider ollama --runs 3
 | `--provider` | `gemini` | `gemini` or `ollama` |
 | `--model` | `gemini-3.5-flash`, or `qwen3:8b` with Ollama | Model to test |
 | `--runs` | `3` | Number of independent runs |
+| `--judge` | off | Have an LLM judge each model-written answer |
+| `--judge-model` | The tested Gemini model | Gemini model used by the judge |
 | `--only` | all | Run one scenario ID. Can repeat. |
 | `--base-seed` | `42` | Seed of the first run, increased by one for each later run |
 | `--url` | `http://127.0.0.1:11435` | Ollama address |
@@ -106,8 +108,23 @@ Each benchmark writes to `runs/evals/<time>-<model>/`:
 | `run-N/results.json` | Every scenario's outcome and token counts |
 | `run-N/events/` | Every decision, prompt, reply, and tool call, one JSONL file per scenario |
 | `run-N/answers/` | Every final answer as Markdown |
+| `run-N/judge/` | The judge's verdicts, with `--judge` |
 
 The script exits with status 1 if any scenario fails. The report's **Fallback model calls** figure shows how many calls Ollama answered. If it is above zero, the results do not describe Gemini alone.
+
+### LLM judge
+
+Rules can check that a sentence is well formed and cited, but not that it is true. The optional judge is a Gemini model, even when the benchmark tests Ollama. It reads each sentence of a model-written answer against the evidence the agent held, and compares the final answer with the scenario's expected facts, required statements, and forbidden claims.
+
+```sh
+uv run python scripts/run_evals.py --runs 1 --judge --judge-model gemini-3.1-flash-lite
+```
+
+`--judge` adds one model call per model-written answer. Template answers are not judged. `--judge-model` defaults to the tested Gemini model, so pick a different one to avoid a model marking its own work.
+
+The report gains an **LLM judge** section with the grounded claim rate, flagged sentences, expected statements met, answers that contradict the expected answer, answers that overclaim, and mean relevance, clarity, and concision scores. Full verdicts are in `run-N/judge/`.
+
+The judge's opinion does not affect pass or fail, and the agent's token and timing figures exclude it. It has no fallback, so one model scores a whole run, and an answer it cannot judge is listed as not judged. Treat flagged sentences as items for human review.
 
 ## Reading the results
 

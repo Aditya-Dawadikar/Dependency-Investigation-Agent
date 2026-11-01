@@ -508,7 +508,7 @@ Compare canonical IDs.
 
 - **Required fact coverage:** Required facts present / required facts.
 - **Citation validity:** Citations that resolve to the stated source value / all citations.
-- **Grounded claim rate:** Supported factual claims / factual claims, checked by human review on a `live` sample.
+- **Grounded claim rate:** Supported factual claims / factual claims, checked by human review on a `live` sample. `scripts/run_evals.py --judge` gives an LLM estimate per sentence, to direct that review. It does not replace it.
 - **Limit disclosure rate:** Required limits stated / required limits.
 - **Forbidden claim count:** Target is zero.
 - **Partial result honesty:** Truncation and failures disclosed / those that occurred.
@@ -526,7 +526,7 @@ Compare canonical IDs.
 - Template fallback rate
 - Latency per question, excluding the first model load
 - Tool calls per question
-- Soft quality: clarity and concision
+- Soft quality: relevance, clarity, and concision, scored by the LLM judge
 
 A high fallback rate is not a correctness failure, but it does mean the LLM adds little value.
 

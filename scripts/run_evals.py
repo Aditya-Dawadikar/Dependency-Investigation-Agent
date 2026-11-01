@@ -6,9 +6,13 @@ earlier one's state. Identical seeds at temperature 0 would only repeat the same
 Usage:
     uv run python scripts/run_evals.py --runs 3
     uv run python scripts/run_evals.py --provider ollama --model qwen3:8b --runs 3
+    uv run python scripts/run_evals.py --runs 1 --judge --judge-model gemini-3.1-flash-lite
 
 With Gemini, Ollama answers any call that Gemini cannot, if OLLAMA_MODEL is set. The report
 counts those calls.
+
+--judge adds one model call per model-written answer. Its opinion is reported separately
+and never changes whether a scenario passes.
 
 Output, in runs/evals/<time>-<model>/:
     summary.md          The report, also printed at the end
@@ -16,6 +20,7 @@ Output, in runs/evals/<time>-<model>/:
     run-N/results.json  Every scenario's outcome and token counts
     run-N/events/       Every decision, prompt, reply, and tool call, one JSONL file per scenario
     run-N/answers/      Every final answer as Markdown
+    run-N/judge/        The judge's verdicts, one JSON file per judged answer
 """
 
 import argparse
@@ -37,6 +42,7 @@ from depgraph.config import Settings, load_settings
 from depgraph.evaluation import load_scenarios, run_agent_scenario
 from depgraph.graph.repository import GraphRepository
 from depgraph.graph.service import GraphService
+from depgraph.judge import build_judge, judge_answer, render_judge_section, summarize_judgements
 from depgraph.tools.investigation import InvestigationTools
 
 BASE_URL = "http://127.0.0.1:11435"
@@ -135,7 +141,8 @@ def _usage(events: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _run_one(
-    scenario: dict[str, Any], tools: InvestigationTools, settings: Settings, snapshot: str, folder: Path
+    scenario: dict[str, Any], tools: InvestigationTools, settings: Settings, snapshot: str, folder: Path,
+    judge: Any | None = None,
 ) -> dict[str, Any]:
     sid = scenario["scenario_id"]
     started = time.monotonic()
@@ -146,6 +153,9 @@ def _run_one(
         "".join(json.dumps(event, default=str) + "\n" for event in events), encoding="utf-8"
     )
     (folder / "answers" / f"{sid}.md").write_text(state["answer"], encoding="utf-8")
+    judgement = judge_answer(judge, state, scenario) if judge else None
+    if judgement:
+        (folder / "judge" / f"{sid}.json").write_text(json.dumps(judgement, indent=2), encoding="utf-8")
 
     verifications = [event for event in events if event["kind"] == "verification"]
     llm_replies = [event for event in events if event["kind"] == "llm_call" and event["stage"] == "compose"]
@@ -172,25 +182,26 @@ def _run_one(
         "repairs": sum(event["stage"] == "repair" for event in events if event["kind"] == "llm_call"),
         "facts_sha": hashlib.sha256((state.get("facts_markdown") or state["answer"]).encode()).hexdigest()[:12],
         "warnings": state.get("warnings", []),
+        "judge": judgement,
         **_usage(events),
     }
 
 
 def _run_all(
     index: int, seed: int, scenarios: list[dict[str, Any]], tools: InvestigationTools, settings: Settings,
-    snapshot: str, folder: Path, url: str, model: str,
+    snapshot: str, folder: Path, url: str, model: str, judge: Any | None = None,
 ) -> dict[str, Any]:
     """Run every scenario once with a freshly loaded model and its own seed."""
     if settings.llm_provider == "ollama":
         _unload(url, model)
-    for name in ("events", "answers"):
+    for name in ("events", "answers", "judge"):
         (folder / name).mkdir(parents=True, exist_ok=True)
     run_settings = replace(settings, llm_seed=seed)
     fingerprint = tools.find_findings(snapshot).graph_fingerprint
     rows = []
     started = time.monotonic()
     for position, scenario in enumerate(scenarios, start=1):
-        row = _run_one(scenario, tools, run_settings, snapshot, folder)
+        row = _run_one(scenario, tools, run_settings, snapshot, folder, judge)
         rows.append(row)
         print(
             f"run {index} [{position}/{len(scenarios)}] {row['id']:<11} {row['status']:<5} {row['answer_mode']:<13}"
@@ -296,6 +307,7 @@ def _aggregate(runs: list[dict[str, Any]], info: dict[str, Any], meta: dict[str,
             for name, value, target in gates
         ],
         "fallback_calls": sum(row["fallback_calls"] for row in rows),
+        "judge": summarize_judgements(rows) if meta["judge_model"] else None,
         "first_draft_pass_rate": _share(sum(row["first_draft_passed"] for row in composed), len(composed)),
         "fallback_rate": _share(sum(row["answer_mode"] == "template" for row in composed), len(composed)),
         "forbidden_claims": forbidden,
@@ -421,6 +433,8 @@ def _render(summary: dict[str, Any]) -> str:
         f"Code-rendered facts differed across runs in: {', '.join(unstable)}." if unstable
         else "Code-rendered facts were identical across runs for every test case."
     )
+    if summary["judge"]:
+        lines += render_judge_section(summary["judge"], meta["judge_model"])
     return "\n".join(lines) + "\n"
 
 
@@ -429,6 +443,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--provider", choices=("gemini", "ollama"), default="gemini")
     parser.add_argument("--model", help=f"Defaults to {DEFAULT_GEMINI_MODEL}, or {DEFAULT_OLLAMA_MODEL} with Ollama")
+    parser.add_argument("--judge", action="store_true", help="Have an LLM judge each model-written answer")
+    parser.add_argument("--judge-model", help="A Gemini model. Defaults to the tested Gemini model.")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--url", default=BASE_URL)
     parser.add_argument("--base-seed", type=int, default=42)
@@ -440,6 +456,8 @@ def main() -> None:
     model = args.model or (DEFAULT_GEMINI_MODEL if gemini else DEFAULT_OLLAMA_MODEL)
     settings = replace(load_settings(), llm_provider=args.provider, llm_model=model, ollama_url=args.url)
     build_llm(settings)
+    judge_model = (args.judge_model or (model if gemini else DEFAULT_GEMINI_MODEL)) if args.judge else None
+    judge = build_judge(settings, judge_model) if args.judge else None
     scenarios = _select_scenarios()
     if args.only:
         scenarios = [item for item in scenarios if item["scenario_id"] in args.only]
@@ -454,7 +472,7 @@ def main() -> None:
         fingerprint = tools.find_findings(snapshot).graph_fingerprint
         seeds = [args.base_seed + index for index in range(args.runs)]
         runs = [
-            _run_all(index, seed, scenarios, tools, settings, snapshot, folder / f"run-{index}", args.url, model)
+            _run_all(index, seed, scenarios, tools, settings, snapshot, folder / f"run-{index}", args.url, model, judge)
             for index, seed in enumerate(seeds, start=1)
         ]
 
@@ -466,6 +484,7 @@ def main() -> None:
         "commit": _commit(),
         "fingerprint": fingerprint,
         "context": settings.llm_context,
+        "judge_model": judge_model,
     }
     summary = _aggregate(runs, info, meta)
     report = _render(summary)

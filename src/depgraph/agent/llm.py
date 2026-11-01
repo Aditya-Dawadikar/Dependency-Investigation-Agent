@@ -5,6 +5,8 @@ import re
 from collections.abc import Sequence
 from typing import Any
 
+from pydantic import BaseModel
+
 from depgraph.agent.models import ExplanationDraft
 from depgraph.config import Settings
 
@@ -135,10 +137,19 @@ def build_llm(settings: Settings) -> Any | None:
     return _build_ollama(settings, settings.llm_model)
 
 
+def parse_output[T: BaseModel](content: str, schema: type[T]) -> T:
+    """Parse model output into a schema.
+
+    Raises:
+        ValueError: If the output is not valid JSON in the expected shape.
+    """
+    return schema.model_validate(json.loads(_THINKING.sub("", content).strip()))
+
+
 def parse_draft(content: str) -> ExplanationDraft:
     """Parse model output into a draft.
 
     Raises:
         ValueError: If the output is not valid JSON in the expected shape.
     """
-    return ExplanationDraft.model_validate(json.loads(_THINKING.sub("", content).strip()))
+    return parse_output(content, ExplanationDraft)

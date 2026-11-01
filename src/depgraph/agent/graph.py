@@ -48,7 +48,7 @@ def _dev_paths(results: list[ToolResult]) -> set[str]:
     return paths
 
 
-def _advisory_details(results: list[ToolResult]) -> str:
+def advisory_details(results: list[ToolResult]) -> str:
     return " ".join(str(result.data.get("details")) for result in results if result.tool == "get_advisory")
 
 
@@ -248,7 +248,7 @@ class Agent:
                 state["route"].intent,
                 state["cards"],
                 _registry(state),
-                f"{state['facts_markdown']} {_advisory_details(state['results'])}",
+                f"{state['facts_markdown']} {advisory_details(state['results'])}",
                 _dev_paths(state["results"]),
             )
         state["log"].add(
