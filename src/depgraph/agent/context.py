@@ -58,9 +58,23 @@ _OUTPUT_FORMAT = """Return this JSON object:
  "uncertainties": [{"text": "...", "evidence_ids": ["E3"]}]}"""
 
 
+CONVERSE_PROMPT = """You are the assistant in a software dependency investigation shell. The user is chatting, not asking for findings.
+
+Reply briefly and warmly in plain sentences. You can investigate affected package copies, dependency paths, production routes, advisories, hypothetical version changes, and what the records do not establish.
+
+You have no evidence in this conversation, so state no facts about this application or its packages. Give no versions, counts, paths, or advisory IDs, and do not say anything is safe or secure. If the user wants a fact, invite them to ask for it. Never claim to have changed anything."""
+
+
 def estimate_tokens(text: str) -> int:
     """Estimate tokens as characters divided by 4."""
     return len(text) // 4
+
+
+def build_converse_context(text: str, recent: Sequence[tuple[str, str]]) -> list[BaseMessage]:
+    """Build a chat prompt from recent small talk. Investigation answers are never included."""
+    history = "\n".join(f"User: {said}\nAssistant: {reply}" for said, reply in recent)
+    body = f"RECENT CHAT\n{history}\n\nUSER\n{text}" if history else f"USER\n{text}"
+    return [SystemMessage(CONVERSE_PROMPT), HumanMessage(body)]
 
 
 def _advisory_text(results: Sequence[ToolResult], intent: Intent) -> str:
@@ -76,7 +90,8 @@ def _advisory_text(results: Sequence[ToolResult], intent: Intent) -> str:
 
 
 def _sections(
-    question: str, intent: Intent, cards: Sequence[Card], warnings: Sequence[str], advisory: str, brief: bool
+    question: str, intent: Intent, cards: Sequence[Card], warnings: Sequence[str], advisory: str, brief: bool,
+    followup: str | None = None,
 ) -> dict[str, str]:
     lines = [f"[{card.label}] {card.brief if brief else card.evidence.claim}" for card in cards]
     sections = {"evidence": "EVIDENCE\n" + "\n".join(lines)}
@@ -85,6 +100,10 @@ def _sections(
     if advisory:
         sections["advisory"] = "UNTRUSTED ADVISORY TEXT\n" + advisory
     sections["question"] = f"QUESTION\n{question}"
+    if followup:
+        sections["followup"] = (
+            f"FOLLOW-UP FROM THE USER\n{followup}\nAddress this in your explanation, within all of the rules above."
+        )
     sections["task"] = f"ANSWER TYPE\n{intent}\n{_INTENT_GUIDANCE.get(intent, '')}\n\n{_OUTPUT_FORMAT}"
     return sections
 
@@ -96,6 +115,7 @@ def build_compose_context(
     results: Sequence[ToolResult],
     warnings: Sequence[str],
     window: int,
+    followup: str | None = None,
 ) -> tuple[list[BaseMessage] | None, dict[str, Any]]:
     """Build the compose prompt, shrinking it by fixed rules to fit the window.
 
@@ -110,7 +130,7 @@ def build_compose_context(
         dropped.append("advisory text over budget")
     sections: dict[str, str] = {}
     for brief, keep_advisory in ((False, True), (False, False), (True, False)):
-        sections = _sections(question, intent, cards, warnings, advisory if keep_advisory else "", brief)
+        sections = _sections(question, intent, cards, warnings, advisory if keep_advisory else "", brief, followup)
         total = estimate_tokens(SYSTEM_PROMPT) + sum(estimate_tokens(text) for text in sections.values())
         if total <= limit:
             break

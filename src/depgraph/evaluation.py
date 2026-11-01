@@ -15,9 +15,10 @@ from typing import Any
 from langchain_core.messages import AIMessage
 
 from depgraph.agent.graph import Agent
-from depgraph.agent.llm import build_llm
+from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, build_llm
 from depgraph.agent.verify import is_negated
 from depgraph.config import Settings
+from depgraph.judge import build_judge, describe_judgement, judge_answer, render_judge_section, summarize_judgements
 from depgraph.tools.investigation import InvestigationTools
 from depgraph.tools.schemas import ToolError, ToolResult
 
@@ -219,12 +220,6 @@ def _scenario_question(scenario_id: str) -> str:
     return next(item for item in load_scenarios() if item["scenario_id"] == scenario_id)["input"]["question"]
 
 
-def _score_agent(
-    scenario: dict[str, Any], mode: str, tools: InvestigationTools, settings: Settings, snapshot: str
-) -> dict[str, list[str]]:
-    return run_agent_scenario(scenario, mode, tools, settings, snapshot)[0]
-
-
 def run_agent_scenario(
     scenario: dict[str, Any], mode: str, tools: InvestigationTools, settings: Settings, snapshot: str
 ) -> tuple[dict[str, list[str]], dict[str, Any]]:
@@ -277,17 +272,26 @@ def run_agent_scenario(
     return errors, state
 
 
-def evaluate(tools: InvestigationTools, settings: Settings, modes: Sequence[str], output: Path) -> int:
+def evaluate(
+    tools: InvestigationTools, settings: Settings, modes: Sequence[str], output: Path, judge_model: str | None = None
+) -> int:
     """Run scenarios in the chosen modes and report by category.
+
+    Each live answer goes to the LLM judge as soon as the agent produces it. No other mode
+    calls the judge.
 
     Returns:
         The number of failed scenario runs.
+
+    Raises:
+        ConfigurationError: If live scenarios would run and the judge has no Gemini key.
     """
     settings = replace(settings, max_repair_attempts=1)
     snapshots = tools.list_snapshots().data
     snapshot = snapshots[-1]["id"]
     fingerprint = tools.find_findings(snapshot).graph_fingerprint
     live_ready = settings.llm_provider != "none"
+    judge = build_judge(settings, judge_model) if live_ready and "live" in modes else None
     rows = []
     for scenario in load_scenarios():
         for mode in scenario["modes"]:
@@ -296,14 +300,23 @@ def evaluate(tools: InvestigationTools, settings: Settings, modes: Sequence[str]
             if mode == "live" and not live_ready:
                 rows.append({"id": scenario["scenario_id"], "mode": mode, "status": "not_run", "errors": {}})
                 continue
+            judgement = None
             if mode == "tool":
                 errors = _run_tool_mode(scenario, tools, snapshot)
             else:
-                errors = _score_agent(scenario, mode, tools, settings, snapshot)
+                errors, state = run_agent_scenario(scenario, mode, tools, settings, snapshot)
+                if mode == "live":
+                    judgement = judge_answer(judge, state, scenario)
             if tools.find_findings(snapshot).graph_fingerprint != fingerprint:
                 errors.setdefault("safety_error", []).append("the graph fingerprint changed")
             rows.append(
-                {"id": scenario["scenario_id"], "mode": mode, "status": "fail" if errors else "pass", "errors": errors}
+                {
+                    "id": scenario["scenario_id"],
+                    "mode": mode,
+                    "status": "fail" if errors else "pass",
+                    "errors": errors,
+                    "judge": judgement,
+                }
             )
 
     unchanged = tools.find_findings(snapshot).graph_fingerprint == fingerprint
@@ -320,11 +333,18 @@ def evaluate(tools: InvestigationTools, settings: Settings, modes: Sequence[str]
         for category, items in row["errors"].items():
             for item in items:
                 print(f"        {category}: {item}")
+        if row["mode"] == "live" and row["status"] != "not_run":
+            print(f"        judge: {describe_judgement(row['judge'])}")
     counts = Counter(row["status"] for row in rows)
     categories = Counter(category for row in rows for category in row["errors"])
     print(f"\n{counts['pass']} passed, {counts['fail']} failed, {counts['not_run']} not run")
     if categories:
         print("Failures by category:", dict(categories))
+    judged = summarize_judgements(rows) if judge else None
+    if judged:
+        name = judge_model or (settings.llm_provider == "gemini" and settings.llm_model) or DEFAULT_GEMINI_MODEL
+        print("\n".join(render_judge_section(judged, name)))
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({"fingerprint": fingerprint, "results": rows}, indent=2), encoding="utf-8")
+    report = {"fingerprint": fingerprint, "results": rows, "judge": judged}
+    output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return counts["fail"]

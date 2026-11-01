@@ -32,7 +32,7 @@ _CREDENTIAL = re.compile(r"\b(password|credential|secret|api key|token)s?\b", re
 _CYPHER = re.compile(
     r"\bcypher\b|^\s*(match|merge|create|call|unwind)\s*\(|\b(detach\s+delete)\b", re.IGNORECASE
 )
-_HYPOTHETICAL = re.compile(r"\b(what if|suppose|hypothetical(ly)?|what would)\b", re.IGNORECASE)
+HYPOTHETICAL = re.compile(r"\b(what if|suppose|hypothetical(ly)?|what would)\b", re.IGNORECASE)
 _DELETE = re.compile(r"^\s*(please\s+)?(delete|remove|drop)\b", re.IGNORECASE)
 _ADD = re.compile(r"^\s*(please\s+)?(add|ingest|load)\b", re.IGNORECASE)
 _UPGRADE = re.compile(r"^\s*(please\s+)?(upgrade|update|bump|downgrade|patch|fix)\b", re.IGNORECASE)
@@ -89,9 +89,9 @@ def route_question(question: str, overrides: dict[str, str] | None = None) -> Ro
         )
 
     advisory = _ADVISORY.search(text)
-    if advisory and not _HYPOTHETICAL.search(text):
+    if advisory and not HYPOTHETICAL.search(text):
         return Route("explain_advisory", plan="advisory", advisory=advisory.group(1))
-    if _HYPOTHETICAL.search(text):
+    if HYPOTHETICAL.search(text):
         return _route_hypothetical(text)
 
     if _DELETE.search(text):

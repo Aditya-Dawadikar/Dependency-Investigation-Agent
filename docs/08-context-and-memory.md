@@ -2,7 +2,7 @@
 
 This document defines what the LLM sees on each call, how large results are opened step by step, and how a session remembers earlier turns without resending them.
 
-> **Status: Stage 1 is built.** Cards, the budget, in-memory results, `expand`, and the context report are in `src/depgraph/agent`. Stage 2 and the `insufficient` response from `compose` are still design. Results last for one run. Token budgets are starting values. It replaces the [context package](04-generation-architecture.md#context-package) and the `messages` field in the [agent state](04-generation-architecture.md#state).
+> **Status: Stage 1 is built, and Stage 2 is partly built.** Cards, the budget, in-memory results, `expand`, and the context report are in `src/depgraph/agent`. `depgraph chat` has an in-memory session: rules in `agent/memory.py` rewrite follow-ups so that each turn stands alone. For small talk, the model sees recent small talk, no evidence, and no tools, and code discards a reply that states facts. A follow-up such as "why?" reruns the last question, so the model gets fresh evidence and the verifier checks its reply. SQLite persistence, `--session`, handles across turns, user-stated facts, named scenarios, turn ranking, and the `insufficient` response from `compose` are still design. Results last for one run. Token budgets are starting values. It replaces the [context package](04-generation-architecture.md#context-package) and the `messages` field in the [agent state](04-generation-architecture.md#state).
 
 ## Design rules
 
@@ -317,7 +317,7 @@ Each run adds a context report to its trace:
 | Stage | Scope | Reason |
 |---|---|---|
 | 1 | Evidence changes, cards, result store, and `expand` | Q1 needs these, even in a single run |
-| 2 | Turn ledger, focus, and turn selection through `depgraph chat --session <id>` | Starts after the assessment gate passes |
+| 2 | Turn ledger, focus, and turn selection through `depgraph chat --session <id>` | Partly built: `depgraph chat` keeps an in-memory session with no `--session` |
 
 `depgraph ask` stays stateless, so `REPEAT-002` remains valid.
 

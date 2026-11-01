@@ -41,7 +41,7 @@ def is_negated(text: str, position: int) -> bool:
     return bool(_NEGATION.search(text[sentence_start:position]))
 
 
-def _banned_claims(text: str) -> list[str]:
+def banned_claims(text: str) -> list[str]:
     """Return unqualified claims. A negation earlier in the sentence qualifies a claim."""
     return [match.group(0) for match in _BANNED.finditer(text) if not is_negated(text, match.start())]
 
@@ -183,7 +183,7 @@ def verify_draft(
         if _EVIDENCE_LABEL.search(text):
             issues.append(Issue("label in text", f"Cite labels only in evidence_ids: {text!r}"))
         issues += _check_package_scope(text, scopes)
-        issues += [Issue("banned claim", f"Unqualified claim: {claim!r}") for claim in _banned_claims(text)]
+        issues += [Issue("banned claim", f"Unqualified claim: {claim!r}") for claim in banned_claims(text)]
         if intent == "hypothetical_override" and _DONE_CHANGE.search(text):
             issues.append(Issue("override wording", f"Describe the change as hypothetical: {text!r}"))
         if _check_scope(text, sentence.evidence_ids, by_label, dev_paths):

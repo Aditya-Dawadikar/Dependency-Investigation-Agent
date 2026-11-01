@@ -2,11 +2,15 @@
 
 import argparse
 import json
+import os
+import sys
 from pathlib import Path
 
+from depgraph.agent.chat import format_trace, run_chat
 from depgraph.agent.graph import Agent
 from depgraph.agent.llm import ConfigurationError, build_llm
 from depgraph.agent.router import BRIEF_QUESTIONS
+from depgraph.agent.style import Theme, enable_windows_color, use_color
 from depgraph.config import Settings, load_settings
 from depgraph.evaluation import MODES, evaluate
 from depgraph.graph.repository import GraphRepository
@@ -57,8 +61,11 @@ def _parser() -> argparse.ArgumentParser:
     ask.add_argument("--override", action="append", default=[], metavar="PATH=VERSION")
     ask.add_argument("--trace", action="store_true")
 
+    commands.add_parser("chat", help="Ask questions in an interactive shell")
+
     run_eval = commands.add_parser("eval")
     run_eval.add_argument("--mode", action="append", choices=MODES)
+    run_eval.add_argument("--judge-model", help="Gemini model that judges live answers")
     run_eval.add_argument("--output", type=Path, default=Path("eval/results/latest.json"))
     return parser
 
@@ -106,35 +113,45 @@ def _ingest(service: GraphService, args: argparse.Namespace) -> None:
         _print_results([ingest_advisory(service, args.file, force=args.force)])
 
 
-def _ask(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
-    """Answer a question and print the answer, with the route and calls if asked."""
-    overrides = dict(item.split("=", 1) for item in args.override)
+def _agent(service: GraphService, settings: Settings) -> Agent:
+    """Build the agent, or exit with a clear message if the model settings are wrong."""
     try:
         llm = build_llm(settings)
     except ConfigurationError as error:
         raise SystemExit(str(error)) from error
-    agent = Agent(InvestigationTools(GraphRepository(service)), settings, llm, TRACE_PATH)
-    state = agent.ask(BRIEF_QUESTIONS.get(args.question.lower(), args.question), overrides or None)
+    return Agent(InvestigationTools(GraphRepository(service)), settings, llm, TRACE_PATH)
+
+
+def _ask(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
+    """Answer a question and print the answer, with the route and calls if asked."""
+    overrides = dict(item.split("=", 1) for item in args.override)
+    state = _agent(service, settings).ask(BRIEF_QUESTIONS.get(args.question.lower(), args.question), overrides or None)
     print(state["answer"])
     if args.trace:
-        route = state.get("route")
-        runner = state.get("runner")
-        print(f"\n--- trace\nintent: {route.intent if route else None}")
-        print(f"mode: {state.get('answer_mode')}")
-        print(f"tool calls: {len(runner.calls) if runner else 0}")
-        for call in runner.calls if runner else []:
-            print(f"  {call['tool']} {json.dumps({k: v for k, v in call['arguments'].items() if k != 'snapshot'})}")
-        print(f"context: {state.get('context_report')}")
+        print(f"\n{format_trace(state)}")
+
+
+def _chat(service: GraphService, settings: Settings) -> None:
+    """Run the interactive shell. Characters the terminal cannot show must not end a session."""
+    agent = _agent(service, settings)
+    sys.stdout.reconfigure(errors="replace")
+    model = "no model" if settings.llm_provider == "none" else settings.llm_model or settings.llm_provider
+    color = use_color(sys.stdout, os.environ)
+    if color:
+        enable_windows_color()
+    banner = f"Dependency investigation chat ({model}). Type /help for commands, /exit to leave."
+    run_chat(agent, banner, theme=Theme(color))
 
 
 def _evaluate(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
     """Run the golden scenarios and exit with status 1 if any fail."""
+    tools = InvestigationTools(GraphRepository(service))
     try:
         build_llm(settings)
+        failed = evaluate(tools, settings, args.mode or list(MODES), args.output, args.judge_model)
     except ConfigurationError as error:
         raise SystemExit(str(error)) from error
-    tools = InvestigationTools(GraphRepository(service))
-    if evaluate(tools, settings, args.mode or list(MODES), args.output):
+    if failed:
         raise SystemExit(1)
 
 
@@ -158,6 +175,8 @@ def main() -> None:
             _validate(service)
         elif args.command == "ask":
             _ask(service, settings, args)
+        elif args.command == "chat":
+            _chat(service, settings)
         elif args.command == "eval":
             _evaluate(service, settings, args)
         else:

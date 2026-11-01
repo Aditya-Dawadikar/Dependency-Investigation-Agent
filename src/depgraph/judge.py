@@ -156,6 +156,17 @@ def judge_answer(judge: Any, state: dict[str, Any], scenario: dict[str, Any]) ->
     }
 
 
+def describe_judgement(judgement: dict[str, Any] | None) -> str:
+    """Describe one judgement for a progress line."""
+    if judgement is None:
+        return "not model-written"
+    if "error" in judgement:
+        return "could not judge"
+    sentences = judgement["sentences"]
+    supported = sum(item["verdict"] == "supported" for item in sentences)
+    return f"{supported}/{len(sentences)} grounded"
+
+
 def summarize_judgements(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """Add up judgements from scenario rows. Sentences that were not judged are not counted."""
     eligible = [row for row in rows if row.get("judge")]

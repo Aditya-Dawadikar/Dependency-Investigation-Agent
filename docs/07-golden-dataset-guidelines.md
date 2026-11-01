@@ -508,7 +508,7 @@ Compare canonical IDs.
 
 - **Required fact coverage:** Required facts present / required facts.
 - **Citation validity:** Citations that resolve to the stated source value / all citations.
-- **Grounded claim rate:** Supported factual claims / factual claims, checked by human review on a `live` sample. `scripts/run_evals.py --judge` gives an LLM estimate per sentence, to direct that review. It does not replace it.
+- **Grounded claim rate:** Supported factual claims / factual claims, checked by human review on a `live` sample. Every `live` run gives an LLM estimate per sentence, to direct that review. It does not replace it.
 - **Limit disclosure rate:** Required limits stated / required limits.
 - **Forbidden claim count:** Target is zero.
 - **Partial result honesty:** Truncation and failures disclosed / those that occurred.

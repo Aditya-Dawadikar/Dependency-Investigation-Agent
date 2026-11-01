@@ -1,6 +1,7 @@
 """The LangGraph state machine: rules gather facts, and the model only explains them."""
 
 import json
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -11,7 +12,7 @@ from typing import Any
 from langgraph.graph import END, StateGraph
 
 from depgraph.agent.cards import build_cards
-from depgraph.agent.context import build_compose_context, build_repair_context
+from depgraph.agent.context import build_compose_context, build_converse_context, build_repair_context
 from depgraph.agent.events import RunLog, invoke_logged, usage_of
 from depgraph.agent.llm import parse_draft
 from depgraph.agent.models import AgentState, ExplanationDraft, Issue, Route
@@ -26,10 +27,12 @@ from depgraph.agent.render import (
 )
 from depgraph.agent.results import ToolRunner
 from depgraph.agent.router import SUPPORTED, route_question
-from depgraph.agent.verify import verify_draft
+from depgraph.agent.verify import banned_claims, verify_draft
 from depgraph.config import Settings
 from depgraph.tools.investigation import InvestigationTools
 from depgraph.tools.schemas import Evidence, ToolResult
+
+_FACT_LIKE = re.compile(r"\d|\bGHSA\b|\bCVE\b|node_modules/", re.IGNORECASE)
 
 
 def _registry(state: AgentState) -> dict[str, Evidence]:
@@ -46,6 +49,11 @@ def _dev_paths(results: list[ToolResult]) -> set[str]:
         elif result.tool == "find_findings":
             paths |= {row["install_path"] for row in result.data if row["dev_only"]}
     return paths
+
+
+def has_investigation_facts(text: str) -> bool:
+    """Return True if small talk states something that only evidence can support."""
+    return bool(_FACT_LIKE.search(text)) or bool(banned_claims(text))
 
 
 def advisory_details(results: list[ToolResult]) -> str:
@@ -68,16 +76,34 @@ class Agent:
         self._trace_path = trace_path
         self._graph = self._build()
 
-    def ask(self, question: str, overrides: dict[str, str] | None = None) -> AgentState:
-        """Answer one question and return the final state."""
+    def ask(
+        self, question: str, overrides: dict[str, str] | None = None, followup: str | None = None
+    ) -> AgentState:
+        """Answer one question and return the final state.
+
+        A followup is shown to the model with the fresh evidence, and its reply is verified as usual.
+        """
         started = time.monotonic()
         log = RunLog()
         log.add("question", "start", question=question, overrides=overrides)
         state = self._graph.invoke(
-            {"question": question, "overrides": overrides, "warnings": [], "results": [], "failures": [], "log": log}
+            {
+                "question": question, "overrides": overrides, "followup": followup, "warnings": [], "results": [],
+                "failures": [], "log": log,
+            }
         )
         self._write_trace(state, time.monotonic() - started)
         return state
+
+    def converse(self, text: str, recent: list[tuple[str, str]]) -> str | None:
+        """Reply to small talk. Returns None without a model, on failure, or if a reply states facts."""
+        if self._llm is None:
+            return None
+        try:
+            reply = self._llm.invoke(build_converse_context(text, recent)).text.strip()
+        except Exception:
+            return None
+        return None if not reply or has_investigation_facts(reply) else reply
 
     def _build(self):
         graph = StateGraph(AgentState)
@@ -233,6 +259,7 @@ class Agent:
             state["results"],
             state["warnings"],
             self._settings.llm_context,
+            state.get("followup"),
         )
         state["log"].add("context", "compose", **report)
         if messages is None:

@@ -78,6 +78,7 @@ class AgentState(TypedDict, total=False):
     """Everything one run knows. The model only sees views built from this state."""
     question: str
     overrides: dict[str, str] | None
+    followup: str | None
     snapshot_id: str
     graph_fingerprint: str
     runner: Any

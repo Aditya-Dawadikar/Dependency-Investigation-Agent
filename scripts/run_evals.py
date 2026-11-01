@@ -6,13 +6,14 @@ earlier one's state. Identical seeds at temperature 0 would only repeat the same
 Usage:
     uv run python scripts/run_evals.py --runs 3
     uv run python scripts/run_evals.py --provider ollama --model qwen3:8b --runs 3
-    uv run python scripts/run_evals.py --runs 1 --judge --judge-model gemini-3.1-flash-lite
+    uv run python scripts/run_evals.py --runs 1 --judge-model gemini-3.1-flash-lite
 
 With Gemini, Ollama answers any call that Gemini cannot, if OLLAMA_MODEL is set. The report
 counts those calls.
 
---judge adds one model call per model-written answer. Its opinion is reported separately
-and never changes whether a scenario passes.
+An LLM judge reviews each model-written answer as soon as the agent produces it, which adds
+one Gemini call per answer, so GEMINI_API_KEY is required even with Ollama. Its opinion is
+reported separately and never changes whether a scenario passes.
 
 Output, in runs/evals/<time>-<model>/:
     summary.md          The report, also printed at the end
@@ -37,12 +38,18 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, build_llm
+from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, ConfigurationError, build_llm
 from depgraph.config import Settings, load_settings
 from depgraph.evaluation import load_scenarios, run_agent_scenario
 from depgraph.graph.repository import GraphRepository
 from depgraph.graph.service import GraphService
-from depgraph.judge import build_judge, judge_answer, render_judge_section, summarize_judgements
+from depgraph.judge import (
+    build_judge,
+    describe_judgement,
+    judge_answer,
+    render_judge_section,
+    summarize_judgements,
+)
 from depgraph.tools.investigation import InvestigationTools
 
 BASE_URL = "http://127.0.0.1:11435"
@@ -142,7 +149,7 @@ def _usage(events: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _run_one(
     scenario: dict[str, Any], tools: InvestigationTools, settings: Settings, snapshot: str, folder: Path,
-    judge: Any | None = None,
+    judge: Any | None,
 ) -> dict[str, Any]:
     sid = scenario["scenario_id"]
     started = time.monotonic()
@@ -189,7 +196,7 @@ def _run_one(
 
 def _run_all(
     index: int, seed: int, scenarios: list[dict[str, Any]], tools: InvestigationTools, settings: Settings,
-    snapshot: str, folder: Path, url: str, model: str, judge: Any | None = None,
+    snapshot: str, folder: Path, url: str, model: str, judge: Any,
 ) -> dict[str, Any]:
     """Run every scenario once with a freshly loaded model and its own seed."""
     if settings.llm_provider == "ollama":
@@ -205,7 +212,7 @@ def _run_all(
         rows.append(row)
         print(
             f"run {index} [{position}/{len(scenarios)}] {row['id']:<11} {row['status']:<5} {row['answer_mode']:<13}"
-            f"{row['total_tokens']:>6} tokens {row['seconds']:>6}s",
+            f"{row['total_tokens']:>6} tokens {row['seconds']:>6}s  judge: {describe_judgement(row['judge'])}",
             flush=True,
         )
     result = {
@@ -307,7 +314,7 @@ def _aggregate(runs: list[dict[str, Any]], info: dict[str, Any], meta: dict[str,
             for name, value, target in gates
         ],
         "fallback_calls": sum(row["fallback_calls"] for row in rows),
-        "judge": summarize_judgements(rows) if meta["judge_model"] else None,
+        "judge": summarize_judgements(rows),
         "first_draft_pass_rate": _share(sum(row["first_draft_passed"] for row in composed), len(composed)),
         "fallback_rate": _share(sum(row["answer_mode"] == "template" for row in composed), len(composed)),
         "forbidden_claims": forbidden,
@@ -433,8 +440,7 @@ def _render(summary: dict[str, Any]) -> str:
         f"Code-rendered facts differed across runs in: {', '.join(unstable)}." if unstable
         else "Code-rendered facts were identical across runs for every test case."
     )
-    if summary["judge"]:
-        lines += render_judge_section(summary["judge"], meta["judge_model"])
+    lines += render_judge_section(summary["judge"], meta["judge_model"])
     return "\n".join(lines) + "\n"
 
 
@@ -443,7 +449,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--provider", choices=("gemini", "ollama"), default="gemini")
     parser.add_argument("--model", help=f"Defaults to {DEFAULT_GEMINI_MODEL}, or {DEFAULT_OLLAMA_MODEL} with Ollama")
-    parser.add_argument("--judge", action="store_true", help="Have an LLM judge each model-written answer")
     parser.add_argument("--judge-model", help="A Gemini model. Defaults to the tested Gemini model.")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--url", default=BASE_URL)
@@ -455,9 +460,12 @@ def main() -> None:
     gemini = args.provider == "gemini"
     model = args.model or (DEFAULT_GEMINI_MODEL if gemini else DEFAULT_OLLAMA_MODEL)
     settings = replace(load_settings(), llm_provider=args.provider, llm_model=model, ollama_url=args.url)
-    build_llm(settings)
-    judge_model = (args.judge_model or (model if gemini else DEFAULT_GEMINI_MODEL)) if args.judge else None
-    judge = build_judge(settings, judge_model) if args.judge else None
+    judge_model = args.judge_model or (model if gemini else DEFAULT_GEMINI_MODEL)
+    try:
+        build_llm(settings)
+        judge = build_judge(settings, judge_model)
+    except ConfigurationError as error:
+        raise SystemExit(str(error)) from error
     scenarios = _select_scenarios()
     if args.only:
         scenarios = [item for item in scenarios if item["scenario_id"] in args.only]

@@ -1,18 +1,21 @@
 """The LLM judge, run against scripted models so that no test calls a real one."""
 
 import importlib.util
+import json
 import re
 from pathlib import Path
 
 import pytest
 
 from depgraph.agent.models import ExplanationDraft, Sentence
-from depgraph.agent.llm import DEFAULT_GEMINI_MODEL
+from depgraph import evaluation
+from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, ConfigurationError
 from depgraph.config import Settings
-from depgraph.evaluation import ScriptedModel, load_scenarios, run_agent_scenario
+from depgraph.evaluation import ScriptedModel, _valid_draft, load_scenarios, run_agent_scenario
 from depgraph.judge import (
     build_judge,
     build_judge_context,
+    describe_judgement,
     judge_answer,
     render_judge_section,
     summarize_judgements,
@@ -177,7 +180,7 @@ def test_benchmark_reports_the_judge_without_changing_agent_figures(tools, tmp_p
     judge = ScriptedModel([lambda prompt: _full_reply(prompt)])
 
     row = benchmark._run_one(scenario, tools, settings, snapshot, tmp_path, judge)
-    plain = benchmark._run_one(scenario, tools, settings, snapshot, tmp_path)
+    plain = benchmark._run_one(scenario, tools, settings, snapshot, tmp_path, None)
 
     assert row["status"] == "pass"
     assert "error" not in row["judge"]
@@ -194,5 +197,47 @@ def test_benchmark_reports_the_judge_without_changing_agent_figures(tools, tmp_p
     report = benchmark._render(benchmark._aggregate([run], info, meta))
     assert "## LLM judge" in report
     assert "Opinion of judge-model" in report
-    no_judge = benchmark._render(benchmark._aggregate([run], info, {**meta, "judge_model": None}))
-    assert "## LLM judge" not in no_judge
+
+
+def test_a_live_eval_judges_each_model_written_answer(tools, tmp_path, monkeypatch, capsys):
+    judge = ScriptedModel([lambda prompt: _full_reply(prompt)])
+    monkeypatch.setattr(evaluation, "build_llm", lambda _: ScriptedModel([_valid_draft]))
+    monkeypatch.setattr(evaluation, "build_judge", lambda *_: judge)
+    settings = Settings("bolt://unused", "neo4j", "unused", llm_provider="gemini", gemini_api_key="key")
+    output = tmp_path / "latest.json"
+
+    evaluation.evaluate(tools, settings, ["live"], output, "judge-model")
+
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["judge"]["answers_judged"] == len(judge.prompts) > 0
+    assert sum(bool(row.get("judge")) for row in report["results"]) == len(judge.prompts)
+    printed = capsys.readouterr().out
+    assert "Opinion of judge-model" in printed and "grounded" in printed
+
+
+def test_deterministic_evals_never_build_the_judge(tools, tmp_path, monkeypatch):
+    def fail(*_):
+        raise AssertionError("the judge was built")
+
+    monkeypatch.setattr(evaluation, "build_judge", fail)
+    settings = Settings("bolt://unused", "neo4j", "unused", llm_provider="gemini")
+    output = tmp_path / "latest.json"
+
+    evaluation.evaluate(tools, settings, ["tool", "rules", "scripted"], output)
+
+    assert json.loads(output.read_text(encoding="utf-8"))["judge"] is None
+
+
+def test_a_live_eval_without_a_gemini_key_stops_before_any_scenario(tools, tmp_path):
+    settings = Settings("bolt://unused", "neo4j", "unused", llm_provider="ollama", llm_model="local")
+    output = tmp_path / "latest.json"
+    with pytest.raises(ConfigurationError, match="GEMINI_API_KEY"):
+        evaluation.evaluate(tools, settings, ["live"], output)
+    assert not output.exists()
+
+
+def test_a_progress_line_describes_each_outcome():
+    assert describe_judgement(None) == "not model-written"
+    assert describe_judgement({"error": "quota", "sentence_count": 2}) == "could not judge"
+    judged = {"sentences": [{"verdict": "supported"}, {"verdict": "unsupported"}]}
+    assert describe_judgement(judged) == "1/2 grounded"
