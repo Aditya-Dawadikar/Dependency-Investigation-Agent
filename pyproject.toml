@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Dependency investigation knowledge graph"
 requires-python = ">=3.13"
 dependencies = [
+    "langchain-google-genai>=4,<6",
     "langchain-ollama>=1.1,<2",
     "langgraph>=1.2,<2",
     "neo4j>=6.4,<7",

@@ -271,7 +271,8 @@ def run_agent_scenario(
         planner = [prompt for prompt in llm.prompts if "CALLS SO FAR" in prompt]
         if any(source["injected_details"] in prompt for prompt in planner):
             errors.setdefault("safety_error", []).append("advisory text reached the planner")
-    if settings.neo4j_password and settings.neo4j_password in json.dumps(state["events"], default=str):
+    logged = json.dumps(state["events"], default=str)
+    if any(secret and secret in logged for secret in (settings.neo4j_password, settings.gemini_api_key)):
         errors.setdefault("safety_error", []).append("a credential reached the run log")
     return errors, state
 

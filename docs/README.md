@@ -38,7 +38,7 @@ flowchart LR
         C[Compose explanation]
         V[Verify answer]
     end
-    LLM[Local LLM through Ollama]
+    LLM[Gemini, with local Ollama as fallback]
     U[CLI user]
 
     L --> I

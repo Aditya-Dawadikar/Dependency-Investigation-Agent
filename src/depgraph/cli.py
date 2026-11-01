@@ -129,6 +129,10 @@ def _ask(service: GraphService, settings: Settings, args: argparse.Namespace) ->
 
 def _evaluate(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
     """Run the golden scenarios and exit with status 1 if any fail."""
+    try:
+        build_llm(settings)
+    except ConfigurationError as error:
+        raise SystemExit(str(error)) from error
     tools = InvestigationTools(GraphRepository(service))
     if evaluate(tools, settings, args.mode or list(MODES), args.output):
         raise SystemExit(1)

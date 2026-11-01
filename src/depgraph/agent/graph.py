@@ -12,7 +12,7 @@ from langgraph.graph import END, StateGraph
 
 from depgraph.agent.cards import build_cards
 from depgraph.agent.context import build_compose_context, build_repair_context
-from depgraph.agent.events import RunLog, invoke_logged
+from depgraph.agent.events import RunLog, invoke_logged, usage_of
 from depgraph.agent.llm import parse_draft
 from depgraph.agent.models import AgentState, ExplanationDraft, Issue, Route
 from depgraph.agent.planner import plan_with_llm
@@ -215,10 +215,9 @@ class Agent:
         except Exception as error:
             warnings = [*state["warnings"], f"The model was unavailable, so a rule-based template was used: {error}"]
             return {"draft": None, "llm_calls": calls, "warnings": warnings}
-        metadata = getattr(response, "response_metadata", None) or {}
-        update = {"llm_calls": calls, "prompt_tokens": metadata.get("prompt_eval_count")}
+        update = {"llm_calls": calls, "prompt_tokens": usage_of(response)["prompt_tokens"]}
         try:
-            return {**update, "draft": parse_draft(response.content), "issues": []}
+            return {**update, "draft": parse_draft(response.text), "issues": []}
         except ValueError as error:
             return {
                 **update,

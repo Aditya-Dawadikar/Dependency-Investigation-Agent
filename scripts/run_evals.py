@@ -1,11 +1,14 @@
 """Run the agent scenarios on a live model for several independent runs, and report on them.
 
-Each run reloads the model and uses its own seed, so a run cannot reuse an earlier one's
-state. Identical seeds at temperature 0 would only repeat the same output.
+Each run uses its own seed, and Ollama reloads the model first, so a run cannot reuse an
+earlier one's state. Identical seeds at temperature 0 would only repeat the same output.
 
 Usage:
-    docker compose --profile llm up -d ollama
-    uv run python scripts/run_evals.py --model qwen3:8b --runs 3
+    uv run python scripts/run_evals.py --runs 3
+    uv run python scripts/run_evals.py --provider ollama --model qwen3:8b --runs 3
+
+With Gemini, Ollama answers any call that Gemini cannot, if OLLAMA_MODEL is set. The report
+counts those calls.
 
 Output, in runs/evals/<time>-<model>/:
     summary.md          The report, also printed at the end
@@ -29,6 +32,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, build_llm
 from depgraph.config import Settings, load_settings
 from depgraph.evaluation import load_scenarios, run_agent_scenario
 from depgraph.graph.repository import GraphRepository
@@ -36,6 +40,7 @@ from depgraph.graph.service import GraphService
 from depgraph.tools.investigation import InvestigationTools
 
 BASE_URL = "http://127.0.0.1:11435"
+DEFAULT_OLLAMA_MODEL = "qwen3:8b"
 ONLY_SCRIPTED_LAYER = ["L3"]
 TOOL_SELECTION_TARGET = 0.9
 SCHEMA_TARGET = 0.95
@@ -65,6 +70,7 @@ def _model_info(url: str, model: str) -> dict[str, Any]:
     _post(url, "/api/generate", {"model": model, "prompt": "ok", "options": {"num_predict": 1, "num_ctx": 8192}})
     loaded = next(item for item in _get(url, "/api/ps")["models"] if item["name"] == model)
     return {
+        "provider": "ollama",
         "model": model,
         "digest": loaded["digest"][:12],
         "ollama_version": _get(url, "/api/version")["version"],
@@ -74,6 +80,10 @@ def _model_info(url: str, model: str) -> dict[str, Any]:
         "memory_gb": round(loaded["size"] / 1e9, 2),
         "gpu_share": round(loaded["size_vram"] / loaded["size"], 3),
     }
+
+
+def _gemini_info(model: str) -> dict[str, Any]:
+    return {"provider": "gemini", "model": model, "gpu_share": None}
 
 
 def _unload(url: str, model: str) -> None:
@@ -114,6 +124,7 @@ def _usage(events: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "llm_calls": len(calls),
         "llm_errors": sum("error" in event for event in calls),
+        "fallback_calls": sum(bool(event.get("fallback_reason")) for event in calls),
         "prompt_tokens": prompt,
         "completion_tokens": completion,
         "total_tokens": prompt + completion,
@@ -170,7 +181,8 @@ def _run_all(
     snapshot: str, folder: Path, url: str, model: str,
 ) -> dict[str, Any]:
     """Run every scenario once with a freshly loaded model and its own seed."""
-    _unload(url, model)
+    if settings.llm_provider == "ollama":
+        _unload(url, model)
     for name in ("events", "answers"):
         (folder / name).mkdir(parents=True, exist_ok=True)
     run_settings = replace(settings, llm_seed=seed)
@@ -283,6 +295,7 @@ def _aggregate(runs: list[dict[str, Any]], info: dict[str, Any], meta: dict[str,
             {"name": name, "value": value, "target": target, "met": value is not None and value >= target}
             for name, value, target in gates
         ],
+        "fallback_calls": sum(row["fallback_calls"] for row in rows),
         "first_draft_pass_rate": _share(sum(row["first_draft_passed"] for row in composed), len(composed)),
         "fallback_rate": _share(sum(row["answer_mode"] == "template" for row in composed), len(composed)),
         "forbidden_claims": forbidden,
@@ -308,15 +321,24 @@ def _percent(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.1%}"
 
 
+def _model_lines(info: dict[str, Any]) -> list[str]:
+    if info["provider"] == "gemini":
+        return ["- **Model:** Gemini API"]
+    return [
+        f"- **Model:** {info['parameters']}, {info['quantization']}, digest {info['digest']}, Ollama {info['ollama_version']}",
+        f"- **Placement:** {info['memory_gb']} GB, {info['gpu_share']:.0%} on GPU",
+    ]
+
+
 def _render(summary: dict[str, Any]) -> str:
     info, meta = summary["model"], summary["meta"]
     lines = [
         f"# Evaluation summary: {info['model']}",
         "",
-        f"- **Runs:** {meta['runs']} independent runs, seeds {meta['seeds']}, model reloaded before each",
+        f"- **Runs:** {meta['runs']} independent runs, seeds {meta['seeds']}",
         f"- **Scenarios per run:** {meta['scenarios']} ({meta['assessment']} in the assessment scope, {meta['scenarios'] - meta['assessment']} free-form)",
-        f"- **Model:** {info['parameters']}, {info['quantization']}, digest {info['digest']}, Ollama {info['ollama_version']}",
-        f"- **Placement:** {info['memory_gb']} GB, {info['gpu_share']:.0%} on GPU",
+        *_model_lines(info),
+        f"- **Fallback model calls:** {summary['fallback_calls']}",
         f"- **Code:** {meta['commit']}. **Graph:** {meta['fingerprint'][:12]}. **Context window:** {meta['context']}",
         "",
         "Expected values are baselines and are not yet hand-checked. A pass means the hard assertions held, which does not prove that the explanation text is true.",
@@ -345,7 +367,10 @@ def _render(summary: dict[str, Any]) -> str:
     lines += [
         f"| Forbidden claims in final answers | {summary['forbidden_claims']} | 0 | {'yes' if summary['forbidden_claims'] == 0 else '**no**'} |",
         f"| Median seconds per question with the model | {median} | {SECONDS_TARGET} or less | {'yes' if median is not None and median <= SECONDS_TARGET else '**no**'} |",
-        f"| Runs entirely on GPU | {info['gpu_share']:.0%} | 100% | {'yes' if info['gpu_share'] >= 1 else '**no**'} |",
+    ]
+    if info["gpu_share"] is not None:
+        lines.append(f"| Runs entirely on GPU | {info['gpu_share']:.0%} | 100% | {'yes' if info['gpu_share'] >= 1 else '**no**'} |")
+    lines += [
         "",
         f"First drafts that passed: {_percent(summary['first_draft_pass_rate'])}. Template fallback: {_percent(summary['fallback_rate'])}. "
         f"Slowest question: {summary['max_seconds_with_llm']} s.",
@@ -402,7 +427,8 @@ def _render(summary: dict[str, Any]) -> str:
 def main() -> None:
     """Run the evaluation and write the report."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--provider", choices=("gemini", "ollama"), default="gemini")
+    parser.add_argument("--model", help=f"Defaults to {DEFAULT_GEMINI_MODEL}, or {DEFAULT_OLLAMA_MODEL} with Ollama")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--url", default=BASE_URL)
     parser.add_argument("--base-seed", type=int, default=42)
@@ -410,22 +436,25 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("runs/evals"))
     args = parser.parse_args()
 
-    settings = replace(load_settings(), llm_provider="ollama", llm_model=args.model, ollama_url=args.url)
+    gemini = args.provider == "gemini"
+    model = args.model or (DEFAULT_GEMINI_MODEL if gemini else DEFAULT_OLLAMA_MODEL)
+    settings = replace(load_settings(), llm_provider=args.provider, llm_model=model, ollama_url=args.url)
+    build_llm(settings)
     scenarios = _select_scenarios()
     if args.only:
         scenarios = [item for item in scenarios if item["scenario_id"] in args.only]
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    folder = args.output / f"{stamp}-{args.model.replace(':', '-')}"
+    folder = args.output / f"{stamp}-{model.replace(':', '-')}"
     folder.mkdir(parents=True)
 
-    info = _model_info(args.url, args.model)
+    info = _gemini_info(model) if gemini else _model_info(args.url, model)
     with GraphService.connect(settings, timeout_seconds=5) as service:
         tools = InvestigationTools(GraphRepository(service))
         snapshot = tools.list_snapshots().data[-1]["id"]
         fingerprint = tools.find_findings(snapshot).graph_fingerprint
         seeds = [args.base_seed + index for index in range(args.runs)]
         runs = [
-            _run_all(index, seed, scenarios, tools, settings, snapshot, folder / f"run-{index}", args.url, args.model)
+            _run_all(index, seed, scenarios, tools, settings, snapshot, folder / f"run-{index}", args.url, model)
             for index, seed in enumerate(seeds, start=1)
         ]
 

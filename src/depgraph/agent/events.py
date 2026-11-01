@@ -42,8 +42,9 @@ def usage_of(response: Any) -> dict[str, Any]:
         "prompt_ms": metadata.get("prompt_eval_duration"),
         "completion_ms": metadata.get("eval_duration"),
     }
-    prompt = metadata.get("prompt_eval_count")
-    completion = metadata.get("eval_count")
+    tokens = getattr(response, "usage_metadata", None) or {}
+    prompt = metadata.get("prompt_eval_count", tokens.get("input_tokens"))
+    completion = metadata.get("eval_count", tokens.get("output_tokens"))
     return {
         "prompt_tokens": prompt,
         "completion_tokens": completion,
@@ -66,15 +67,18 @@ def invoke_logged(model: Any, messages: Sequence[Any], log: RunLog, stage: str) 
         seconds = time.monotonic() - started
         log.add("llm_call", stage, prompt=prompt, error=str(error), wall_ms=round(seconds * 1000))
         raise
+    metadata = getattr(response, "response_metadata", None) or {}
     log.add(
         "llm_call",
         stage,
         prompt=prompt,
-        reply=response.content,
+        reply=response.text,
         tool_calls=[
             {"name": call["name"], "args": call.get("args")} for call in getattr(response, "tool_calls", None) or []
         ],
         wall_ms=round((time.monotonic() - started) * 1000),
+        answered_by=metadata.get("answered_by"),
+        fallback_reason=metadata.get("fallback_reason"),
         **usage_of(response),
     )
     return response

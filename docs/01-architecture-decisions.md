@@ -15,7 +15,7 @@
 | Graph store | Neo4j Community in local Docker | Image `neo4j:2026.07.1` |
 | Database client | Official `neo4j` Python driver | 6.4.1 |
 | Agent orchestration | LangGraph `StateGraph` | 1.2.19 |
-| LLM runtime | Local Ollama through `langchain-ollama` | 1.1.0; Ollama 0.9.5 is running here |
+| LLM runtime | Gemini API through `langchain-google-genai`, with local Ollama through `langchain-ollama` as the fallback | 4.4.2 and 1.1.0; Ollama 0.34.3 in Compose |
 | Version logic | `node-semver` port, imported as `nodesemver` | 0.9.1 |
 | Tool interface | In-process typed Python functions | Not applicable |
 | Exploration | Neo4j Browser on localhost, plus CLI commands | Not applicable |
@@ -142,7 +142,7 @@ Ingestion is a write path, so `graph/writer.py` uses the service's transactions 
 | Instruction | Effect |
 |---|---|
 | "Build the graph once from those inputs" | Replaced by persistent ingestion with CRUD |
-| No hosted service | Still met: Neo4j and Ollama run locally |
+| No hosted service | Still met for what this project runs: Neo4j and Ollama are local. Gemini is an external API, so prompts, including package names and advisory text, go to Google. The brief allows any AI model. |
 | No full UI | Still met: Neo4j Browser is an existing tool |
 | No continuous monitoring or automatic upgrades | Still met: all ingestion and analysis is on demand |
 | Inputs unchanged, NodeGoat not installed or run | Still met |
@@ -151,7 +151,7 @@ Ingestion is a write path, so `graph/writer.py` uses the service's transactions 
 ## Open items
 
 1. **LLM model.** The machine has an RTX 4060 with 8 GB of VRAM, 32 GB of RAM, and 24 logical CPUs. Public sources conflict on tool-calling support for small Qwen models, and most are unverified blogs. Qwen3 8B and Qwen2.5 7B are starting candidates. Run them on this machine and pick by measurement using [these criteria](04-generation-architecture.md#model-selection-benchmark).
-2. **Available model.** `qwen3:8b` runs in the `llm` Compose profile on port 11435, entirely on GPU at 6.19 GB. `scripts/run_evals.py` measured it on 2026-10-31. It missed the targets for free-form tool selection (66.7%) and verified answers (76.2%), so `LLM_PROVIDER=none` stays the default. Those three runs were identical, because a seed has no effect at temperature 0, so they show repeatability and not variance. The planner's tool descriptions also need fixing before this result is final.
+2. **Available model.** `qwen3:8b` runs in the `llm` Compose profile on port 11435, entirely on GPU at 6.19 GB. `scripts/run_evals.py` measured it on 2026-10-31. It missed the targets for free-form tool selection (66.7%) and verified answers (76.2%), so it serves as the fallback and Gemini is the primary model. Gemini has no full benchmark result yet. Those three runs were identical, because a seed has no effect at temperature 0, so they show repeatability and not variance. The planner's tool descriptions also need fixing before this result is final.
 3. **Reviewer setup.** Docker and a model download add steps. The README must list them, along with no-LLM mode.
 4. **Neo4j licensing.** Search results for the Community licence were only third-party. Confirm it on Neo4j's licensing page before relying on it.
 5. **Issue tracker.** The GitHub issues still describe the earlier in-memory Node design and need updating.

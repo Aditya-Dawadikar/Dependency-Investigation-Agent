@@ -428,26 +428,21 @@ This mode also supplies the expected fallback text, so tests can cover it withou
 
 ## LLM configuration
 
-```python
-def build_llm(settings: Settings) -> BaseChatModel | None:
-    if settings.llm_provider == "none":
-        return None
-    if settings.llm_provider == "ollama":
-        return ChatOllama(
-            model=settings.llm_model,
-            base_url=settings.ollama_url,
-            temperature=0,
-            seed=settings.llm_seed,
-            num_ctx=settings.llm_context,
-        )
-    raise ConfigurationError(settings.llm_provider)
-```
+Gemini is the primary model and Ollama is the fallback. `build_llm` returns a `FallbackModel` that tries each model in order:
+
+1. Gemini answers.
+2. If the Gemini call raises an error, such as a quota, network, or key error, Ollama answers the same call.
+3. If Ollama also fails, the agent uses the existing path: the planner stops, or `template_explain` writes the answer.
+
+The switch is per call, so one answer can mix models. A reply that fails verification is not an error here, and goes through repair as usual. Each `llm_call` event records `answered_by` and `fallback_reason`, and `scripts/run_evals.py` reports the number of fallback calls.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `LLM_PROVIDER` | `none` | `none` or `ollama` |
-| `LLM_MODEL` | To be selected | Model tag |
-| `OLLAMA_URL` | `http://127.0.0.1:11434` | Local Ollama address |
+| `LLM_PROVIDER` | `none` | `gemini`, `ollama`, or `none`. `.env.example` sets `gemini`. |
+| `LLM_MODEL` | `gemini-3.5-flash` with Gemini | Primary model. Required with `ollama`. |
+| `GEMINI_API_KEY` | None | Required with `gemini` |
+| `OLLAMA_MODEL` | None | Fallback model. With no value, there is no fallback. |
+| `OLLAMA_URL` | `http://127.0.0.1:11435` | Local Ollama address, as published by Compose |
 | `LLM_TIMEOUT_SECONDS` | `120` | Time limit for a call |
 | `LLM_SEED` | `42` | Reduces run-to-run variation |
 | `LLM_CONTEXT` | `8192` | Context window |
@@ -455,7 +450,7 @@ def build_llm(settings: Settings) -> BaseChatModel | None:
 | `MAX_TOOL_CALLS` | `12` | Tool call limit |
 | `MAX_REPAIR_ATTEMPTS` | `1` | Repair limit |
 
-These defaults are starting values. Benchmarking may change them. The default provider is `none` so a fresh setup runs without a model.
+These defaults are starting values. Benchmarking may change them. `LLM_PROVIDER=none` still runs the system without a model.
 
 The `build_llm` factory leaves room for another provider later. Phase 1 needs no paid service.
 
