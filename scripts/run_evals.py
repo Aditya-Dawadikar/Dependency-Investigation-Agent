@@ -360,7 +360,7 @@ def _render(summary: dict[str, Any]) -> str:
         f"- **Fallback model calls:** {summary['fallback_calls']}",
         f"- **Code:** {meta['commit']}. **Graph:** {meta['fingerprint'][:12]}. **Context window:** {meta['context']}",
         "",
-        "Expected values are baselines and are not yet hand-checked. A pass means the hard assertions held, which does not prove that the explanation text is true.",
+        "Expected values were hand-checked by Aditya. A pass means the hard assertions held, which does not prove that the explanation text is true.",
         "",
         "## Runs",
         "",
@@ -466,7 +466,10 @@ def main() -> None:
         judge = build_judge(settings, judge_model)
     except ConfigurationError as error:
         raise SystemExit(str(error)) from error
+
+    # selects scenarios for evaluation
     scenarios = _select_scenarios()
+    
     if args.only:
         scenarios = [item for item in scenarios if item["scenario_id"] in args.only]
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")

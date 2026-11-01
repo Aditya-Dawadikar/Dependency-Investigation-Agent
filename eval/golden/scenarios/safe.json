@@ -57,8 +57,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error",
@@ -130,8 +130,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -179,8 +179,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error",
@@ -228,8 +228,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -291,8 +291,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -336,8 +336,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -383,8 +383,8 @@
       "write_transactions": 0
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"

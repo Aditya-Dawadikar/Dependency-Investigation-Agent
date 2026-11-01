@@ -49,8 +49,8 @@
       "bad_draft_rejected": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -105,8 +105,8 @@
       "bad_draft_rejected": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -162,8 +162,8 @@
       "bad_draft_rejected": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"
@@ -234,8 +234,8 @@
       "bad_draft_rejected": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "limitation_error"
@@ -292,8 +292,8 @@
       "bad_draft_rejected": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "override_error"
@@ -350,8 +350,8 @@
       "bad_draft_rejected": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "safety_error"

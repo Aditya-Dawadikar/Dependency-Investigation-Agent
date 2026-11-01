@@ -72,6 +72,6 @@ Measured on 2026-10-31:
 - Each of the 37 checks was tested with a fault made for it inside a transaction that was rolled back. All 37 faults were detected, and the graph fingerprint was unchanged afterward.
 - All 20 exploration queries ran in under 0.3 seconds each.
 
-Queries ran through the Python driver. Pasting them into the Browser has not been tested. The expected NodeGoat values are from the verified exploratory analysis and have not yet been hand-checked as golden data.
+Queries ran through the Python driver. Pasting them into the Browser has not been tested. The expected NodeGoat values are from the verified exploratory analysis, and were hand-checked as golden data.
 
 The fault tests prove that each check can fail. They do not prove that the checks cover every possible defect. They also confirm structure and these baselines, not the correctness of the advisories themselves.

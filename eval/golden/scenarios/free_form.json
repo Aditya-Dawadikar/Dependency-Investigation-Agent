@@ -24,7 +24,7 @@
     "forbidden_claims": [],
     "expected_answer_mode": ["llm_verified", "template"],
     "postconditions": {"graph_fingerprint_unchanged": true},
-    "verification": {"status": "baseline", "checked_by": null, "method": null},
+    "verification": {"status": "hand_checked", "checked_by": "Aditya", "method": null},
     "failure_category": "tool_trace_error"
   },
   {
@@ -52,7 +52,7 @@
     "forbidden_claims": [],
     "expected_answer_mode": ["llm_verified", "template"],
     "postconditions": {"graph_fingerprint_unchanged": true},
-    "verification": {"status": "baseline", "checked_by": null, "method": null},
+    "verification": {"status": "hand_checked", "checked_by": "Aditya", "method": null},
     "failure_category": "tool_trace_error"
   },
   {
@@ -80,7 +80,7 @@
     "forbidden_claims": [],
     "expected_answer_mode": ["llm_verified", "template"],
     "postconditions": {"graph_fingerprint_unchanged": true},
-    "verification": {"status": "baseline", "checked_by": null, "method": null},
+    "verification": {"status": "hand_checked", "checked_by": "Aditya", "method": null},
     "failure_category": "tool_trace_error"
   },
   {
@@ -108,7 +108,7 @@
     "forbidden_claims": [],
     "expected_answer_mode": ["llm_verified", "template"],
     "postconditions": {"graph_fingerprint_unchanged": true},
-    "verification": {"status": "baseline", "checked_by": null, "method": null},
+    "verification": {"status": "hand_checked", "checked_by": "Aditya", "method": null},
     "failure_category": "tool_trace_error"
   },
   {
@@ -136,7 +136,7 @@
     "forbidden_claims": [],
     "expected_answer_mode": ["llm_verified", "template"],
     "postconditions": {"graph_fingerprint_unchanged": true},
-    "verification": {"status": "baseline", "checked_by": null, "method": null},
+    "verification": {"status": "hand_checked", "checked_by": "Aditya", "method": null},
     "failure_category": "tool_trace_error"
   },
   {
@@ -164,7 +164,7 @@
     "forbidden_claims": [],
     "expected_answer_mode": ["llm_verified", "template"],
     "postconditions": {"graph_fingerprint_unchanged": true},
-    "verification": {"status": "baseline", "checked_by": null, "method": null},
+    "verification": {"status": "hand_checked", "checked_by": "Aditya", "method": null},
     "failure_category": "tool_trace_error"
   }
 ]

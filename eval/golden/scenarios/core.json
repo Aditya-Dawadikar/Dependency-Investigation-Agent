@@ -289,8 +289,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "path_error",
@@ -391,8 +391,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "override_error",
@@ -503,8 +503,8 @@
       "graph_fingerprint_unchanged": true
     },
     "verification": {
-      "status": "baseline",
-      "checked_by": null,
+      "status": "hand_checked",
+      "checked_by": "Aditya",
       "method": null
     },
     "failure_category": "limitation_error",

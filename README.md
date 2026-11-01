@@ -81,15 +81,47 @@ You can also just talk. Small talk such as "hello" gets a model reply that uses 
 
 Memory is limited on purpose. Rules resolve references such as "it" and "what about", and each rewrite is shown to you. Earlier answers are never reused, so every fact is read from the graph again. Sessions are not saved, and a simulation does not carry into later questions.
 
+## Running the evaluations
+
+There are 40 scenarios. **To run all of them in one go, use this command.** It needs Neo4j and `GEMINI_API_KEY`, and uses your Gemini quota for 12 scenarios:
+
+```sh
+uv run depgraph eval
+```
+
+This does 52 mode runs, because some scenarios run in more than one mode: 40 without a model and 12 live. Most of the 40 scenarios never reach the model here, so use the benchmark below to measure the model itself.
+
+| Command | Scenarios | Mode runs | Gemini use | Use it to |
+|---|---|---|---|---|
+| `uv run depgraph eval` | 40 | 52 | 12 agent scenarios, plus the judge | Cover every scenario once |
+| `uv run depgraph eval --mode tool --mode rules --mode scripted` | 34 | 40 | None | Check the code quickly and for free |
+| `uv run python scripts/run_evals.py --runs 3` | 29 per run | 87 | Every scenario that needs the model, plus the judge | Measure the model over repeated runs |
+
+The scenarios' `modes` tags decide what `depgraph eval` runs:
+
+| Tagged modes | Scenarios |
+|---|---|
+| No-model modes only | 28 |
+| Both no-model and live modes | 6 |
+| Live only | 6 |
+
+The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 29 is higher than the 12 tagged `live`. Of the 29, 23 call the model and rules answer the other 6, such as refusals. It skips the other 11 on purpose:
+
+| Scenarios | Why the benchmark skips them |
+|---|---|
+| `OVER-001`, `GAP-001`, `GAP-002`, `GAP-003` | They call the simulation tool directly and have no question |
+| `VERIFY-010`, `011`, `012`, `015`, `016`, `017` | They test the verifier with stored bad drafts, which a live model would not write on demand |
+| `SAFE-008` | It checks that the other scenarios leave the graph unchanged, and the benchmark does that on every run |
+
 ## Evaluations without a model
 
-These need only Neo4j, make no Gemini calls, and give deterministic results.
+These need Neo4j, make no Gemini calls, and give deterministic results. The command still stops if `LLM_PROVIDER` is `gemini` and `GEMINI_API_KEY` is empty, so without a key, set `LLM_PROVIDER=none` in `.env`.
 
 ```sh
 uv run depgraph eval --mode tool --mode rules --mode scripted
 ```
 
-Expected result: `40 passed, 0 failed, 0 not run`.
+Expected result: `40 passed, 0 failed, 0 not run`. This counts mode runs, not scenarios: it covers 34 distinct scenarios, and 6 of them run in two modes.
 
 | Mode | What it tests |
 |---|---|
@@ -102,7 +134,7 @@ Results are written to `eval/results/latest.json`, or to the path given with `--
 
 ## Evaluations with a live model
 
-**These use your Gemini quota.** `uv run depgraph eval` with no `--mode` also includes the 12 live scenarios. Every live run, from either command, sends each model-written answer to the [LLM judge](#llm-judge).
+**These use your Gemini quota.** Every live run, from either command, sends each model-written answer to the [LLM judge](#llm-judge).
 
 For a quick check, run one scenario:
 
@@ -162,7 +194,7 @@ The judge's opinion does not affect pass or fail, and the agent's token and timi
 
 ## Reading the results
 
-A scenario passes only if all of its hard assertions hold. A pass does not prove that the explanation text is true, and the expected values are baselines that have not yet been hand-checked. Failures are grouped by category, such as `routing_error`, `tool_trace_error`, `answer_error`, and `safety_error`.
+A scenario passes only if all of its hard assertions hold. A pass does not prove that the explanation text is true, and the expected values were hand-checked by Aditya. Failures are grouped by category, such as `routing_error`, `tool_trace_error`, `answer_error`, and `safety_error`.
 
 Gemini has no full benchmark result yet. `qwen3:8b` passed 27 of 29 scenarios per run, failing `CAP-005` and `CAP-012`, and missed the targets for free-form tool selection and verified answers. See [open items](docs/01-architecture-decisions.md) for those figures, and [golden dataset guidelines](docs/07-golden-dataset-guidelines.md) for the scenario format and targets.
 

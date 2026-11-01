@@ -8,7 +8,7 @@
 
 Use this document to generate the golden dataset. Each ID in the [catalog](#5-scenario-catalog) becomes one or more scenario records using the [schema](#4-scenario-record-schema).
 
-> **Status:** The 34 assessment scenarios are in `eval/golden/scenarios`, and `depgraph eval` runs them. The expected values are still measured baselines. No gate counts until they are hand-checked. See [verification status](#32-verification-status).
+> **Status:** The 34 assessment scenarios are in `eval/golden/scenarios`, and `depgraph eval` runs them. All 40 scenarios are marked `hand_checked`, so they count toward the gates. See [verification status](#32-verification-status).
 >
 > The scenario files add fields to the [schema](#4-scenario-record-schema): `required_text` lists text that the answer must contain, and `scripted_draft`, `expected_rejection`, `tool_call_plan`, `fixture_spec`, `open_blockers`, and `unresolved` support specific cases.
 
