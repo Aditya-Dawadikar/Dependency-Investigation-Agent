@@ -14,6 +14,7 @@ from typing import Any
 
 from langchain_core.messages import AIMessage
 
+from depgraph.agent.chat import Chat
 from depgraph.agent.graph import Agent
 from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, build_llm
 from depgraph.agent.render import GAPS
@@ -221,9 +222,86 @@ def _scripted_outputs(scenario: dict[str, Any]) -> list[Any]:
     return [draft, draft] if draft else [_valid_draft]
 
 
+class _RecordingAgent:
+    """Passes the chat's calls to the agent and keeps the state of each question it asks."""
+
+    def __init__(self, agent: Agent):
+        self._agent = agent
+        self.states: list[dict[str, Any]] = []
+
+    def ask(self, question: str, overrides: dict[str, str] | None = None, followup: str | None = None) -> Any:
+        state = self._agent.ask(question, overrides, followup)
+        self.states.append(state)
+        return state
+
+    def converse(self, text: str, recent: list[tuple[str, str]]) -> str | None:
+        return self._agent.converse(text, recent)
+
+
+def _run_conversation(scenario: dict[str, Any], agent: Agent) -> dict[str, Any]:
+    """Send each turn through the chat layer, as a user would, and keep what each turn did.
+
+    The final turn is scored like a single question: its tool calls, and the text the user
+    saw. Events and tokens cover the whole conversation.
+    """
+    recorder = _RecordingAgent(agent)
+    shown: list[str] = []
+    chat = Chat(recorder, shown.append)
+    turns = []
+    for text in scenario["input"]["turns"]:
+        shown.clear()
+        asked = len(recorder.states)
+        chat.handle(text)
+        state = recorder.states[-1] if len(recorder.states) > asked else None
+        turns.append({"asked": text, "state": state, "output": "\n".join(shown).strip()})
+    last = turns[-1]["state"] or {}
+    runner = last.get("runner")
+    return {
+        **last,
+        "route": last.get("route"),
+        "answer": turns[-1]["output"],
+        "answer_mode": last.get("answer_mode"),
+        "calls": runner.calls if runner else [],
+        "events": [event for turn in turns if turn["state"] for event in turn["state"]["log"].events],
+        "retrieved": last.get("results", []),
+        "turns": turns,
+    }
+
+
+def _check_turns(scenario: dict[str, Any], turns: Sequence[dict[str, Any]], mode: str) -> dict[str, list[str]]:
+    """Check every turn: whether the agent ran, what it was asked, and what the user saw.
+
+    A turn's intent is reported as a routing error, so versions without a router skip it.
+    """
+    errors: dict[str, list[str]] = {}
+    for index, (expected, turn) in enumerate(zip(scenario.get("expected_turns", []), turns), start=1):
+        state = turn["state"]
+        problems = []
+        if expected["agent"] != (state is not None):
+            problems.append("the agent ran" if state else "the agent did not run")
+        if state is not None:
+            if expected.get("resolved") and state["question"] != expected["resolved"]:
+                problems.append(f"asked {state['question']!r}, expected {expected['resolved']!r}")
+            route = state.get("route")
+            if expected.get("intent") and (route is None or route.intent != expected["intent"]):
+                errors.setdefault("routing_error", []).append(
+                    f"turn {index}: intent {route.intent if route else None}, expected {expected['intent']}"
+                )
+            modes = list(expected.get("answer_mode", []))
+            if mode == "live" and "template" in modes:
+                modes.append("llm_verified")
+            if modes and state.get("answer_mode") not in modes:
+                problems.append(f"answer mode {state.get('answer_mode')}, expected {modes}")
+        problems += [f"missing text: {text}" for text in expected.get("output_contains", []) if text not in turn["output"]]
+        errors.setdefault("conversation_error", []).extend(f"turn {index}: {problem}" for problem in problems)
+    return {category: items for category, items in errors.items() if items}
+
+
 def _run_agent(scenario: dict[str, Any], tools: Any, settings: Settings, llm: Any | None) -> dict[str, Any]:
     source = scenario["input"]
     agent = Agent(tools, settings, llm)
+    if "turns" in source:
+        return _run_conversation(scenario, agent)
     if "action" in source:
         first = agent.ask("What if top-level Lodash were 4.17.21?")
         second = agent.ask(_scenario_question("CORE-001"))
@@ -276,6 +354,8 @@ def run_agent_scenario(
     expected = scenario["expected_route"]
     if expected and (route is None or route.intent != expected["intent"]):
         errors["routing_error"] = [f"intent {route.intent if route else None}, expected {expected['intent']}"]
+    for category, items in _check_turns(scenario, state.get("turns", []), mode).items():
+        errors.setdefault(category, []).extend(items)
     trace = _check_trace(scenario, state["calls"], snapshot)
     if trace:
         errors["tool_trace_error"] = trace
@@ -301,6 +381,24 @@ def run_agent_scenario(
     errors, state["not_applicable"] = split_incompatible(errors, settings.agent_variant)
     state["flags"] = diagnose(errors, state, settings.agent_variant)
     return errors, state
+
+
+# What each agent version has. A scenario's "requires" names parts it cannot pass without.
+VARIANT_COMPONENTS = {
+    "routed": frozenset({"intent_router", "clarifying_plan", "planner"}),
+    "v1": frozenset(),
+    "v2": frozenset({"planner"}),
+    "v3": frozenset({"planner", "query_rewriter"}),
+}
+
+
+def missing_components(scenario: dict[str, Any], variant: str) -> list[str]:
+    """Return the parts a scenario needs that the version lacks. Such a scenario is not run.
+
+    For example, a clarifying question comes from a fixed plan, so a conversation that
+    answers one cannot happen in v1, v2, or v3.
+    """
+    return [part for part in scenario.get("requires", []) if part not in VARIANT_COMPONENTS[variant]]
 
 
 # Text that code writes only when the intent router names a missing-information gap.
@@ -415,6 +513,13 @@ def evaluate(
             if mode == "live" and not live_ready:
                 rows.append({"id": scenario["scenario_id"], "mode": mode, "status": "not_run", "errors": {}})
                 continue
+            missing = missing_components(scenario, settings.agent_variant)
+            if missing and mode != "tool":
+                rows.append({
+                    "id": scenario["scenario_id"], "mode": mode, "status": "not_applicable", "errors": {},
+                    "reason": f"{settings.agent_variant} has no {', '.join(missing)}",
+                })
+                continue
             judgement = None
             if mode == "tool":
                 errors = _run_tool_mode(scenario, tools, snapshot)
@@ -444,7 +549,9 @@ def evaluate(
         }
     )
     for row in rows:
-        print(f"{row['status'].upper():<8}{row['id']:<12}{row['mode']}")
+        reason = f"  ({row['reason']})" if row.get("reason") else ""
+        label = "N/A" if row["status"] == "not_applicable" else row["status"].upper()
+        print(f"{label:<8}{row['id']:<12}{row['mode']}{reason}")
         for category, items in row["errors"].items():
             for item in items:
                 print(f"        {category}: {item}")
@@ -452,7 +559,10 @@ def evaluate(
             print(f"        judge: {describe_judgement(row['judge'])}")
     counts = Counter(row["status"] for row in rows)
     categories = Counter(category for row in rows for category in row["errors"])
-    print(f"\n{counts['pass']} passed, {counts['fail']} failed, {counts['not_run']} not run")
+    summary = f"\n{counts['pass']} passed, {counts['fail']} failed, {counts['not_run']} not run"
+    if counts["not_applicable"]:
+        summary += f", {counts['not_applicable']} not applicable to {settings.agent_variant}"
+    print(summary)
     if categories:
         print("Failures by category:", dict(categories))
     judged = summarize_judgements(rows) if judge else None

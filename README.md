@@ -387,29 +387,29 @@ Memory is limited on purpose. Rules resolve references such as "it" and "what ab
 
 ## Running the evaluations
 
-There are 40 scenarios. **To run all of them in one go, use this command.** It needs Neo4j and `GEMINI_API_KEY`, and uses your Gemini quota for 12 scenarios:
+There are 46 scenarios, 6 of them [multi-turn conversations](#conversation-scenarios). **To run all of them in one go, use this command.** It needs Neo4j and `GEMINI_API_KEY`, and uses your Gemini quota for 18 scenarios:
 
 ```sh
 uv run depgraph eval
 ```
 
-This does 52 mode runs, because some scenarios run in more than one mode: 40 without a model and 12 live. Most of the 40 scenarios never reach the model here, so use the benchmark below to measure the model itself.
+This does 64 mode runs, because some scenarios run in more than one mode: 46 without a model and 18 live. Most of the 46 scenarios never reach the model here, so use the benchmark below to measure the model itself.
 
 | Command | Scenarios | Mode runs | Gemini use | Use it to |
 |---|---|---|---|---|
-| `uv run depgraph eval` | 40 | 52 | 12 agent scenarios, plus the judge | Cover every scenario once |
-| `uv run depgraph eval --mode tool --mode rules --mode scripted` | 34 | 40 | None | Check the code quickly and for free |
-| `uv run python scripts/run_evals.py --runs 3` | 29 per run | 87 | Every scenario that needs the model, plus the judge | Measure the model over repeated runs |
+| `uv run depgraph eval` | 46 | 64 | 18 agent scenarios, plus the judge | Cover every scenario once |
+| `uv run depgraph eval --mode tool --mode rules --mode scripted` | 40 | 46 | None | Check the code quickly and for free |
+| `uv run python scripts/run_evals.py --runs 3` | 35 per run | 105 | Every scenario that needs the model, plus the judge | Measure the model over repeated runs |
 
 The scenarios' `modes` tags decide what `depgraph eval` runs:
 
 | Tagged modes | Scenarios |
 |---|---|
 | No-model modes only | 28 |
-| Both no-model and live modes | 6 |
+| Both no-model and live modes | 12 |
 | Live only | 6 |
 
-The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 29 is higher than the 12 tagged `live`. Before model routing was added, 23 of the 29 called the model and rules answered the other 6, such as refusals. Now every scenario that passes the rule guards also makes a routing call. It skips the other 11 on purpose:
+The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 35 is higher than the 18 tagged `live`. Before model routing was added, 23 of the 29 called the model and rules answered the other 6, such as refusals. Now every scenario that passes the rule guards also makes a routing call. It skips the other 11 on purpose:
 
 | Scenarios | Why the benchmark skips them |
 |---|---|
@@ -425,7 +425,7 @@ These need Neo4j, make no Gemini calls, and give deterministic results. The comm
 uv run depgraph eval --mode tool --mode rules --mode scripted
 ```
 
-Expected result: `40 passed, 0 failed, 0 not run`. This counts mode runs, not scenarios: it covers 34 distinct scenarios, and 6 of them run in two modes.
+Expected result: `46 passed, 0 failed, 0 not run`. This counts mode runs, not scenarios: it covers 40 distinct scenarios, and 6 of them run in two modes.
 
 | Mode | What it tests |
 |---|---|
@@ -446,7 +446,7 @@ For a quick check, run one scenario:
 uv run python scripts/run_evals.py --runs 1 --only CORE-001
 ```
 
-To run the full benchmark of 29 scenarios per run:
+To run the full benchmark of 35 scenarios per run:
 
 ```sh
 uv run python scripts/run_evals.py --runs 3
@@ -496,6 +496,23 @@ Each scenario's progress line shows its result, such as `judge: 5/6 grounded`. T
 
 The judge's opinion does not affect pass or fail, and the agent's token and timing figures exclude it. It has no fallback, so one model scores a whole run, and an answer it cannot judge is listed as not judged. Treat flagged sentences as items for human review.
 
+### Conversation scenarios
+
+`eval/golden/scenarios/conversation.json` holds six multi-turn conversations, tracked in [issue #11](https://github.com/Aditya-Dawadikar/aira-assessment/issues/11). Each one runs through the chat shell's own code, as a user would type it, so the session resolves references and clarifications by rules before the agent sees each question.
+
+| ID | Kind | Conversation | What it checks |
+|---|---|---|---|
+| `CONV-001` | Happy path | Affected copies of marked, then "How does it get in?" | "it" resolves to marked, and the trace is correct |
+| `CONV-002` | Happy path | "How does underscore get in?", a clarifying question, then "the 1.8.3 one" | The reply picks the right copy of two |
+| `CONV-003` | Happy path | What if top-level Lodash were 4.17.21, then "What about 4.17.20?" | The simulation reruns with the new version, and the old result is not reused |
+| `CONV-004` | Failure mode | Two packages named, then "How does it get in?" | The session asks which package is meant, and never guesses |
+| `CONV-005` | Failure mode | A what-if, "in that scenario", then a plain findings question | The simulation does not leak into later turns |
+| `CONV-006` | Stress | 15 turns: small talk, a clarification answered by position, "what about" swaps, a pronoun, two what-ifs, "in that scenario", an advisory, a credential request, an ambiguous "it", `/new`, an unknown "it", then a findings question | Each turn behaves as it would alone, and after all of it the last answer still reports the real graph |
+
+Every turn is checked: whether the agent ran, the standalone question it was given, and the text shown. The final turn is also scored like a single question, on its tool calls, facts, and forbidden claims. Token and time figures cover the whole conversation. `CONV-001` to `CONV-005` were hand-checked by Aditya. `CONV-006` is `baseline`.
+
+A scenario can list parts it needs in `requires`. `CONV-002` and `CONV-006` need a clarifying fixed plan, which only `routed` has, so they are reported as not applicable for v1, v2, and v3 and are not run for them.
+
 ### Agent versions: do the planner and query rewriting help?
 
 Three ablation versions of the agent test whether each step earns its cost. The code is in `src/depgraph/agent/variants.py`.
@@ -531,7 +548,7 @@ The comparison reports:
 | Cost | Tool calls, LLM calls, tokens, and seconds per question. For `v3`, how many rewrites were accepted, unchanged, rejected, or failed |
 | Does each step help? | Paired by scenario and run on answer correctness: wins, losses, a two-sided exact sign test, the mean change in fact recall, and the scenarios fixed or broken in most runs, for v1 to v2 (the planner), v2 to v3 (rewriting), and v1 to v3 |
 
-With 29 scenarios, a few runs give at most about a hundred pairs, so a sign test p-value is a guide. Read the per-scenario table to see where a step helps or hurts. Code renders the facts table in every answer, so fact recall mostly measures retrieval coverage, and the judge measures the explanation.
+With 35 scenarios, a few runs give at most about a hundred pairs, so a sign test p-value is a guide. Read the per-scenario table to see where a step helps or hurts. Code renders the facts table in every answer, so fact recall mostly measures retrieval coverage, and the judge measures the explanation.
 
 ## Reading the results
 

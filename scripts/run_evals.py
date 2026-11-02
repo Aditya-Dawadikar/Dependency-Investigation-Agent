@@ -50,7 +50,7 @@ from typing import Any
 from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, ConfigurationError, build_llm
 from depgraph.config import Settings, load_settings
 from depgraph.agent.variants import VARIANTS
-from depgraph.evaluation import fact_recall, load_scenarios, run_agent_scenario
+from depgraph.evaluation import fact_recall, load_scenarios, missing_components, run_agent_scenario
 from depgraph.graph.repository import GraphRepository
 from depgraph.graph.service import GraphService
 from depgraph.judge import (
@@ -69,6 +69,9 @@ TOOL_SELECTION_TARGET = 0.9
 SCHEMA_TARGET = 0.95
 VERIFIED_TARGET = 0.9
 SECONDS_TARGET = 30
+# A conversation can end on a turn the session answers itself, such as "Which do you mean?",
+# so the agent sets no answer mode. Reports need a string to count and sort.
+NO_AGENT_MODE = "session_reply"
 
 
 def _post(url: str, path: str, body: dict[str, Any], timeout: int = 300) -> dict[str, Any]:
@@ -129,7 +132,7 @@ def _select_scenarios() -> list[dict[str, Any]]:
         for item in load_scenarios()
         if item["layer"] != ONLY_SCRIPTED_LAYER
         and item["scenario_id"] != "SAFE-008"
-        and ("question" in item["input"] or "action" in item["input"])
+        and ("question" in item["input"] or "action" in item["input"] or "turns" in item["input"])
     ]
 
 
@@ -196,7 +199,7 @@ def _run_one(
         "intent": state["route"].intent if state.get("route") else None,
         "status": "fail" if errors else "pass",
         "errors": errors,
-        "answer_mode": state.get("answer_mode"),
+        "answer_mode": state.get("answer_mode") or NO_AGENT_MODE,
         "seconds": seconds,
         "tool_calls": len(state["calls"]),
         "tools": [call["tool"] for call in state["calls"]],
@@ -575,6 +578,8 @@ def _compare(results: dict[str, dict[str, Any]], meta: dict[str, Any]) -> dict[s
     """Compare agent versions that ran the same scenarios with the same seeds."""
     names = list(results)
     metrics = {name: _variant_metrics(item["runs"], item["summary"]) for name, item in results.items()}
+    for name, item in results.items():
+        metrics[name]["not_run"] = item.get("not_run", {})
     steps = [(base, other, label) for base, other, label in COMPARISONS if base in results and other in results]
     if not steps:
         steps = [(names[0], name, f"{names[0]} to {name}") for name in names[1:]]
@@ -730,7 +735,7 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
         for name in names:
             entry = case["variants"].get(name)
             if entry is None:
-                cells.append("n/a")
+                cells.append("not applicable" if case["id"] in (metrics[name].get("not_run") or {}) else "n/a")
                 continue
             recall = f"{entry['found'] / entry['expected']:.0%}" if entry["expected"] else "n/a"
             mark = " *" if entry["excluded"] else ""
@@ -748,6 +753,10 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
         reasons = metrics[name]["not_applicable"]
         text = ", ".join(f"{reason} ({count})" for reason, count in sorted(reasons.items())) or "none"
         lines.append(f"- **{name}:** {metrics[name]['rows_with_not_applicable']} rows. {text}")
+        not_run = metrics[name].get("not_run") or {}
+        if not_run:
+            listed = ", ".join(f"{sid} ({reason})" for sid, reason in sorted(not_run.items()))
+            lines.append(f"  - Not run, because the version lacks a part the scenario needs: {listed}")
     flag_names = sorted({flag for name in names for flag in metrics[name]["flags"]})
     lines += [
         "",
@@ -816,14 +825,20 @@ def main() -> None:
         for variant in variants:
             base = folder if len(variants) == 1 else folder / variant
             variant_settings = replace(settings, agent_variant=variant)
+            runnable = [item for item in scenarios if not missing_components(item, variant)]
+            skipped = {
+                item["scenario_id"]: f"needs {', '.join(missing_components(item, variant))}"
+                for item in scenarios
+                if missing_components(item, variant)
+            }
             runs = [
                 _run_all(
-                    index, seed, scenarios, tools, variant_settings, snapshot, base / f"run-{index}", args.url,
+                    index, seed, runnable, tools, variant_settings, snapshot, base / f"run-{index}", args.url,
                     model, judge,
                 )
                 for index, seed in enumerate(seeds, start=1)
             ]
-            results[variant] = {"runs": runs, "folder": base}
+            results[variant] = {"runs": runs, "folder": base, "not_run": skipped}
 
     meta = {
         "runs": args.runs,
