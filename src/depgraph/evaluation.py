@@ -169,6 +169,22 @@ def _check_answer(scenario: dict[str, Any], answer: str) -> dict[str, list[str]]
     return errors
 
 
+def fact_recall(scenario: dict[str, Any], answer: str) -> tuple[int, int]:
+    """Count the expected facts and required text that an answer contains.
+
+    This gives partial credit where pass or fail does not.
+
+    Returns:
+        The number found, and the number expected.
+    """
+    facts = scenario["expected_facts"] if scenario["layer"] != ["L3"] else {}
+    values = _expected_values(facts)
+    texts = scenario.get("required_text", [])
+    found = sum(bool(re.search(rf"(?<![\w.]){re.escape(value)}(?![\w])", answer)) for value in values)
+    found += sum(text.lower() in answer.lower() for text in texts)
+    return found, len(values) + len(texts)
+
+
 def _run_tool_mode(scenario: dict[str, Any], tools: InvestigationTools, snapshot: str) -> dict[str, list[str]]:
     """Run the expected calls directly and compare their facts."""
     facts = scenario["expected_facts"]
@@ -247,7 +263,8 @@ def run_agent_scenario(
     errors: dict[str, list[str]] = {}
     route = state.get("route")
     expected = scenario["expected_route"]
-    if expected and (route is None or route.intent != expected["intent"]):
+    # Ablation versions have no intent router, so only the routed agent is held to a route.
+    if expected and settings.agent_variant == "routed" and (route is None or route.intent != expected["intent"]):
         errors["routing_error"] = [f"intent {route.intent if route else None}, expected {expected['intent']}"]
     trace = _check_trace(scenario, state["calls"], snapshot)
     if trace:

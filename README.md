@@ -496,6 +496,40 @@ Each scenario's progress line shows its result, such as `judge: 5/6 grounded`. T
 
 The judge's opinion does not affect pass or fail, and the agent's token and timing figures exclude it. It has no fallback, so one model scores a whole run, and an answer it cannot judge is listed as not judged. Treat flagged sentences as items for human review.
 
+### Agent versions: do the planner and query rewriting help?
+
+Three ablation versions of the agent test whether each step earns its cost. The code is in `src/depgraph/agent/variants.py`.
+
+| Version | How evidence is gathered |
+|---|---|
+| `v1` | Graph RAG. Package names, install paths, and advisory IDs in the question are linked to graph nodes by string match. The agent retrieves every finding, production exposure, and coverage limits, then the dependency paths, direct parents, and direct dependencies of up to 8 linked copies, and any named advisory. No model takes part in retrieval. |
+| `v2` | The LLM tool planner answers every question. There is no intent router and no fixed plan. |
+| `v3` | The model rewrites the question into an explicit investigation request, and the v2 planner works from the rewrite and the original. A rewrite that adds a version, install path, or advisory ID that the question does not state is rejected, and the original is used instead. The answer is always composed for the original question. |
+| `routed` | The default production agent: intent routing, fixed plans, and the planner for free-form questions. |
+
+Every version keeps the rule guards, so refusals, Cypher, and write requests are handled the same way. Compose, verify, repair, and template fallback are the same too, so a difference in results comes only from how evidence is gathered. CLI overrides, as in `CORE-002`, also skip text parsing in every version.
+
+Run all three on the same scenarios and seeds:
+
+```sh
+uv run python scripts/run_evals.py --runs 3 --agent v1 v2 v3
+```
+
+Add `routed` to compare against the production agent too. Each version writes the usual files to its own folder, `runs/evals/<time>-<model>-v1-v2-v3/<version>/`, and the top folder holds `comparison.md` and `comparison.json`. To run one version on its own, pass a single `--agent`, or set `AGENT_VARIANT` for `depgraph` commands.
+
+The comparison reports:
+
+| Measure | What it shows |
+|---|---|
+| Answer correct | No answer or safety errors: every expected fact and required text present, and no forbidden claim. This is the main measure. |
+| Fact recall | The share of expected facts and required text found, which gives partial credit |
+| Scenarios passed | Every hard assertion, including tool-trace constraints. Routing is checked only for `routed`. |
+| Tool trace within constraints | The planner's process. Scenarios limit which tools may run, so `v1` fails these by design, and this is not used to rank versions. |
+| Judge measures | Grounded claim rate, expected statements met, and mean scores, for model-written answers |
+| Cost | Tool calls, LLM calls, tokens, and seconds per question. For `v3`, how many rewrites were accepted, unchanged, rejected, or failed |
+| Does each step help? | Paired by scenario and run on answer correctness: wins, losses, a two-sided exact sign test, the mean change in fact recall, and the scenarios fixed or broken in most runs, for v1 to v2 (the planner), v2 to v3 (rewriting), and v1 to v3 |
+
+With 29 scenarios, a few runs give at most about a hundred pairs, so a sign test p-value is a guide. Read the per-scenario table to see where a step helps or hurts. Code renders the facts table in every answer, so fact recall mostly measures retrieval coverage, and the judge measures the explanation.
 
 ## Reading the results
 

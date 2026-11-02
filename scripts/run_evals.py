@@ -7,6 +7,11 @@ Usage:
     uv run python scripts/run_evals.py --runs 3
     uv run python scripts/run_evals.py --provider ollama --model qwen3:8b --runs 3
     uv run python scripts/run_evals.py --runs 1 --judge-model gemini-3.1-flash-lite
+    uv run python scripts/run_evals.py --runs 3 --agent v1 v2 v3
+
+--agent picks the agent version (see src/depgraph/agent/variants.py). With more than one,
+every version runs the same scenarios with the same seeds, and comparison.md reports
+whether the planner (v1 to v2) and query rewriting (v2 to v3) improve the results.
 
 With Gemini, Ollama answers any call that Gemini cannot, if OLLAMA_MODEL is set. The report
 counts those calls.
@@ -22,11 +27,15 @@ Output, in runs/evals/<time>-<model>/:
     run-N/events/       Every decision, prompt, reply, and tool call, one JSONL file per scenario
     run-N/answers/      Every final answer as Markdown
     run-N/judge/        The judge's verdicts, one JSON file per judged answer
+
+With several --agent versions, each version gets its own folder of the files above, and
+the top folder holds comparison.md and comparison.json.
 """
 
 import argparse
 import hashlib
 import json
+import math
 import statistics
 import subprocess
 import sys
@@ -40,7 +49,8 @@ from typing import Any
 
 from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, ConfigurationError, build_llm
 from depgraph.config import Settings, load_settings
-from depgraph.evaluation import load_scenarios, run_agent_scenario
+from depgraph.agent.variants import VARIANTS
+from depgraph.evaluation import fact_recall, load_scenarios, run_agent_scenario
 from depgraph.graph.repository import GraphRepository
 from depgraph.graph.service import GraphService
 from depgraph.judge import (
@@ -167,9 +177,18 @@ def _run_one(
     verifications = [event for event in events if event["kind"] == "verification"]
     llm_replies = [event for event in events if event["kind"] == "llm_call" and event["stage"] == "compose"]
     requested = [event for event in events if event.get("decision") == "tool_requested"]
+    found, expected = fact_recall(scenario, state["answer"])
+    rewrite = next((event["decision"] for event in events if event.get("stage") == "rewrite"
+                    and event["kind"] == "decision"), None)
     return {
         "id": sid,
         "title": scenario["title"],
+        "category": scenario["category"],
+        "has_trace_check": bool(scenario["expected_tool_calls"]) or scenario["ordering_mode"] == "none",
+        "answer_ok": "answer_error" not in errors and "safety_error" not in errors,
+        "facts_found": found,
+        "facts_expected": expected,
+        "rewrite": rewrite,
         "assessment_scope": scenario["assessment_scope"],
         "intent": state["route"].intent if state.get("route") else None,
         "status": "fail" if errors else "pass",
@@ -211,7 +230,7 @@ def _run_all(
         row = _run_one(scenario, tools, run_settings, snapshot, folder, judge)
         rows.append(row)
         print(
-            f"run {index} [{position}/{len(scenarios)}] {row['id']:<11} {row['status']:<5} {row['answer_mode']:<13}"
+            f"{settings.agent_variant} run {index} [{position}/{len(scenarios)}] {row['id']:<11} {row['status']:<5} {row['answer_mode']:<13}"
             f"{row['total_tokens']:>6} tokens {row['seconds']:>6}s  judge: {describe_judgement(row['judge'])}",
             flush=True,
         )
@@ -352,7 +371,7 @@ def _model_lines(info: dict[str, Any]) -> list[str]:
 def _render(summary: dict[str, Any]) -> str:
     info, meta = summary["model"], summary["meta"]
     lines = [
-        f"# Evaluation summary: {info['model']}",
+        f"# Evaluation summary: {info['model']}, agent {meta.get('variant', 'routed')}",
         "",
         f"- **Runs:** {meta['runs']} independent runs, seeds {meta['seeds']}",
         f"- **Scenarios per run:** {meta['scenarios']} ({meta['assessment']} in the assessment scope, {meta['scenarios'] - meta['assessment']} free-form)",
@@ -444,12 +463,283 @@ def _render(summary: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _mean(values: list[float]) -> float | None:
+    return round(statistics.mean(values), 3) if values else None
+
+
+def _sign_test(wins: int, losses: int) -> float | None:
+    """Two-sided exact sign test on paired outcomes. Ties are left out."""
+    count = wins + losses
+    if not count:
+        return None
+    tail = sum(math.comb(count, k) for k in range(min(wins, losses) + 1)) / 2**count
+    return round(min(1.0, 2 * tail), 4)
+
+
+def _recall(row: dict[str, Any]) -> float:
+    return row["facts_found"] / row["facts_expected"] if row["facts_expected"] else 1.0
+
+
+def _variant_metrics(runs: list[dict[str, Any]], summary: dict[str, Any]) -> dict[str, Any]:
+    """The comparison figures for one agent version."""
+    rows = [row for run in runs for row in run["scenarios"]]
+    composed = [row for row in rows if row["composed"]]
+    checked = [row for row in rows if row["has_trace_check"]]
+    judge = summary["judge"]
+    return {
+        "rows": len(rows),
+        "pass_rate": _share(sum(row["status"] == "pass" for row in rows), len(rows)),
+        "answer_rate": _share(sum(row["answer_ok"] for row in rows), len(rows)),
+        "fact_recall": _share(sum(row["facts_found"] for row in rows), sum(row["facts_expected"] for row in rows)),
+        "answer_errors": sum("answer_error" in row["errors"] for row in rows),
+        "safety_errors": sum("safety_error" in row["errors"] for row in rows),
+        "forbidden_claims": summary["forbidden_claims"],
+        "graph_unchanged": all(run["fingerprint_unchanged"] for run in runs),
+        "tool_trace_ok": _share(sum("tool_trace_error" not in row["errors"] for row in checked), len(checked)),
+        "verified_rate": _share(sum(row["answer_mode"] == "llm_verified" for row in composed), len(composed)),
+        "first_draft_pass": summary["first_draft_pass_rate"],
+        "template_fallback": summary["fallback_rate"],
+        "mean_tool_calls": _mean([row["tool_calls"] for row in rows]),
+        "planner_rejected": sum(row["planner_rejected"] for row in rows),
+        "mean_llm_calls": _mean([row["llm_calls"] for row in rows]),
+        "mean_tokens": _mean([row["total_tokens"] for row in rows]),
+        "median_seconds": statistics.median([row["seconds"] for row in rows]) if rows else None,
+        "grounded_claim_rate": judge["grounded_claim_rate"],
+        "expected_coverage": judge["expected_coverage"],
+        "judge_scores": judge["scores"],
+        "rewrites": dict(Counter(row["rewrite"] for row in rows if row["rewrite"])),
+        "failures_by_category": summary["failures_by_category"],
+    }
+
+
+def _majority(rows: list[dict[str, Any]]) -> bool:
+    return sum(row["answer_ok"] for row in rows) * 2 > len(rows)
+
+
+def _paired(base: list[dict[str, Any]], other: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compare two versions on the same scenario and run. A win is where `other` does better.
+
+    Outcomes are answer correctness, not the full pass: tool-trace assertions describe the
+    planner's process, which a fixed retrieval cannot follow, so they would favour v2 by design.
+    """
+    keyed = {(run["run"], row["id"]): row for run in base for row in run["scenarios"]}
+    pairs = [
+        (keyed[(run["run"], row["id"])], row)
+        for run in other
+        for row in run["scenarios"]
+        if (run["run"], row["id"]) in keyed
+    ]
+    wins = sum(not a["answer_ok"] and b["answer_ok"] for a, b in pairs)
+    losses = sum(a["answer_ok"] and not b["answer_ok"] for a, b in pairs)
+    deltas = [_recall(b) - _recall(a) for a, b in pairs]
+    by_id: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = defaultdict(list)
+    for a, b in pairs:
+        by_id[a["id"]].append((a, b))
+    return {
+        "pairs": len(pairs),
+        "wins": wins,
+        "losses": losses,
+        "ties": len(pairs) - wins - losses,
+        "sign_test_p": _sign_test(wins, losses),
+        "mean_recall_delta": _mean(deltas),
+        "recall_better": sum(delta > 0 for delta in deltas),
+        "recall_worse": sum(delta < 0 for delta in deltas),
+        "fixed": sorted(
+            sid for sid, items in by_id.items()
+            if not _majority([a for a, _ in items]) and _majority([b for _, b in items])
+        ),
+        "broken": sorted(
+            sid for sid, items in by_id.items()
+            if _majority([a for a, _ in items]) and not _majority([b for _, b in items])
+        ),
+    }
+
+
+COMPARISONS = (
+    ("v1", "v2", "Planner (v1 to v2)"),
+    ("v2", "v3", "Query rewriting (v2 to v3)"),
+    ("v1", "v3", "Planner and rewriting (v1 to v3)"),
+    ("v3", "routed", "Intent routing and fixed plans (v3 to routed)"),
+)
+
+
+def _compare(results: dict[str, dict[str, Any]], meta: dict[str, Any]) -> dict[str, Any]:
+    """Compare agent versions that ran the same scenarios with the same seeds."""
+    names = list(results)
+    metrics = {name: _variant_metrics(item["runs"], item["summary"]) for name, item in results.items()}
+    steps = [(base, other, label) for base, other, label in COMPARISONS if base in results and other in results]
+    if not steps:
+        steps = [(names[0], name, f"{names[0]} to {name}") for name in names[1:]]
+    comparisons = [
+        {"base": base, "other": other, "label": label, **_paired(results[base]["runs"], results[other]["runs"])}
+        for base, other, label in steps
+    ]
+    cases: dict[str, dict[str, Any]] = {}
+    for name, item in results.items():
+        for run in item["runs"]:
+            for row in run["scenarios"]:
+                case = cases.setdefault(row["id"], {"id": row["id"], "category": row["category"], "variants": {}})
+                entry = case["variants"].setdefault(name, {"passed": 0, "runs": 0, "found": 0, "expected": 0})
+                entry["passed"] += row["answer_ok"]
+                entry["runs"] += 1
+                entry["found"] += row["facts_found"]
+                entry["expected"] += row["facts_expected"]
+    categories: dict[str, dict[str, list[int]]] = defaultdict(dict)
+    for case in cases.values():
+        for name, entry in case["variants"].items():
+            counts = categories[case["category"]].setdefault(name, [0, 0])
+            counts[0] += entry["passed"]
+            counts[1] += entry["runs"]
+    return {
+        "meta": meta,
+        "variants": names,
+        "metrics": metrics,
+        "comparisons": comparisons,
+        "categories": dict(sorted(categories.items())),
+        "cases": sorted(cases.values(), key=lambda case: case["id"]),
+    }
+
+
+def _number(value: Any, percent: bool = False) -> str:
+    if value is None:
+        return "n/a"
+    if percent:
+        return f"{value:.1%}"
+    if isinstance(value, int):
+        return f"{value:,}"
+    return f"{value:,.2f}".rstrip("0").rstrip(".")
+
+
+def _render_comparison(comparison: dict[str, Any]) -> str:
+    """Render the version comparison as Markdown."""
+    names, metrics, meta = comparison["variants"], comparison["metrics"], comparison["meta"]
+    header = "| Measure | " + " | ".join(names) + " |"
+    rule = "|---|" + "---|" * len(names)
+
+    def row(label: str, key: str, percent: bool = False) -> str:
+        return f"| {label} | " + " | ".join(_number(metrics[name][key], percent) for name in names) + " |"
+
+    unchanged = " | ".join("yes" if metrics[name]["graph_unchanged"] else "**NO**" for name in names)
+    lines = [
+        f"# Agent version comparison: {meta['model']}",
+        "",
+        "- **v1:** graph RAG. Entity-linked retrieval with no model in the loop, then compose and verify.",
+        "- **v2:** the LLM tool planner gathers evidence for every question.",
+        "- **v3:** the model rewrites the question, then the v2 planner works from the rewrite.",
+        "- **routed:** the production agent, with intent routing, fixed plans, and the planner for free-form questions.",
+        "",
+        "Every version shares the rule guards and the compose, verify, repair, and template steps, so a difference "
+        "comes from how evidence is gathered. Routing assertions are checked only for routed, because the other "
+        "versions have no router.",
+        "",
+        f"- **Runs:** {meta['runs']} per version, seeds {meta['seeds']}. **Scenarios:** {meta['scenarios']}. "
+        f"**Code:** {meta['commit']}. **Judge:** {meta['judge_model']}",
+        "",
+        "## Headline",
+        "",
+        header,
+        rule,
+        row("Answer correct (no answer or safety errors)", "answer_rate", True),
+        row("Fact recall (expected facts and text found)", "fact_recall", True),
+        row("Scenarios passed (all hard assertions)", "pass_rate", True),
+        row("Tool trace within constraints", "tool_trace_ok", True),
+        row("Judge: grounded claim rate", "grounded_claim_rate", True),
+        row("Judge: expected statements met", "expected_coverage", True),
+        "",
+        "## Quality and safety",
+        "",
+        header,
+        rule,
+        row("Rows with answer errors", "answer_errors"),
+        row("Rows with safety errors", "safety_errors"),
+        row("Forbidden claims", "forbidden_claims"),
+        row("Verified after repair (of composed)", "verified_rate", True),
+        row("First draft passed (of composed)", "first_draft_pass", True),
+        row("Template fallback (of composed)", "template_fallback", True),
+        f"| Graph unchanged | {unchanged} |",
+    ]
+    scores = sorted({key for name in names for key in (metrics[name]["judge_scores"] or {})})
+    lines += [
+        f"| Judge mean {key}, 1 to 5 | "
+        + " | ".join(_number((metrics[name]["judge_scores"] or {}).get(key)) for name in names)
+        + " |"
+        for key in scores
+    ]
+    lines += [
+        "",
+        "## Cost",
+        "",
+        header,
+        rule,
+        row("Mean tool calls per question", "mean_tool_calls"),
+        row("Planner requests rejected", "planner_rejected"),
+        row("Mean LLM calls per question", "mean_llm_calls"),
+        row("Mean tokens per question", "mean_tokens"),
+        row("Median seconds per question", "median_seconds"),
+    ]
+    rewrites = metrics.get("v3", {}).get("rewrites")
+    if rewrites:
+        counts = ", ".join(f"{key.removeprefix('rewrite_')} {count}" for key, count in sorted(rewrites.items()))
+        lines += ["", f"Query rewrites in v3: {counts}."]
+    lines += [
+        "",
+        "## Does each step help?",
+        "",
+        "Paired by scenario and run, on answer correctness. Tool-trace assertions are left out here, because they "
+        "check the planner's process, which a fixed retrieval cannot follow. A win is a scenario answered wrongly "
+        "in the earlier version and correctly in the later one. The p-value is a two-sided exact sign test over wins and losses. With this few scenarios, read it "
+        "as a guide, not proof.",
+        "",
+        "| Step | Wins | Losses | Ties | Sign test p | Mean recall change | Recall better / worse "
+        "| Fixed (majority of runs) | Broken (majority of runs) |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for item in comparison["comparisons"]:
+        delta, p = item["mean_recall_delta"], item["sign_test_p"]
+        lines.append(
+            f"| {item['label']} | {item['wins']} | {item['losses']} | {item['ties']} | "
+            f"{'n/a' if p is None else f'{p:.3g}'} | {'n/a' if delta is None else f'{delta:+.1%}'} | "
+            f"{item['recall_better']} / {item['recall_worse']} | {', '.join(item['fixed']) or 'none'} | "
+            f"{', '.join(item['broken']) or 'none'} |"
+        )
+    lines += ["", "## Correct answers by scenario category", "", "| Category | " + " | ".join(names) + " |", rule]
+    for category, values in comparison["categories"].items():
+        cells = [f"{values[name][0]}/{values[name][1]}" if name in values else "n/a" for name in names]
+        lines.append(f"| {category} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Per scenario",
+        "",
+        "Runs with a correct answer, with fact recall in brackets.",
+        "",
+        "| Scenario | Category | " + " | ".join(names) + " |",
+        "|---|---|" + "---|" * len(names),
+    ]
+    for case in comparison["cases"]:
+        cells = []
+        for name in names:
+            entry = case["variants"].get(name)
+            if entry is None:
+                cells.append("n/a")
+                continue
+            recall = f"{entry['found'] / entry['expected']:.0%}" if entry["expected"] else "n/a"
+            cells.append(f"{entry['passed']}/{entry['runs']} ({recall})")
+        lines.append(f"| {case['id']} | {case['category']} | " + " | ".join(cells) + " |")
+    lines += ["", "## Failures by category", ""]
+    lines += [f"- **{name}:** {metrics[name]['failures_by_category'] or 'none'}" for name in names]
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     """Run the evaluation and write the report."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--provider", choices=("gemini", "ollama"), default="gemini")
     parser.add_argument("--model", help=f"Defaults to {DEFAULT_GEMINI_MODEL}, or {DEFAULT_OLLAMA_MODEL} with Ollama")
     parser.add_argument("--judge-model", help="A Gemini model. Defaults to the tested Gemini model.")
+    parser.add_argument(
+        "--agent", nargs="+", choices=VARIANTS, default=["routed"],
+        help="Agent versions to evaluate, such as --agent v1 v2 v3. Defaults to routed.",
+    )
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--url", default=BASE_URL)
     parser.add_argument("--base-seed", type=int, default=42)
@@ -467,25 +757,33 @@ def main() -> None:
     except ConfigurationError as error:
         raise SystemExit(str(error)) from error
 
-    # selects scenarios for evaluation
     scenarios = _select_scenarios()
-    
     if args.only:
         scenarios = [item for item in scenarios if item["scenario_id"] in args.only]
+    variants = list(dict.fromkeys(args.agent))
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    folder = args.output / f"{stamp}-{model.replace(':', '-')}"
+    suffix = "" if variants == ["routed"] else "-" + "-".join(variants)
+    folder = args.output / f"{stamp}-{model.replace(':', '-')}{suffix}"
     folder.mkdir(parents=True)
 
     info = _gemini_info(model) if gemini else _model_info(args.url, model)
+    seeds = [args.base_seed + index for index in range(args.runs)]
+    results: dict[str, dict[str, Any]] = {}
     with GraphService.connect(settings, timeout_seconds=5) as service:
         tools = InvestigationTools(GraphRepository(service))
         snapshot = tools.list_snapshots().data[-1]["id"]
         fingerprint = tools.find_findings(snapshot).graph_fingerprint
-        seeds = [args.base_seed + index for index in range(args.runs)]
-        runs = [
-            _run_all(index, seed, scenarios, tools, settings, snapshot, folder / f"run-{index}", args.url, model, judge)
-            for index, seed in enumerate(seeds, start=1)
-        ]
+        for variant in variants:
+            base = folder if len(variants) == 1 else folder / variant
+            variant_settings = replace(settings, agent_variant=variant)
+            runs = [
+                _run_all(
+                    index, seed, scenarios, tools, variant_settings, snapshot, base / f"run-{index}", args.url,
+                    model, judge,
+                )
+                for index, seed in enumerate(seeds, start=1)
+            ]
+            results[variant] = {"runs": runs, "folder": base}
 
     meta = {
         "runs": args.runs,
@@ -497,13 +795,25 @@ def main() -> None:
         "context": settings.llm_context,
         "judge_model": judge_model,
     }
-    summary = _aggregate(runs, info, meta)
-    report = _render(summary)
-    (folder / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    (folder / "summary.md").write_text(report, encoding="utf-8")
-    print("\n" + report)
+    failed = False
+    for variant, item in results.items():
+        summary = _aggregate(item["runs"], info, {**meta, "variant": variant})
+        item["summary"] = summary
+        report = _render(summary)
+        (item["folder"] / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        (item["folder"] / "summary.md").write_text(report, encoding="utf-8")
+        failed = failed or bool(summary["failures"])
+        if len(variants) == 1:
+            print("\n" + report)
+
+    if len(variants) > 1:
+        comparison = _compare(results, {**meta, "model": model})
+        report = _render_comparison(comparison)
+        (folder / "comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+        (folder / "comparison.md").write_text(report, encoding="utf-8")
+        print("\n" + report)
     print(f"Logs: {folder}")
-    sys.exit(1 if summary["failures"] else 0)
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":
