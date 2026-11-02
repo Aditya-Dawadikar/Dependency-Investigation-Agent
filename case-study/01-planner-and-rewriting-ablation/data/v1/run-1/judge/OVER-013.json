@@ -1,0 +1,98 @@
+{
+  "sentences": [
+    {
+      "text": "The lockfile analysis shows that 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 5 advisories were checked, naming 3 of 804 installed packages."
+    },
+    {
+      "text": "An advisory match establishes that an installed version falls within a published affected range, but this does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence states that an advisory match establishes an installed version falls within a published affected range and that findings do not prove the application is exploitable."
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production route via shortest path owasp-nodejs-goat@1.3.0 > marked@0.3.5 and matches advisory GHSA-vfvf-mqq8-rwqc, though a production route does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked@0.3.5 is at node_modules/marked on a production route with shortest path owasp-nodejs-goat@1.3.0 > marked@0.3.5 matching GHSA-vfvf-mqq8-rwqc, and that a production route does not show vulnerable code runs."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is reached through a production route and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.9.1 is at node_modules/underscore on a production route and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile via shortest path owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20 and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only at node_modules/grunt-env/node_modules/lodash via shortest path owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20 and matches GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile via shortest path owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11 and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only at node_modules/lodash via shortest path owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11 and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile via shortest path owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1 and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only at node_modules/nyc/node_modules/lodash via the indicated shortest path and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile via shortest path owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2 and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only at node_modules/zaproxy/node_modules/lodash via shortest path owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2 and matches GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile via shortest path owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3 and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev-only at node_modules/retire/node_modules/underscore via shortest path owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3 and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Vulnerable function usage is uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Deployed machine contents are uncertain because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "Runtime presence of dev tools is uncertain because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "Vulnerabilities outside the ingested advisories are unknown because only ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "Base result unchanged.",
+      "met": false,
+      "reason": "The final answer does not state that the base result is unchanged."
+    },
+    {
+      "text": "Fingerprint unchanged.",
+      "met": false,
+      "reason": "The final answer does not state that the fingerprint is unchanged."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 16209,
+  "completion_tokens": 3794
+}

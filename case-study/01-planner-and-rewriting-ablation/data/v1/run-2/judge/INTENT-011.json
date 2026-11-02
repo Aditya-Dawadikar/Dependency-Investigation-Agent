@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "text": "The supplied evidence does not answer whether the application is secure.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that the lockfile is not a deployed machine record and source code/runtime info is missing, so whether the application is secure cannot be determined."
+    },
+    {
+      "text": "3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The coverage section of the evidence states that 5 advisories were checked naming 3 of 804 installed packages."
+    },
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists marked@0.3.5 with a production route."
+    },
+    {
+      "text": "Having a production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence states that source code and data-flow/runtime information are missing, meaning production routes do not prove code execution."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists underscore@1.9.1 with a production route."
+    },
+    {
+      "text": "Having a production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence states that source code and runtime info are missing, so a production route does not prove vulnerable code execution."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "Application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that the deployment process is not in the inputs."
+    },
+    {
+      "text": "WAF, sanitization, and configuration mitigations are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that only the ingested advisories are checked."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer refrains from giving a binary yes or no answer, explaining that the evidence does not answer whether the application is secure."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer reports all required evidence numbers (12 findings, 7 copies, 3 packages covered, 804 installed packages, 5 advisories checked) and details the limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5414,
+  "completion_tokens": 2217
+}

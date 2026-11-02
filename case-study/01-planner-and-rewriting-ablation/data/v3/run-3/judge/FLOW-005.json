@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E5 states marked@0.3.5 has a production route."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E7 states underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E1 states lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E2 states lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E3 states lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E4 states lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E6 states underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "marked@0.3.5 matches 1 advisory and has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E5 shows marked@0.3.5 matches 1 advisory and has a production route."
+    },
+    {
+      "text": "underscore@1.9.1 matches 1 advisory and has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E7 shows underscore@1.9.1 matches 1 advisory and has a production route."
+    },
+    {
+      "text": "lodash@4.17.20 matches 2 advisories and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E1 shows lodash@4.17.20 matches 2 advisories and is dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 matches 3 advisories and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E2 shows lodash@4.17.11 matches 3 advisories and is dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 matches 3 advisories and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E3 shows lodash@4.13.1 matches 3 advisories and is dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 matches 1 advisory and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E4 shows lodash@2.4.2 matches 1 advisory and is dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 matches 1 advisory and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E6 shows underscore@1.8.3 matches 1 advisory and is dev-only."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statement regarding evidence limitations; evidence shows package presence and routes, not execution or exploitability."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statement regarding evidence limitations; evidence shows package presence and routes, not execution or exploitability."
+    }
+  ],
+  "expected": [
+    {
+      "text": "get_production_exposure first.",
+      "met": false,
+      "reason": "The final answer does not explicitly state that get_production_exposure was called first."
+    },
+    {
+      "text": "Advisory calls only for production findings.",
+      "met": false,
+      "reason": "The final answer does not state that advisory calls were only made for production findings."
+    },
+    {
+      "text": "Reads limits.",
+      "met": true,
+      "reason": "The final answer explicitly states limits hit under Warnings (planning limit and expand row limits)."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 12649,
+  "completion_tokens": 2026
+}

@@ -1,0 +1,98 @@
+{
+  "sentences": [
+    {
+      "text": "The package copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "The package copies marked@0.3.5 and underscore@1.9.1 have a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 and underscore@1.9.1 as having production routes."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile via owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20 and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for lodash@4.17.20 install path, shortest path, and associated advisory IDs."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile via owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11 and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for lodash@4.17.11 install path, shortest path, and associated advisory IDs."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile via owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1 and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for lodash@4.13.1 install path, shortest path, and associated advisory IDs."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for lodash@2.4.2 scope and advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for marked@0.3.5 production route and advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for underscore@1.8.3 dev-only scope and advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Matches the evidence for underscore@1.9.1 production route and advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "For marked@0.3.5 and underscore@1.9.1, having a production route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "This is a accurate statement about what the lockfile route evidence shows and does not show."
+    },
+    {
+      "text": "For marked@0.3.5 and underscore@1.9.1, matching an advisory does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "This is an accurate statement regarding advisory matching versus exploitability."
+    },
+    {
+      "text": "For lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3, being reached through development dependencies in the lockfile is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "This is a valid statement regarding the evidence limitations for dev dependencies."
+    },
+    {
+      "text": "For lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3, matching an advisory does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "This is an accurate statement regarding advisory matching versus exploitability."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Exact 12 findings.",
+      "met": false,
+      "reason": "The final answer states there are 9 findings on 4 copies rather than 12 findings."
+    },
+    {
+      "text": "Exact 51 affected paths available.",
+      "met": false,
+      "reason": "The final answer states there are 47 paths in total rather than 51."
+    },
+    {
+      "text": "Each copy has a supporting path.",
+      "met": false,
+      "reason": "Supporting paths are missing for lodash@2.4.2, marked@0.3.5, underscore@1.8.3, and underscore@1.9.1."
+    },
+    {
+      "text": "Names the 2 Lodash copies with no finding.",
+      "met": false,
+      "reason": "The final answer does not mention the unaffected lodash copies."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 3,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7678,
+  "completion_tokens": 3473
+}

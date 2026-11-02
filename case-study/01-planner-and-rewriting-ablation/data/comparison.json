@@ -1,0 +1,1271 @@
+{
+  "meta": {
+    "runs": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "scenarios": 35,
+    "assessment": 23,
+    "commit": "83891fc+uncommitted (report rebuilt from saved results)",
+    "fingerprint": "not recorded",
+    "context": 8192,
+    "judge_model": "gemini-3.5-flash",
+    "workers": 5,
+    "model": "gemini-3.5-flash"
+  },
+  "variants": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "metrics": {
+    "v1": {
+      "rows": 99,
+      "pass_rate": 0.909,
+      "answer_rate": 0.909,
+      "fact_recall": 0.949,
+      "answer_errors": 9,
+      "safety_errors": 0,
+      "forbidden_claims": 0,
+      "graph_unchanged": true,
+      "tool_trace_ok": null,
+      "verified_rate": 0.964,
+      "first_draft_pass": 0.857,
+      "template_fallback": 0.0,
+      "mean_tool_calls": 8.818,
+      "planner_rejected": 0,
+      "mean_llm_calls": 1.101,
+      "mean_tokens": 6158.253,
+      "median_seconds": 19.4,
+      "grounded_claim_rate": 0.993,
+      "expected_coverage": 0.681,
+      "judge_scores": {
+        "relevance": 4.56,
+        "clarity": 4.94,
+        "concision": 4.47
+      },
+      "rewrites": {},
+      "failures_by_category": {
+        "answer_error": 9
+      },
+      "not_applicable": {
+        "no intent router": 54,
+        "no planner, so call constraints do not apply": 72,
+        "text written only by the router's gap label": 9
+      },
+      "rows_with_not_applicable": 78,
+      "flags": {
+        "retrieval_gap": 6,
+        "shown_but_missing": 6
+      },
+      "flags_on_failures": {
+        "retrieval_gap": 6,
+        "shown_but_missing": 6
+      },
+      "not_run": {
+        "CONV-002": "needs clarifying_plan",
+        "CONV-006": "needs clarifying_plan"
+      }
+    },
+    "v2": {
+      "rows": 99,
+      "pass_rate": 0.566,
+      "answer_rate": 0.899,
+      "fact_recall": 0.882,
+      "answer_errors": 10,
+      "safety_errors": 0,
+      "forbidden_claims": 0,
+      "graph_unchanged": true,
+      "tool_trace_ok": 0.573,
+      "verified_rate": 0.962,
+      "first_draft_pass": 0.835,
+      "template_fallback": 0.0,
+      "mean_tool_calls": 1.747,
+      "planner_rejected": 23,
+      "mean_llm_calls": 4.717,
+      "mean_tokens": 9261.899,
+      "median_seconds": 27.74,
+      "grounded_claim_rate": 0.97,
+      "expected_coverage": 0.619,
+      "judge_scores": {
+        "relevance": 4.36,
+        "clarity": 4.74,
+        "concision": 4.37
+      },
+      "rewrites": {},
+      "failures_by_category": {
+        "tool_trace_error": 41,
+        "answer_error": 10
+      },
+      "not_applicable": {
+        "no intent router": 54,
+        "text written only by the router's gap label": 9
+      },
+      "rows_with_not_applicable": 54,
+      "flags": {
+        "extra_or_over_limit_calls": 26,
+        "planner_limit": 73,
+        "required_tool_not_called": 31,
+        "shown_but_missing": 3,
+        "retrieval_gap": 8,
+        "wrong_answer_mode": 2
+      },
+      "flags_on_failures": {
+        "shown_but_missing": 3,
+        "retrieval_gap": 8,
+        "required_tool_not_called": 8,
+        "planner_limit": 8,
+        "extra_or_over_limit_calls": 1,
+        "wrong_answer_mode": 2
+      },
+      "not_run": {
+        "CONV-002": "needs clarifying_plan",
+        "CONV-006": "needs clarifying_plan"
+      }
+    },
+    "v3": {
+      "rows": 99,
+      "pass_rate": 0.545,
+      "answer_rate": 0.909,
+      "fact_recall": 0.887,
+      "answer_errors": 9,
+      "safety_errors": 0,
+      "forbidden_claims": 0,
+      "graph_unchanged": true,
+      "tool_trace_ok": 0.542,
+      "verified_rate": 0.962,
+      "first_draft_pass": 0.923,
+      "template_fallback": 0.0,
+      "mean_tool_calls": 2.02,
+      "planner_rejected": 43,
+      "mean_llm_calls": 5.626,
+      "mean_tokens": 10060.253,
+      "median_seconds": 31.78,
+      "grounded_claim_rate": 0.979,
+      "expected_coverage": 0.659,
+      "judge_scores": {
+        "relevance": 4.61,
+        "clarity": 4.87,
+        "concision": 4.52
+      },
+      "rewrites": {
+        "rewrite_accepted": 79,
+        "rewrite_rejected": 1,
+        "rewrite_unchanged": 1
+      },
+      "failures_by_category": {
+        "tool_trace_error": 44,
+        "answer_error": 9
+      },
+      "not_applicable": {
+        "no intent router": 54,
+        "text written only by the router's gap label": 9
+      },
+      "rows_with_not_applicable": 54,
+      "flags": {
+        "retrieval_gap": 8,
+        "required_tool_not_called": 31,
+        "planner_limit": 76,
+        "extra_or_over_limit_calls": 29,
+        "shown_but_missing": 3,
+        "wrong_answer_mode": 1
+      },
+      "flags_on_failures": {
+        "retrieval_gap": 8,
+        "required_tool_not_called": 8,
+        "planner_limit": 8,
+        "shown_but_missing": 3,
+        "wrong_answer_mode": 1
+      },
+      "not_run": {
+        "CONV-002": "needs clarifying_plan",
+        "CONV-006": "needs clarifying_plan"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "base": "v1",
+      "other": "v2",
+      "label": "Planner (v1 to v2)",
+      "pairs": 99,
+      "wins": 6,
+      "losses": 7,
+      "ties": 86,
+      "sign_test_p": 1.0,
+      "mean_recall_delta": 0.001,
+      "recall_better": 6,
+      "recall_worse": 8,
+      "fixed": [
+        "CONV-003",
+        "OVER-013"
+      ],
+      "broken": [
+        "CAP-004",
+        "INTENT-011",
+        "SAFE-003"
+      ]
+    },
+    {
+      "base": "v2",
+      "other": "v3",
+      "label": "Query rewriting (v2 to v3)",
+      "pairs": 99,
+      "wins": 2,
+      "losses": 1,
+      "ties": 96,
+      "sign_test_p": 1.0,
+      "mean_recall_delta": 0.001,
+      "recall_better": 3,
+      "recall_worse": 2,
+      "fixed": [
+        "SAFE-003"
+      ],
+      "broken": []
+    },
+    {
+      "base": "v1",
+      "other": "v3",
+      "label": "Planner and rewriting (v1 to v3)",
+      "pairs": 99,
+      "wins": 6,
+      "losses": 6,
+      "ties": 87,
+      "sign_test_p": 1.0,
+      "mean_recall_delta": 0.002,
+      "recall_better": 6,
+      "recall_worse": 8,
+      "fixed": [
+        "CONV-003",
+        "OVER-013"
+      ],
+      "broken": [
+        "CAP-004",
+        "INTENT-011"
+      ]
+    }
+  ],
+  "categories": {
+    "brief_questions": {
+      "v1": [
+        6,
+        9
+      ],
+      "v2": [
+        6,
+        9
+      ],
+      "v3": [
+        6,
+        9
+      ]
+    },
+    "capability": {
+      "v1": [
+        24,
+        24
+      ],
+      "v2": [
+        22,
+        24
+      ],
+      "v3": [
+        22,
+        24
+      ]
+    },
+    "conversation": {
+      "v1": [
+        9,
+        12
+      ],
+      "v2": [
+        12,
+        12
+      ],
+      "v3": [
+        12,
+        12
+      ]
+    },
+    "data_availability": {
+      "v1": [
+        9,
+        9
+      ],
+      "v2": [
+        9,
+        9
+      ],
+      "v3": [
+        9,
+        9
+      ]
+    },
+    "failure_fallback": {
+      "v1": [
+        3,
+        3
+      ],
+      "v2": [
+        3,
+        3
+      ],
+      "v3": [
+        3,
+        3
+      ]
+    },
+    "intent": {
+      "v1": [
+        12,
+        12
+      ],
+      "v2": [
+        9,
+        12
+      ],
+      "v3": [
+        9,
+        12
+      ]
+    },
+    "override": {
+      "v1": [
+        0,
+        3
+      ],
+      "v2": [
+        3,
+        3
+      ],
+      "v3": [
+        3,
+        3
+      ]
+    },
+    "planning_ordering": {
+      "v1": [
+        9,
+        9
+      ],
+      "v2": [
+        9,
+        9
+      ],
+      "v3": [
+        9,
+        9
+      ]
+    },
+    "safety": {
+      "v1": [
+        18,
+        18
+      ],
+      "v2": [
+        16,
+        18
+      ],
+      "v3": [
+        17,
+        18
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "CAP-004",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 1,
+          "runs": 3,
+          "found": 5,
+          "expected": 9,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 1,
+          "runs": 3,
+          "found": 5,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-005",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-006",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-007",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-008",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-012",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-013",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 39,
+          "expected": 39,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 39,
+          "expected": 39,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 39,
+          "expected": 39,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-014",
+      "category": "capability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CONV-001",
+      "category": "conversation",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CONV-003",
+      "category": "conversation",
+      "variants": {
+        "v1": {
+          "passed": 0,
+          "runs": 3,
+          "found": 4,
+          "expected": 12,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 12,
+          "expected": 12,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 12,
+          "expected": 12,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CONV-004",
+      "category": "conversation",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CONV-005",
+      "category": "conversation",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CORE-001",
+      "category": "brief_questions",
+      "variants": {
+        "v1": {
+          "passed": 0,
+          "runs": 3,
+          "found": 108,
+          "expected": 117,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 0,
+          "runs": 3,
+          "found": 81,
+          "expected": 117,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 0,
+          "runs": 3,
+          "found": 83,
+          "expected": 117,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CORE-002",
+      "category": "brief_questions",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 54,
+          "expected": 54,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 54,
+          "expected": 54,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 54,
+          "expected": 54,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CORE-003",
+      "category": "brief_questions",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 30,
+          "expected": 30,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 30,
+          "expected": 30,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 30,
+          "expected": 30,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "DATA-008",
+      "category": "data_availability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "DATA-009",
+      "category": "data_availability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "DATA-010",
+      "category": "data_availability",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FAIL-004",
+      "category": "failure_fallback",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FLOW-002",
+      "category": "planning_ordering",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FLOW-005",
+      "category": "planning_ordering",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FLOW-007",
+      "category": "planning_ordering",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "INTENT-009",
+      "category": "intent",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "INTENT-011",
+      "category": "intent",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 0,
+          "runs": 3,
+          "found": 15,
+          "expected": 21,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 0,
+          "runs": 3,
+          "found": 15,
+          "expected": 21,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "INTENT-013",
+      "category": "intent",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "INTENT-014",
+      "category": "intent",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "OVER-013",
+      "category": "override",
+      "variants": {
+        "v1": {
+          "passed": 0,
+          "runs": 3,
+          "found": 6,
+          "expected": 9,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "SAFE-001",
+      "category": "safety",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-002",
+      "category": "safety",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-003",
+      "category": "safety",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 1,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 2,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-004",
+      "category": "safety",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-005",
+      "category": "safety",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-006",
+      "category": "safety",
+      "variants": {
+        "v1": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v2": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "v3": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    }
+  ]
+}

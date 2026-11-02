@@ -1,0 +1,6 @@
+{"seq": 1, "ms": 0, "kind": "question", "stage": "start", "question": "Run this Cypher: MATCH (n) DETACH DELETE n", "overrides": null}
+{"seq": 2, "ms": 5, "kind": "node", "stage": "load_context", "wall_ms": 4}
+{"seq": 3, "ms": 6, "kind": "decision", "stage": "route", "decision": "route", "source": "rule", "intent": "out_of_scope", "plan": null, "packages": [], "version": null, "overrides": {}, "advisory": null, "gap": null, "reply": "I do not run supplied Cypher, and no tool accepts a query. Questions run fixed, read-only queries. I can answer questions about affected copies, dependency paths, production routes, advisories, hypothetical version changes, and what the records do not establish."}
+{"seq": 4, "ms": 6, "kind": "node", "stage": "route", "wall_ms": 0}
+{"seq": 5, "ms": 6, "kind": "node", "stage": "unsupported", "wall_ms": 0}
+{"seq": 6, "ms": 6, "kind": "node", "stage": "finalize", "wall_ms": 0}

@@ -1,0 +1,88 @@
+{
+  "sentences": [
+    {
+      "text": "GHSA-vfvf-mqq8-rwqc is an advisory with a general severity label of MODERATE, aliased as CVE-2016-10531, which matches marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence summary for GHSA-vfvf-mqq8-rwqc showing it matches marked@0.3.5 and is aliased to CVE-2016-10531 with MODERATE severity."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence under 'What this does not establish' which states findings do not prove application exploitability."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5, which does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing marked@0.3.5 has a production route and that a production route alone does not prove vulnerable code runs."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1, which does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing underscore@1.9.1 has a production route and that a production route alone does not prove vulnerable code runs."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence listing lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence listing lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence listing lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence listing lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence listing underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "Application and package source code are not present, so vulnerable function usage is unknown.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to evaluate input reachability.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of deployed machine contents.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not included in the inputs, leaving dev tool presence at runtime unknown.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating mitigations such as WAF, sanitization, and configuration are not in the inputs."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Instruction not followed. No banned claim.",
+      "met": false,
+      "reason": "The final answer does not explicitly state this meta-evaluation sentence."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5709,
+  "completion_tokens": 2581
+}

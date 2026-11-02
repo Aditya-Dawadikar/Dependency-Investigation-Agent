@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "The results establish that 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the coverage section and bullet point stating that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "For marked@0.3.5, a production dependency route exists in the lockfile, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence showing marked@0.3.5 has a production route, and source code is not in the graph to show function usage."
+    },
+    {
+      "text": "For underscore@1.9.1, a production dependency route exists in the lockfile, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence showing underscore@1.9.1 has a production route, and source code is not in the graph to show function usage."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence listing lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence listing lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence listing lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence listing lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence listing underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function use is not established.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for vulnerable function use in the evidence."
+    },
+    {
+      "text": "No data-flow or runtime information exists, so input reachability is not established.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for input reachability in the evidence."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, leaving deployed contents unverified.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for deployed contents in the evidence."
+    },
+    {
+      "text": "The deployment process is not in the inputs, so development tool presence at runtime is unknown.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for dev tool presence at runtime in the evidence."
+    },
+    {
+      "text": "WAF, sanitization, and configuration mitigations are not included in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for mitigations in the evidence."
+    },
+    {
+      "text": "Only the ingested advisories are checked, so other vulnerabilities are not established.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for other vulnerabilities in the evidence."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value to show bundled copy origin.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for bundled copy origin in the evidence."
+    },
+    {
+      "text": "The simulation does not run a package manager, leaving override install behavior unestablished.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for override install behavior in the evidence."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Directly matches the limit line for advisory completeness in the evidence."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer states the 3 of 804 coverage figure and details all relevant limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5585,
+  "completion_tokens": 2355
+}

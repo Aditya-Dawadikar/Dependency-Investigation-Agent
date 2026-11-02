@@ -1,0 +1,88 @@
+{
+  "sentences": [
+    {
+      "text": "The lockfile contains production dependency routes for marked@0.3.5 and underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 and underscore@1.9.1 have production dependency routes."
+    },
+    {
+      "text": "The lockfile contains development dependencies for lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3.",
+      "verdict": "supported",
+      "reason": "The evidence identifies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 as dev-only dependencies."
+    },
+    {
+      "text": "Having a production dependency route for marked@0.3.5 and underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly notes that findings do not prove exploitability and a production route does not show that vulnerable code runs."
+    },
+    {
+      "text": "The copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states that these five copies are reached through development dependencies in the lockfile."
+    },
+    {
+      "text": "The results do not establish vulnerable function use because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Input reachability is not established because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Deployed contents are not established because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "Dev tool presence at runtime is not established because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not established because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "The presence of other vulnerabilities is not established because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "Bundled copy origins are not established because bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Bundled copy origin: Bundled entries have no resolved or integrity value.'"
+    },
+    {
+      "text": "Override install behavior is not established because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Override install behavior: The simulation does not run a package manager.'"
+    },
+    {
+      "text": "Advisory completeness is not established because advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Advisory completeness: Advisory ranges are taken as published.'"
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence confirms that node_modules/nyc/node_modules/lodash (lodash@4.13.1) lacks resolved and integrity values."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The response includes the coverage metrics (3 of 804 installed packages from 5 checked advisories) and details all relevant analysis limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 10861,
+  "completion_tokens": 2314
+}

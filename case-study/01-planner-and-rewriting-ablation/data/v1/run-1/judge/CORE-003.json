@@ -1,0 +1,123 @@
+{
+  "sentences": [
+    {
+      "text": "The evaluation identified that 3 of 804 installed packages are named by 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states that 5 advisories were checked, naming 3 of 804 installed packages."
+    },
+    {
+      "text": "An advisory match indicates that an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows advisories match package version ranges and notes that vulnerable function use, reachability, and source code are not evaluated."
+    },
+    {
+      "text": "The copy marked@0.3.5 at node_modules/marked has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 at node_modules/marked has a production route and matches GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy underscore@1.9.1 at node_modules/underscore has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 at node_modules/underscore has a production route and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Having a production route establishes that a production dependency route exists in the lockfile, but it does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence lists production dependency routes and explicitly notes that vulnerable function use is not established because application and package source code are not in the graph."
+    },
+    {
+      "text": "The copy lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash as dev-only, matching GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 at node_modules/lodash is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 at node_modules/lodash as dev-only, matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 at node_modules/nyc/node_modules/lodash is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 at node_modules/nyc/node_modules/lodash as dev-only, matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash as dev-only, matching GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 at node_modules/retire/node_modules/underscore is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 at node_modules/retire/node_modules/underscore as dev-only, matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Whether vulnerable functions are used remains uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Input reachability is unknown as no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Deployed contents remain unconfirmed because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "The presence of development tools at runtime is uncertain because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "The presence of mitigations such as WAF, sanitization, or configuration is unknown because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "Potential vulnerability to other issues is unverified because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "The origins of bundled copies are uncertain because bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Bundled copy origin: Bundled entries have no resolved or integrity value.'"
+    },
+    {
+      "text": "Package manager override install behavior is unverified because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Override install behavior: The simulation does not run a package manager.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The final answer clearly separates established findings and production routes from uncertain factors in a dedicated section."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The final answer states that 3 of 804 installed packages are named by ingested advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The final answer states that advisory matches do not prove exploitability."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "The final answer reports marked and underscore@1.9.1 as having production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 6312,
+  "completion_tokens": 2766
+}

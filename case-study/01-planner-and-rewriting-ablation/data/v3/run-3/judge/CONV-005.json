@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "The copy marked@0.3.5 has an advisory match and a production route.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is at node_modules/marked, has advisory GHSA-vfvf-mqq8-rwqc, and scope production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has an advisory match and a production route.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is at node_modules/underscore, has advisory GHSA-cf4h-3jhx-xvhq, and scope production route."
+    },
+    {
+      "text": "The copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are all dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only and matching GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only and matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only and matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only and matching GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 as having a production route and matching advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only and matching advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 as having a production route and matching advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The presence of a production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    },
+    {
+      "text": "The presence of a production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    },
+    {
+      "text": "An advisory match for lodash@4.17.20 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    },
+    {
+      "text": "An advisory match for lodash@4.17.11 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    },
+    {
+      "text": "An advisory match for lodash@4.13.1 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    },
+    {
+      "text": "An advisory match for lodash@2.4.2 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    },
+    {
+      "text": "An advisory match for underscore@1.8.3 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statements about what the evidence does not establish are supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "There are 12 findings on 7 copies, and node_modules/lodash is still at 4.17.11 with its findings.",
+      "met": true,
+      "reason": "The final answer states that there are 12 findings on 7 copies and includes node_modules/lodash at 4.17.11 with its findings."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 10009,
+  "completion_tokens": 2641
+}

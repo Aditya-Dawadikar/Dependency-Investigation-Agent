@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "text": "The provided evidence does not state which findings have weaker provenance.",
+      "verdict": "contradicted",
+      "reason": "The evidence explicitly states 'No copies of weaker, provenance are in this lockfile', which directly addresses the question rather than omitting it."
+    },
+    {
+      "text": "Across the project, 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states under Coverage and Installed copies that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "The marked@0.3.5 copy is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 at node_modules/marked under production_path / production route."
+    },
+    {
+      "text": "The underscore@1.9.1 copy is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 at node_modules/underscore under production_path / production route."
+    },
+    {
+      "text": "The lodash@4.17.20 copy is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev_only / dev-only."
+    },
+    {
+      "text": "The lodash@4.17.11 copy is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev_only / dev-only."
+    },
+    {
+      "text": "The lodash@4.13.1 copy is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev_only / dev-only."
+    },
+    {
+      "text": "The lodash@2.4.2 copy is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev_only / dev-only."
+    },
+    {
+      "text": "The underscore@1.8.3 copy is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev_only / dev-only."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Bundled copy origin: Bundled entries have no resolved or integrity value.'"
+    },
+    {
+      "text": "Application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "No data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "The deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "Mitigations like WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "The simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Override install behavior: The simulation does not run a package manager.'"
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Advisory completeness: Advisory ranges are taken as published.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "Only the nyc Lodash copy.",
+      "met": false,
+      "reason": "The final answer states that no copies of weaker provenance are in the lockfile rather than identifying the nyc Lodash copy."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 2,
+  "clarity": 5,
+  "concision": 3,
+  "prompt_tokens": 5391,
+  "completion_tokens": 3270
+}

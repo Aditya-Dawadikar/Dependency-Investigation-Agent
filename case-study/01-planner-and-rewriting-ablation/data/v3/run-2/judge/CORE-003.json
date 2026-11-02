@@ -1,0 +1,113 @@
+{
+  "sentences": [
+    {
+      "text": "In these dependency records, 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly stated in the evidence under coverage and evidence summary."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, which does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence noting that advisory matches only match version ranges published, while code source/graph and reachability are missing."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile, but this does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data for marked@0.3.5 and the evidence stating application and package source code are not in the graph."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile, but this does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data for underscore@1.9.1 and the evidence stating source code is not in the graph."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data listing lodash@4.17.20 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data listing lodash@4.17.11 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data listing lodash@4.13.1 as dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data listing lodash@2.4.2 as dev_only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by production exposure data listing underscore@1.8.3 as dev_only."
+    },
+    {
+      "text": "Whether vulnerable functions are used is uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Input reachability remains unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Deployed contents are uncertain because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "Development tool presence at runtime is unknown because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "Other vulnerabilities are uncertain because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "One of 7 affected copies lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence line '1 of 7 affected copies lack resolved and integrity values: node_modules/nyc/node_modules/lodash'."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The explanation explicitly separates established facts from uncertainties in its structure and bullet points."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The final answer states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The final answer states that findings/matches do not prove that the application is exploitable."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "The final answer identifies marked@0.3.5 and underscore@1.9.1 as having production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 12214,
+  "completion_tokens": 2832
+}

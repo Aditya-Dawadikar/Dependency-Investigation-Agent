@@ -1,0 +1,123 @@
+{
+  "sentences": [
+    {
+      "text": "The investigation shows that 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the coverage section and summary statements which explicitly note 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Supported by the matched rules in findings and the explicit evidence notes that source code and runtime data are missing."
+    },
+    {
+      "text": "A missing finding means only that no ingested advisory matched.",
+      "verdict": "supported",
+      "reason": "Supported by the coverage statement and the evidence note stating only ingested advisories are checked."
+    },
+    {
+      "text": "For marked@0.3.5, a production dependency route exists in the lockfile, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by marked 0.3.5 being labeled as a production route in the findings table and the evidence note on missing source code graph."
+    },
+    {
+      "text": "For underscore@1.9.1, a production dependency route exists in the lockfile, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by underscore 1.9.1 being labeled as a production route in the findings table and the evidence note on missing source code graph."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by lodash 4.17.20 being labeled as dev-only in the findings table."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by lodash 4.17.11 being labeled as dev-only in the findings table."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by lodash 4.13.1 being labeled as dev-only in the findings table."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by lodash 2.4.2 being labeled as dev-only in the findings table."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by underscore 1.8.3 being labeled as dev-only in the findings table."
+    },
+    {
+      "text": "Vulnerable function usage remains uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Actual deployed contents are uncertain because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "Development tool presence at runtime remains unknown because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "Existing mitigations are uncertain because WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "The existence of unmentioned vulnerabilities remains unknown because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "Bundled copy origins are uncertain because 1 of 7 affected copies lacks resolved and integrity values, and bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Matches evidence stating 1 of 7 affected copies lacks resolved/integrity values and bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "Override installation behavior is unconfirmed because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Matches the evidence line 'Override install behavior: The simulation does not run a package manager.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The final answer explicitly separates findings/production routes from uncertainties under 'What this does not establish'."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The final answer states that 3 of 804 installed packages are named."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The final answer states under 'What this does not establish' and in explanation that matches/findings do not prove exploitability."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "The final answer lists marked@0.3.5 and underscore@1.9.1 as production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 13392,
+  "completion_tokens": 3154
+}

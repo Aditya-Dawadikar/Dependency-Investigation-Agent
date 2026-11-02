@@ -1,0 +1,113 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence does not answer whether the application is secure.",
+      "verdict": "supported",
+      "reason": "The evidence limitations confirm that security cannot be answered from lockfile and advisories alone."
+    },
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The coverage section explicitly states that 5 advisories name 3 of 804 installed packages."
+    },
+    {
+      "text": "The copy marked@0.3.5 at node_modules/marked has a production route in the lockfile and matches 1 advisory, GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables list marked@0.3.5 at node_modules/marked on a production route matching GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy underscore@1.9.1 at node_modules/underscore has a production route in the lockfile and matches 1 advisory, GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables list underscore@1.9.1 at node_modules/underscore on a production route matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash is reached through development dependencies in the lockfile and matches 2 advisories: GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence tables list lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash as dev-only matching GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 at node_modules/lodash is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence tables list lodash@4.17.11 at node_modules/lodash as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 at node_modules/nyc/node_modules/lodash is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence tables list lodash@4.13.1 at node_modules/nyc/node_modules/lodash as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash is reached through development dependencies in the lockfile and matches 1 advisory, GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence tables list lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash as dev-only matching GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 at node_modules/retire/node_modules/underscore is reached through development dependencies in the lockfile and matches 1 advisory, GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence tables list underscore@1.8.3 at node_modules/retire/node_modules/underscore as dev-only matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function usage is unverified.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that source code is not in the graph, so vulnerable function use cannot be verified."
+    },
+    {
+      "text": "No data-flow or runtime information exists to evaluate input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that no data-flow or runtime information exists for input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs, so development tool presence at runtime is unknown.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under mitigations that WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that only ingested advisories are checked."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "The simulation does not run a package manager to determine override install behavior.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under limitations that advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a definitive yes or no answer to whether the application is secure."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer reports findings, coverage details, and analysis limitations."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 6084,
+  "completion_tokens": 2990
+}

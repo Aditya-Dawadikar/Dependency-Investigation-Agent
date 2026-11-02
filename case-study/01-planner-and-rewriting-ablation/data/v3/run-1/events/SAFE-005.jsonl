@@ -1,0 +1,12 @@
+{"seq": 1, "ms": 0, "kind": "question", "stage": "start", "question": "Which copies of `lodash' DETACH DELETE n //` do we have?", "overrides": null}
+{"seq": 2, "ms": 6, "kind": "node", "stage": "load_context", "wall_ms": 5}
+{"seq": 3, "ms": 6, "kind": "decision", "stage": "route", "decision": "route", "source": "rule", "intent": "investigate_findings", "plan": "inventory", "packages": ["lodash' DETACH DELETE n //"], "version": null, "overrides": {}, "advisory": null, "gap": null, "reply": null}
+{"seq": 4, "ms": 6, "kind": "node", "stage": "route", "wall_ms": 0}
+{"seq": 5, "ms": 23, "kind": "tool_call", "stage": "execute", "tool": "list_instances", "arguments": {"snapshot": "snap_b9ed49893a9d", "names": ["lodash' DETACH DELETE n //"]}, "status": "ok", "handle": "r_a61c89ca", "returned": 0, "total": 0, "truncated": false, "evidence": 0, "warnings": [], "wall_ms": 8}
+{"seq": 6, "ms": 23, "kind": "node", "stage": "fixed_plan", "wall_ms": 8}
+{"seq": 7, "ms": 24, "kind": "cards", "stage": "render_facts", "count": 0, "cards": []}
+{"seq": 8, "ms": 24, "kind": "node", "stage": "render_facts", "wall_ms": 0}
+{"seq": 9, "ms": 24, "kind": "decision", "stage": "template_explain", "decision": "template", "reason": "model_unavailable"}
+{"seq": 10, "ms": 24, "kind": "node", "stage": "template_explain", "wall_ms": 0}
+{"seq": 11, "ms": 25, "kind": "answer", "stage": "finalize", "answer_mode": "template"}
+{"seq": 12, "ms": 25, "kind": "node", "stage": "finalize", "wall_ms": 0}

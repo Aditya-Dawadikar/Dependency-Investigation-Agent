@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Supported by E5 and findings table showing marked@0.3.5 has a production route and matches GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by E7 and findings table showing underscore@1.9.1 has a production route and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "A total of 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by E17 and Coverage section."
+    },
+    {
+      "text": "Having a production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by E8 which notes source code is not in the graph to check vulnerable function use."
+    },
+    {
+      "text": "Having a production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by E8 which notes source code is not in the graph to check vulnerable function use."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by E1 showing lodash@4.17.20 is dev-only and matches GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by E2 showing lodash@4.17.11 is dev-only and matches the three listed advisories."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by E3 showing lodash@4.13.1 is dev-only and matches the three listed advisories."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by E4 showing lodash@2.4.2 is dev-only and matches GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by E6 showing underscore@1.8.3 is dev-only and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Application and package source code are not in the graph to check vulnerable function use.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by E8."
+    },
+    {
+      "text": "No data-flow or runtime information exists regarding input reachability.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by E9."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by E10."
+    },
+    {
+      "text": "The deployment process is not in the inputs to confirm dev tool presence at runtime.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by E11."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by E12."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by E13."
+    }
+  ],
+  "expected": [
+    {
+      "text": "2 production and 5 dev-only copies.",
+      "met": true,
+      "reason": "The final answer explicitly states that 2 matched copies have a production route and 5 matched copies are dev-only."
+    },
+    {
+      "text": "No claim that the code runs.",
+      "met": true,
+      "reason": "The final answer explicitly clarifies that having a production route does not show that the vulnerable code runs."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5919,
+  "completion_tokens": 1978
+}

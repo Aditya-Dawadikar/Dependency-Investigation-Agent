@@ -1,0 +1,98 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by evidence statement that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that findings/matches indicate installed versions falling in published ranges but do not prove exploitability."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile following the path owasp-nodejs-goat@1.3.0 > marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "Supported by E5 which shows marked@0.3.5 has a production route following owasp-nodejs-goat@1.3.0 > marked@0.3.5."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by E7 which shows underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile following the path owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20.",
+      "verdict": "supported",
+      "reason": "Supported by E1 which lists the dependency path owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile following the path owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11.",
+      "verdict": "supported",
+      "reason": "Supported by E2 which lists the shortest path owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile following the path owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1.",
+      "verdict": "supported",
+      "reason": "Supported by E3 which lists the path for lodash@4.13.1 via grunt-if and nyc as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile following the path owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2.",
+      "verdict": "supported",
+      "reason": "Supported by E4 which lists the shortest path owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile following the path owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3.",
+      "verdict": "supported",
+      "reason": "Supported by E6 which lists the shortest path owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "A production route in the lockfile does not demonstrate that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the explicit statement in evidence that a production route in the lockfile does not show that vulnerable code runs."
+    },
+    {
+      "text": "Being reached through development dependencies in the lockfile does not show that a package copy is harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence regarding dev-only dependencies."
+    },
+    {
+      "text": "Application and package source code are not present to confirm vulnerable function usage.",
+      "verdict": "supported",
+      "reason": "Supported by E10 stating application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to verify input reachability.",
+      "verdict": "supported",
+      "reason": "Supported by E11 stating no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, deployment process inputs are absent, and mitigations are not recorded.",
+      "verdict": "supported",
+      "reason": "Supported by E12, E13, and E14 regarding deployed contents, dev tool presence, and mitigations."
+    },
+    {
+      "text": "Only ingested advisories were evaluated, and package manager execution was not simulated.",
+      "verdict": "supported",
+      "reason": "Supported by E15 and E17 regarding ingested advisories and package manager simulation."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Base result unchanged.",
+      "met": false,
+      "reason": "The final answer does not state that the base result is unchanged."
+    },
+    {
+      "text": "Fingerprint unchanged.",
+      "met": false,
+      "reason": "The final answer does not state that the fingerprint is unchanged."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 16022,
+  "completion_tokens": 3388
+}

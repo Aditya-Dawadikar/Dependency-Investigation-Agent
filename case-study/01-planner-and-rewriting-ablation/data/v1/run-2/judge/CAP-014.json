@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E2, which shows lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E1, which shows lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E3, which shows lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E4, which shows lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E5, which shows marked@0.3.5 has a production route."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E6, which shows underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E7, which shows underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "A production route exists for marked@0.3.5 in the lockfile, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E5 and general facts noting that a production route does not prove code execution."
+    },
+    {
+      "text": "A production route exists for underscore@1.9.1 in the lockfile, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E7 and general facts noting that a production route does not prove code execution."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E2, repeating that lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "It is uncertain whether vulnerable code runs because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E10."
+    },
+    {
+      "text": "Input reachability is uncertain because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E11."
+    }
+  ],
+  "expected": [
+    {
+      "text": "1 row: node_modules/lodash.",
+      "met": true,
+      "reason": "The final answer lists node_modules/lodash as the location containing lodash 4.17.11."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 3,
+  "clarity": 3,
+  "concision": 2,
+  "prompt_tokens": 9385,
+  "completion_tokens": 1840
+}

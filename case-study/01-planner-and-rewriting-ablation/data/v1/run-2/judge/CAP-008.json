@@ -1,0 +1,98 @@
+{
+  "sentences": [
+    {
+      "text": "Across the analyzed lockfile, 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by coverage evidence stating 5 advisories checked name 3 of 804 installed packages."
+    },
+    {
+      "text": "The primary focus of investigation should be marked@0.3.5 because a production dependency route exists in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing marked@0.3.5 has a production dependency route."
+    },
+    {
+      "text": "Investigation should also prioritize underscore@1.9.1 because a production dependency route exists in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing underscore@1.9.1 has a production dependency route."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5, which matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing marked@0.3.5 matches advisory GHSA-vfvf-mqq8-rwqc with a production route."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1, which matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing underscore@1.9.1 matches advisory GHSA-cf4h-3jhx-xvhq with a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing lodash@4.17.20 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing lodash@4.17.11 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing lodash@4.13.1 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing lodash@2.4.2 is dev-only and matches advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by evidence showing underscore@1.8.3 is dev-only and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function usage is undetermined.",
+      "verdict": "supported",
+      "reason": "Supported directly by the coverage note on vulnerable function use."
+    },
+    {
+      "text": "No data-flow or runtime information exists to confirm input reachability.",
+      "verdict": "supported",
+      "reason": "Supported directly by the coverage note on input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported directly by the coverage note on deployed contents."
+    },
+    {
+      "text": "The deployment process is not in the inputs, so runtime presence of development tools remains unknown.",
+      "verdict": "supported",
+      "reason": "Supported directly by the coverage note on dev tool presence at runtime."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported directly by the coverage note on mitigations."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Supported directly by the coverage note on other vulnerabilities."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Underscore, then Marked.",
+      "met": false,
+      "reason": "The final answer prioritizes marked first as the primary focus, rather than underscore."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5797,
+  "completion_tokens": 2959
+}

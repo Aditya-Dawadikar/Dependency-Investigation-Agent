@@ -1,0 +1,1 @@
+I do not run supplied Cypher, and no tool accepts a query. Questions run fixed, read-only queries. I can answer questions about affected copies, dependency paths, production routes, advisories, hypothetical version changes, and what the records do not establish.

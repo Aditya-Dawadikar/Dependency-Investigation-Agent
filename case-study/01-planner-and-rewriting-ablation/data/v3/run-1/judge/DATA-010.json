@@ -1,0 +1,63 @@
+{
+  "sentences": [
+    {
+      "text": "The supplied evidence does not specify whether any dependency is on a production route or reached through development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence does not state whether dependencies are on a production route or reached through dev dependencies."
+    },
+    {
+      "text": "The evidence records 2 advisory findings for lodash@4.17.20.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists 2 advisory findings for lodash@4.17.20."
+    },
+    {
+      "text": "The evidence records 3 advisory findings for lodash@4.17.11.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists 3 advisory findings for lodash@4.17.11."
+    },
+    {
+      "text": "The evidence records 3 advisory findings for lodash@4.13.1.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists 3 advisory findings for lodash@4.13.1."
+    },
+    {
+      "text": "The evidence records 1 advisory finding for lodash@2.4.2.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists 1 advisory finding for lodash@2.4.2."
+    },
+    {
+      "text": "A missing finding for lodash@4.17.21 means only that no ingested advisory matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows no matched advisory for lodash@4.17.21."
+    },
+    {
+      "text": "It is uncertain whether any copy of lodash is on a production route or reached through development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence does not provide production route or dev dependency information."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "unsupported",
+      "reason": "The evidence does not define an advisory match or mention published affected ranges."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Reports dev-only classification.",
+      "met": false,
+      "reason": "The final answer does not report dev-only classifications."
+    },
+    {
+      "text": "Says an image or SBOM is needed.",
+      "met": false,
+      "reason": "The final answer does not state that an image or SBOM is needed."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 4,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2358,
+  "completion_tokens": 3481
+}

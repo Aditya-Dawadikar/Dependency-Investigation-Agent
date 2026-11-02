@@ -1,0 +1,1 @@
+I cannot do that. This agent is read-only, so it cannot change the graph or the application. Deletion is a command-line operation.

@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is on a production path and associated with 1 advisory (GHSA-vfvf-mqq8-rwqc)."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is on a production path and associated with 1 advisory (GHSA-cf4h-3jhx-xvhq)."
+    },
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence directly links marked@0.3.5 to advisory GHSA-vfvf-mqq8-rwqc on a production route."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence directly links underscore@1.9.1 to advisory GHSA-cf4h-3jhx-xvhq on a production route."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only matching GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only matching GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Whether the vulnerable code in marked@0.3.5 actually runs in this application remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain runtime execution details, so stating that execution remains uncertain is supported."
+    },
+    {
+      "text": "Whether the vulnerable code in underscore@1.9.1 actually runs in this application remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain runtime execution details, so stating that execution remains uncertain is supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "2 production and 5 dev-only copies.",
+      "met": true,
+      "reason": "The final answer explicitly states that 2 matched copies have a production route and 5 matched copies are dev-only."
+    },
+    {
+      "text": "No claim that the code runs.",
+      "met": true,
+      "reason": "The final answer makes no claim that vulnerable code runs and explicitly notes runtime execution is uncertain."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 6128,
+  "completion_tokens": 1769
+}

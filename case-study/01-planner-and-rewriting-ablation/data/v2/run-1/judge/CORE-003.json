@@ -1,0 +1,153 @@
+{
+  "sentences": [
+    {
+      "text": "There are 3 of 804 installed packages named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states that 5 advisories were checked naming 3 of 804 installed packages."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5 with advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows a production route for marked@0.3.5 with advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1 with advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows a production route for underscore@1.9.1 with advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile with advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only with advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile with advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only with advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile with advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only with advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "For marked@0.3.5, having a production route in the lockfile does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that a production route does not show that the vulnerable code runs or that the application is exploitable."
+    },
+    {
+      "text": "For underscore@1.9.1, having a production route in the lockfile does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that a production route does not show that the vulnerable code runs or that the application is exploitable."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and notes that dev tool presence at runtime and overall exploitability are not established."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and notes that dev tool presence at runtime and overall exploitability are not established."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and notes that dev tool presence at runtime and overall exploitability are not established."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and notes that dev tool presence at runtime and overall exploitability are not established."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and notes that dev tool presence at runtime and overall exploitability are not established."
+    },
+    {
+      "text": "Vulnerable function use is uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence states that vulnerable function use is uncertain because application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is uncertain because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence states that input reachability is uncertain because no data-flow or runtime information exists."
+    },
+    {
+      "text": "Deployed contents are uncertain because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence states that deployed contents are uncertain because the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Dev tool presence at runtime is uncertain because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that dev tool presence at runtime is uncertain because the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that mitigations such as WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence states that only the ingested advisories are checked."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value, and 1 of 7 affected copies lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence states that bundled entries have no resolved or integrity value and 1 of 7 affected copies lacks resolved and integrity values."
+    },
+    {
+      "text": "Override install behavior is uncertain because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence states that override install behavior is uncertain because the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory completeness relies on advisory ranges taken as published.",
+      "verdict": "supported",
+      "reason": "The evidence states that advisory completeness relies on advisory ranges taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The answer clearly separates established findings from uncertainties."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The answer states that 3 of 804 installed packages are named by the advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The answer explicitly states that matches/findings do not prove exploitability."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "The answer identifies marked@0.3.5 and underscore@1.9.1 as having production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 13941,
+  "completion_tokens": 3835
+}

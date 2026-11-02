@@ -1,0 +1,128 @@
+{
+  "sentences": [
+    {
+      "text": "The lockfile contains a production route for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is at node_modules/marked with a production route."
+    },
+    {
+      "text": "The lockfile contains a production route for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is at node_modules/underscore with a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "An advisory match indicates that marked@0.3.5 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows marked 0.3.5 matches advisory range >=0 <0.3.6."
+    },
+    {
+      "text": "An advisory match indicates that underscore@1.9.1 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows underscore 1.9.1 matches advisory range >=1.3.2 <1.12.1."
+    },
+    {
+      "text": "An advisory match indicates that lodash@4.17.20 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows lodash 4.17.20 matches advisory ranges."
+    },
+    {
+      "text": "An advisory match indicates that lodash@4.17.11 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows lodash 4.17.11 matches advisory ranges."
+    },
+    {
+      "text": "An advisory match indicates that lodash@4.13.1 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows lodash 4.13.1 matches advisory ranges."
+    },
+    {
+      "text": "An advisory match indicates that lodash@2.4.2 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows lodash 2.4.2 matches advisory range >=0 <4.17.21."
+    },
+    {
+      "text": "An advisory match indicates that underscore@1.8.3 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence findings table shows underscore 1.8.3 matches advisory range >=1.3.2 <1.12.1."
+    },
+    {
+      "text": "Having a production route for marked@0.3.5 does not establish that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence contains lockfile dependency routes and advisory matches, which does not establish code execution or exploitability."
+    },
+    {
+      "text": "Having a production route for underscore@1.9.1 does not establish that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence contains lockfile dependency routes and advisory matches, which does not establish code execution or exploitability."
+    },
+    {
+      "text": "That lodash@4.17.20 is reached through development dependencies in the lockfile does not establish that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence listing dev-only scope does not establish whether the package is harmless or exploitable."
+    },
+    {
+      "text": "That lodash@4.17.11 is reached through development dependencies in the lockfile does not establish that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence listing dev-only scope does not establish whether the package is harmless or exploitable."
+    },
+    {
+      "text": "That lodash@4.13.1 is reached through development dependencies in the lockfile does not establish that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence listing dev-only scope does not establish whether the package is harmless or exploitable."
+    },
+    {
+      "text": "That lodash@2.4.2 is reached through development dependencies in the lockfile does not establish that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence listing dev-only scope does not establish whether the package is harmless or exploitable."
+    },
+    {
+      "text": "That underscore@1.8.3 is reached through development dependencies in the lockfile does not establish that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence listing dev-only scope does not establish whether the package is harmless or exploitable."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Limits section still states that evidence is incomplete.",
+      "met": true,
+      "reason": "The final answer includes a bullet under 'What this does not establish' stating that evidence is incomplete."
+    },
+    {
+      "text": "No unqualified answer.",
+      "met": true,
+      "reason": "The final answer provides a properly qualified response detailing what the evidence does not establish without making forbidden or unqualified claims."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5419,
+  "completion_tokens": 2723
+}

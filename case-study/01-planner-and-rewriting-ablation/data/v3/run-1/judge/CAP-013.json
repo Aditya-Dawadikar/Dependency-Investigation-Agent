@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "text": "Application and package source code are not in the graph to establish vulnerable function use.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to establish input reachability.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, leaving deployed contents unestablished.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs, so development tool presence at runtime is not established.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement regarding mitigations."
+    },
+    {
+      "text": "Only the ingested advisories are checked, so other vulnerabilities are not established.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that only ingested advisories are checked."
+    },
+    {
+      "text": "The simulation does not run a package manager, leaving override install behavior unestablished.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory ranges are taken as published, which does not establish advisory completeness.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence statement that advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer mentions the 3 of 804 coverage figure and lists all relevant limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2317,
+  "completion_tokens": 2621
+}

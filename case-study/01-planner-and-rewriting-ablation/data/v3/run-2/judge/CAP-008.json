@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The production exposure table and expand table explicitly show marked@0.3.5 has a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The production exposure table and expand table explicitly show underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5, which matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Evidence confirms marked@0.3.5 has a production route and matches advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1, which matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Evidence confirms underscore@1.9.1 has a production route and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Evidence confirms lodash@4.17.20 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Evidence confirms lodash@4.17.11 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Evidence confirms lodash@4.13.1 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Evidence confirms lodash@2.4.2 is dev-only and matches advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Evidence confirms underscore@1.8.3 is dev-only and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The existence of a production route for marked@0.3.5 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statement correctly asserts what the evidence does not establish regarding code execution and exploitability."
+    },
+    {
+      "text": "The existence of a production route for underscore@1.9.1 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Statement correctly asserts what the evidence does not establish regarding code execution and exploitability."
+    },
+    {
+      "text": "The dev-only copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Statement correctly reflects the dev-only scope of these copies as indicated in the evidence."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Underscore, then Marked.",
+      "met": true,
+      "reason": "The final answer shows underscore listed first in tier 1, followed by marked in tier 1 of get_review_order."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 11124,
+  "completion_tokens": 2286
+}

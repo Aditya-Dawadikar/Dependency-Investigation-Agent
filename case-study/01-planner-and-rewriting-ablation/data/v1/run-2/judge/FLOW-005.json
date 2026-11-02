@@ -1,0 +1,128 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 has a production dependency route at node_modules/marked."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 has a production dependency route at node_modules/underscore."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only in the lockfile."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only in the lockfile."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only in the lockfile."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only in the lockfile."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only in the lockfile."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5, which matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence links marked@0.3.5 on a production route with advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1, which matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence links underscore@1.9.1 on a production route with advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence links dev-only lodash@4.17.20 with advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence links dev-only lodash@4.17.11 with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence links dev-only lodash@4.13.1 with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence links dev-only lodash@2.4.2 with advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence links dev-only underscore@1.8.3 with advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Having a production route in the lockfile does not show that vulnerable code runs because source code is not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence under Installed copies explicitly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence states that no data-flow or runtime information exists for input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence states that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Whether development tools are present at runtime is unknown because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that the deployment process is not in the inputs."
+    },
+    {
+      "text": "Whether mitigations exist is unknown because WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that WAF, sanitization, and configuration are not in the inputs."
+    }
+  ],
+  "expected": [
+    {
+      "text": "get_production_exposure first.",
+      "met": true,
+      "reason": "The final answer prioritizes production exposure and lists the production copies (node_modules/marked and node_modules/underscore)."
+    },
+    {
+      "text": "Advisory calls only for production findings.",
+      "met": true,
+      "reason": "The final answer accurately reflects findings for production dependency routes."
+    },
+    {
+      "text": "Reads limits.",
+      "met": true,
+      "reason": "The final answer includes the section explicitly listing limits and what the data does not establish."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 6115,
+  "completion_tokens": 3590
+}

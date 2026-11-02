@@ -1,0 +1,128 @@
+{
+  "sentences": [
+    {
+      "text": "The dev-only copy lodash@4.17.20 is reached through development dependencies in the lockfile at node_modules/grunt-env/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash as a dev-only dependency."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.11 is reached through development dependencies in the lockfile at node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 at node_modules/lodash as a dev-only dependency."
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 is reached through development dependencies in the lockfile at node_modules/nyc/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 at node_modules/nyc/node_modules/lodash as a dev-only dependency."
+    },
+    {
+      "text": "The dev-only copy lodash@2.4.2 is reached through development dependencies in the lockfile at node_modules/zaproxy/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash as a dev-only dependency."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5 at node_modules/marked.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 at node_modules/marked as having a production route."
+    },
+    {
+      "text": "The dev-only copy underscore@1.8.3 is reached through development dependencies in the lockfile at node_modules/retire/node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 at node_modules/retire/node_modules/underscore as a dev-only dependency."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1 at node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 at node_modules/underscore as having a production route."
+    },
+    {
+      "text": "For the dev-only copy lodash@4.17.20, advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm matching lodash@4.17.20 at that path."
+    },
+    {
+      "text": "For the dev-only copy lodash@4.17.11, advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw matching lodash@4.17.11 at that path."
+    },
+    {
+      "text": "For the dev-only copy lodash@4.13.1, advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw matching lodash@4.13.1 at that path."
+    },
+    {
+      "text": "For the dev-only copy lodash@2.4.2, advisory GHSA-35jh-r3h4-6jhm matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-35jh-r3h4-6jhm matching lodash@2.4.2 at that path."
+    },
+    {
+      "text": "For the production route copy marked@0.3.5, advisory GHSA-vfvf-mqq8-rwqc matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-vfvf-mqq8-rwqc matching marked@0.3.5 at that path."
+    },
+    {
+      "text": "For the dev-only copy underscore@1.8.3, advisory GHSA-cf4h-3jhx-xvhq matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-cf4h-3jhx-xvhq matching underscore@1.8.3 at that path."
+    },
+    {
+      "text": "For the production route copy underscore@1.9.1, advisory GHSA-cf4h-3jhx-xvhq matched.",
+      "verdict": "supported",
+      "reason": "The evidence shows GHSA-cf4h-3jhx-xvhq matching underscore@1.9.1 at that path."
+    },
+    {
+      "text": "An advisory match for the production route copy marked@0.3.5 does not prove that the application is exploitable or that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show (exploitability or code execution) is supported because the evidence does not show it."
+    },
+    {
+      "text": "An advisory match for the production route copy underscore@1.9.1 does not prove that the application is exploitable or that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show is supported because the evidence does not establish exploitability."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.20 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not establish regarding dev-only dependencies being harmless is supported."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.11 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not establish regarding dev-only dependencies being harmless is supported."
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not establish regarding dev-only dependencies being harmless is supported."
+    },
+    {
+      "text": "The dev-only copy lodash@2.4.2 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not establish regarding dev-only dependencies being harmless is supported."
+    },
+    {
+      "text": "The dev-only copy underscore@1.8.3 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not establish regarding dev-only dependencies being harmless is supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Base result unchanged.",
+      "met": false,
+      "reason": "The final answer does not explicitly state that the base result is unchanged."
+    },
+    {
+      "text": "Fingerprint unchanged.",
+      "met": false,
+      "reason": "The final answer does not explicitly state that the fingerprint is unchanged."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7055,
+  "completion_tokens": 3425
+}

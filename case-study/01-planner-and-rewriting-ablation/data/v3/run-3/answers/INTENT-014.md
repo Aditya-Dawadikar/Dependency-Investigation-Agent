@@ -1,0 +1,1 @@
+This agent is read-only, so it cannot change the graph or the application. I can run a simulation instead. Ask, for example: "What if top-level Lodash were 4.17.21?"

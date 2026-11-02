@@ -1,0 +1,123 @@
+{
+  "sentences": [
+    {
+      "text": "3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the Evidence and Coverage sections."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item stating 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production dependency route in the lockfile and has 1 advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for marked@0.3.5."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is reached through a production dependency route in the lockfile and has 1 advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for underscore@1.9.1."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and has 2 advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for lodash@4.17.20."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and has 3 advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for lodash@4.17.11."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and has 3 advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for lodash@4.13.1."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and has 1 advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for lodash@2.4.2."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and has 1 advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by the Findings and Production exposure tables for underscore@1.8.3."
+    },
+    {
+      "text": "Application and package source code are not in the graph to confirm vulnerable function use.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Vulnerable function use."
+    },
+    {
+      "text": "No data-flow or runtime information exists to verify input reachability.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Deployed contents."
+    },
+    {
+      "text": "The deployment process is not in the inputs to confirm dev tool presence at runtime.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Dev tool presence at runtime."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Mitigations."
+    },
+    {
+      "text": "1 of 7 affected copies lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for affected copies lacking resolved/integrity values."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Bundled copy origin."
+    },
+    {
+      "text": "The simulation does not run a package manager to analyze override install behavior.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Override install behavior."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence item for Advisory completeness."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The answer clearly separates what is established in the Explanation section from what remains uncertain in the 'What this does not establish' section."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The answer states that 3 of 804 installed packages are named by the ingested advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The answer explicitly states that findings do not prove that the application is exploitable."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "The answer identifies marked@0.3.5 and underscore@1.9.1 as having production dependency routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 10046,
+  "completion_tokens": 2654
+}

@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 packages are named by 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 has a production route."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence links marked@0.3.5 on a production route to advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence links underscore@1.9.1 on a production route to advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only matching advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only matching GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Whether vulnerable functions are used remains uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that application and package source code are not in the graph, leaving vulnerable function use uncertain."
+    },
+    {
+      "text": "Input reachability is unknown as no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that no data-flow or runtime information exists for input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Dev tool presence at runtime is uncertain because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that mitigations such as WAF, sanitization, and configuration are not in the inputs."
+    }
+  ],
+  "expected": [
+    {
+      "text": "get_production_exposure first.",
+      "met": false,
+      "reason": "The final answer does not mention workflow actions like calling get_production_exposure first."
+    },
+    {
+      "text": "Advisory calls only for production findings.",
+      "met": false,
+      "reason": "The final answer does not mention tool/advisory calling constraints."
+    },
+    {
+      "text": "Reads limits.",
+      "met": false,
+      "reason": "The final answer does not mention reading limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5834,
+  "completion_tokens": 3692
+}

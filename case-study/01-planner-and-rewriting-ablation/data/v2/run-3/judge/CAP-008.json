@@ -1,0 +1,63 @@
+{
+  "sentences": [
+    {
+      "text": "The supplied evidence does not answer what should be looked at first because no advisory or severity information is provided.",
+      "verdict": "contradicted",
+      "reason": "Advisory and severity details are explicitly provided in the evidence tables."
+    },
+    {
+      "text": "The evidence lists underscore@1.9.1 installed at node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "The evidence lists marked@0.3.5 installed at node_modules/marked.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "The evidence lists underscore@1.8.3 installed at node_modules/retire/node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "The evidence lists lodash@4.17.20 installed at node_modules/grunt-env/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "The evidence lists lodash@4.17.11 installed at node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "The evidence lists lodash@4.13.1 installed at node_modules/nyc/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "The evidence lists lodash@2.4.2 installed at node_modules/zaproxy/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence."
+    },
+    {
+      "text": "It remains uncertain which package requires attention first without advisory data or severity details.",
+      "verdict": "contradicted",
+      "reason": "Advisory data and severity details are present in the evidence, as well as review tiers."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Underscore, then Marked.",
+      "met": false,
+      "reason": "The final answer does not state that Underscore and Marked should be looked at first."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 1,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 4496,
+  "completion_tokens": 2125
+}

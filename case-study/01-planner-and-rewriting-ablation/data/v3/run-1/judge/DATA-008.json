@@ -1,0 +1,83 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence does not answer the question because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that application and package source code are not in the graph, so the question cannot be answered."
+    },
+    {
+      "text": "A production route exists for marked@0.3.5 in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 under a production route scope."
+    },
+    {
+      "text": "A production route exists for underscore@1.9.1 in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 under a production route scope."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "A production route means a production dependency route exists in the lockfile, but it does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence notes that source code is not in the graph, meaning dependency route presence alone does not prove vulnerable code execution."
+    },
+    {
+      "text": "Dev-only copies are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Dev-only findings correspond to packages reached via development dependencies in the lockfile evidence."
+    },
+    {
+      "text": "It is uncertain whether vulnerable code runs because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that no data-flow or runtime information exists."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": true,
+      "reason": "The answer correctly conveys that 0 source claims exist because source code is not in the graph."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The answer explains that answering whether the function is called requires source code, which is not present in the graph."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 4868,
+  "completion_tokens": 1781
+}

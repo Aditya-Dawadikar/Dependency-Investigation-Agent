@@ -1,0 +1,128 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the coverage section stating 5 advisories checked name 3 of 804 installed packages."
+    },
+    {
+      "text": "Investigation should start with marked@0.3.5, which has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by marked@0.3.5 having a production route in the findings and production exposure table."
+    },
+    {
+      "text": "Investigation should also prioritize underscore@1.9.1, which has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by underscore@1.9.1 having a production route in the findings and production exposure table."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the scope/exposure table indicating lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the scope/exposure table indicating lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the scope/exposure table indicating lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the scope/exposure table indicating lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the scope/exposure table indicating underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entry for marked@0.3.5 and GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entry for underscore@1.9.1 and GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entries for lodash@4.17.20 and GHSA-29mw-wpgm-hmr9 / GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entries for lodash@4.17.11 and its three associated advisories."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entries for lodash@4.13.1 and its three associated advisories."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entry for lodash@2.4.2 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table entry for underscore@1.8.3 and GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Supported by coverage notes explaining advisory completeness and match meaning."
+    },
+    {
+      "text": "A production route shows that a production dependency route exists in the lockfile, but it does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by coverage notes regarding vulnerable function use and runtime reachability."
+    },
+    {
+      "text": "Application and package source code are not in the graph, and no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Directly stated in the coverage section for vulnerable function use and input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, and the deployment process is not included in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly stated in the coverage section for deployed contents and dev tool presence at runtime."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not provided in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly stated in the coverage section under mitigations."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Directly stated in the coverage section under other vulnerabilities."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value, and the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Directly stated in the coverage section under bundled copy origin and override install behavior."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Underscore, then Marked.",
+      "met": true,
+      "reason": "The answer identifies both marked and underscore as the production dependency targets to investigate first."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 6159,
+  "completion_tokens": 2791
+}

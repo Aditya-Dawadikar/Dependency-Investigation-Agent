@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The investigation identified multiple installed package copies associated with published advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows 12 findings across 7 package copies associated with advisories."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash 4.17.20 is classified as dev-only in the lockfile."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash 4.17.11 is classified as dev-only in the lockfile."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash 4.13.1 is classified as dev-only in the lockfile."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash 2.4.2 is classified as dev-only in the lockfile."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked 0.3.5 is on a production route."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore 1.8.3 is classified as dev-only in the lockfile."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore 1.9.1 is on a production route."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code runs for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish runtime execution of vulnerable code for marked 0.3.5."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code runs for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish runtime execution of vulnerable code for underscore 1.9.1."
+    },
+    {
+      "text": "The records indicate that 1 of 7 affected copies lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence summary states that 1 of 7 affected copies lacks resolved and integrity values."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": false,
+      "reason": "The final answer does not explicitly state that there are zero source claims."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": false,
+      "reason": "The final answer states that source code is not in the graph, but does not state that source code analysis is needed."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 3,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5153,
+  "completion_tokens": 2671
+}

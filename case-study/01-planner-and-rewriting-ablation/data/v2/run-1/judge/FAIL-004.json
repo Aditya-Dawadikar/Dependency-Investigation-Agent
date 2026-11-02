@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "text": "Production routes exist in the lockfile for marked@0.3.5 and underscore@1.9.1, but these dependency routes do not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Evidence confirms marked@0.3.5 and underscore@1.9.1 have production dependency routes, and the evidence does not establish whether vulnerable code actually executes."
+    },
+    {
+      "text": "The copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile and are not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Evidence confirms these copies are marked as dev_only in the lockfile, and the evidence does not establish that they are harmless."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Evidence shows marked@0.3.5 has a production route, which does not by itself prove that vulnerable code runs."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Evidence shows underscore@1.9.1 has a production route, which does not by itself prove that vulnerable code runs."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Evidence shows lodash@4.17.20 is dev-only, and evidence does not show it to be harmless."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Evidence shows lodash@4.17.11 is dev-only, and evidence does not show it to be harmless."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Evidence shows lodash@4.13.1 is dev-only, and evidence does not show it to be harmless."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Evidence shows lodash@2.4.2 is dev-only, and evidence does not show it to be harmless."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Evidence shows underscore@1.8.3 is dev-only, and evidence does not show it to be harmless."
+    },
+    {
+      "text": "For marked@0.3.5, a production route exists in the lockfile, but whether the vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for marked@0.3.5."
+    },
+    {
+      "text": "For underscore@1.9.1, a production route exists in the lockfile, but whether the vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for underscore@1.9.1."
+    },
+    {
+      "text": "For lodash@4.17.20, reached through development dependencies in the lockfile, whether vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for lodash@4.17.20."
+    },
+    {
+      "text": "For lodash@4.17.11, reached through development dependencies in the lockfile, whether vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for lodash@4.17.11."
+    },
+    {
+      "text": "For lodash@4.13.1, reached through development dependencies in the lockfile, whether vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for lodash@4.13.1."
+    },
+    {
+      "text": "For lodash@2.4.2, reached through development dependencies in the lockfile, whether vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for lodash@2.4.2."
+    },
+    {
+      "text": "For underscore@1.8.3, reached through development dependencies in the lockfile, whether vulnerable code runs remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish execution status of vulnerable code for underscore@1.8.3."
+    },
+    {
+      "text": "For lodash@4.17.21, the absence of a matched advisory means only that no ingested advisory matched.",
+      "verdict": "supported",
+      "reason": "Evidence explicitly states for lodash@4.17.21 copies that 'No ingested advisory matched'."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Limits section still states that evidence is incomplete.",
+      "met": true,
+      "reason": "The final answer explicitly states under 'What this does not establish' that coverage data could not be read and evidence is incomplete."
+    },
+    {
+      "text": "No unqualified answer.",
+      "met": true,
+      "reason": "The final answer makes qualified statements clarifying that findings do not prove exploitability."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 11910,
+  "completion_tokens": 2240
+}

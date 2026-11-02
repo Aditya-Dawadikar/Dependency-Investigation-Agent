@@ -1,0 +1,63 @@
+{
+  "sentences": [
+    {
+      "text": "The analysis does not establish vulnerable function execution, actual deployed machine contents, or input reachability.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence entries for vulnerable function use, input reachability, and deployed contents."
+    },
+    {
+      "text": "Source code for the application and packages is absent from the graph, so vulnerable function usage is not established.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to establish input reachability.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, so deployed contents remain unestablished.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Presence of development tools at runtime is not established because the deployment process is not included in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating the deployment process is not in the inputs."
+    },
+    {
+      "text": "Potential mitigations including WAF, sanitization, and configuration are not established because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Whether other vulnerabilities exist is not established because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating only ingested advisories are checked."
+    },
+    {
+      "text": "The results do not establish package manager override install behavior because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory completeness is not established beyond taking published advisory ranges as published.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": false,
+      "reason": "The final answer mentions most limits and the 3 of 804 coverage figure, but omits the 'Bundled copy origin' limit."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 2401,
+  "completion_tokens": 1877
+}

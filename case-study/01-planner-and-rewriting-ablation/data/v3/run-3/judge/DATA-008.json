@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The provided evidence does not answer whether `_.template` is called because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence states that application and package source code are not in the graph, so vulnerable function use is unknown."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 has a production_path route."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 has a production_path route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev_only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev_only."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function usage is unknown.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to show input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that no data-flow or runtime information exists for input reachability."
+    },
+    {
+      "text": "The deployment process is not in the inputs, leaving dev tool presence at runtime uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that the deployment process is not in the inputs for dev tool presence at runtime."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": false,
+      "reason": "The final answer does not explicitly state that there are zero source claims available."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The final answer states that whether _.template is called cannot be answered because application and package source code are not in the graph."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 3915,
+  "completion_tokens": 2667
+}

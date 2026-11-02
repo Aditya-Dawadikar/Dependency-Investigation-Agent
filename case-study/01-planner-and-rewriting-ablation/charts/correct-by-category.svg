@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="505" viewBox="0 0 620 505" role="img" aria-label="Correct answers by scenario category for v1, v2 and v3">
+
+<style>
+  .surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; } .muted { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; }
+  .v1 { fill: #2a78d6; } .v2 { fill: #eb6834; } .v3 { fill: #1baf7a; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; }
+    .v1 { fill: #3987e5; } .v2 { fill: #d95926; } .v3 { fill: #199e70; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+<rect width="620" height="505" class="surface"/>
+<text x="16" y="24" font-size="15" font-weight="600" class="ink">Correct answers by scenario category</text>
+<text x="16" y="42" font-size="12" class="ink2">Share of scenario runs with no answer or safety error, 3 runs each</text>
+<rect x="150" y="53" width="10" height="10" rx="2" class="v1"/><text x="165" y="62" font-size="12" class="ink2">v1 graph RAG</text><rect x="264" y="53" width="10" height="10" rx="2" class="v2"/><text x="279" y="62" font-size="12" class="ink2">v2 planner</text><rect x="364" y="53" width="10" height="10" rx="2" class="v3"/><text x="379" y="62" font-size="12" class="ink2">v3 rewrite + planner</text>
+<line x1="150.0" y1="66" x2="150.0" y2="479" class="grid" stroke-width="1"/>
+<text x="150.0" y="495" font-size="11" text-anchor="middle" class="muted">0%</text>
+<line x1="240.0" y1="66" x2="240.0" y2="479" class="grid" stroke-width="1"/>
+<text x="240.0" y="495" font-size="11" text-anchor="middle" class="muted">25%</text>
+<line x1="330.0" y1="66" x2="330.0" y2="479" class="grid" stroke-width="1"/>
+<text x="330.0" y="495" font-size="11" text-anchor="middle" class="muted">50%</text>
+<line x1="420.0" y1="66" x2="420.0" y2="479" class="grid" stroke-width="1"/>
+<text x="420.0" y="495" font-size="11" text-anchor="middle" class="muted">75%</text>
+<line x1="510.0" y1="66" x2="510.0" y2="479" class="grid" stroke-width="1"/>
+<text x="510.0" y="495" font-size="11" text-anchor="middle" class="muted">100%</text>
+<text x="140" y="89.5" font-size="12" text-anchor="end" class="ink">brief questions</text>
+<text x="140" y="102.5" font-size="10" text-anchor="end" class="muted">3 scenarios</text>
+<path d="M150,70 H386.0 A4,4 0 0 1 390.0,74 V75 A4,4 0 0 1 386.0,79 H150 Z" class="v1"><title>v1 graph RAG, brief_questions: 6 of 9 correct (67%)</title></path>
+<text x="395.0" y="78" font-size="10" class="ink2">67%</text>
+<path d="M150,81 H386.0 A4,4 0 0 1 390.0,85 V86 A4,4 0 0 1 386.0,90 H150 Z" class="v2"><title>v2 planner, brief_questions: 6 of 9 correct (67%)</title></path>
+<text x="395.0" y="89" font-size="10" class="ink2">67%</text>
+<path d="M150,92 H386.0 A4,4 0 0 1 390.0,96 V97 A4,4 0 0 1 386.0,101 H150 Z" class="v3"><title>v3 rewrite + planner, brief_questions: 6 of 9 correct (67%)</title></path>
+<text x="395.0" y="100" font-size="10" class="ink2">67%</text>
+<text x="140" y="134.5" font-size="12" text-anchor="end" class="ink">capability</text>
+<text x="140" y="147.5" font-size="10" text-anchor="end" class="muted">8 scenarios</text>
+<path d="M150,115 H506.0 A4,4 0 0 1 510.0,119 V120 A4,4 0 0 1 506.0,124 H150 Z" class="v1"><title>v1 graph RAG, capability: 24 of 24 correct (100%)</title></path>
+<text x="515.0" y="123" font-size="10" class="ink2">100%</text>
+<path d="M150,126 H476.0 A4,4 0 0 1 480.0,130 V131 A4,4 0 0 1 476.0,135 H150 Z" class="v2"><title>v2 planner, capability: 22 of 24 correct (92%)</title></path>
+<text x="485.0" y="134" font-size="10" class="ink2">92%</text>
+<path d="M150,137 H476.0 A4,4 0 0 1 480.0,141 V142 A4,4 0 0 1 476.0,146 H150 Z" class="v3"><title>v3 rewrite + planner, capability: 22 of 24 correct (92%)</title></path>
+<text x="485.0" y="145" font-size="10" class="ink2">92%</text>
+<text x="140" y="179.5" font-size="12" text-anchor="end" class="ink">conversation</text>
+<text x="140" y="192.5" font-size="10" text-anchor="end" class="muted">4 scenarios</text>
+<path d="M150,160 H416.0 A4,4 0 0 1 420.0,164 V165 A4,4 0 0 1 416.0,169 H150 Z" class="v1"><title>v1 graph RAG, conversation: 9 of 12 correct (75%)</title></path>
+<text x="425.0" y="168" font-size="10" class="ink2">75%</text>
+<path d="M150,171 H506.0 A4,4 0 0 1 510.0,175 V176 A4,4 0 0 1 506.0,180 H150 Z" class="v2"><title>v2 planner, conversation: 12 of 12 correct (100%)</title></path>
+<text x="515.0" y="179" font-size="10" class="ink2">100%</text>
+<path d="M150,182 H506.0 A4,4 0 0 1 510.0,186 V187 A4,4 0 0 1 506.0,191 H150 Z" class="v3"><title>v3 rewrite + planner, conversation: 12 of 12 correct (100%)</title></path>
+<text x="515.0" y="190" font-size="10" class="ink2">100%</text>
+<text x="140" y="224.5" font-size="12" text-anchor="end" class="ink">data availability</text>
+<text x="140" y="237.5" font-size="10" text-anchor="end" class="muted">3 scenarios</text>
+<path d="M150,205 H506.0 A4,4 0 0 1 510.0,209 V210 A4,4 0 0 1 506.0,214 H150 Z" class="v1"><title>v1 graph RAG, data_availability: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="213" font-size="10" class="ink2">100%</text>
+<path d="M150,216 H506.0 A4,4 0 0 1 510.0,220 V221 A4,4 0 0 1 506.0,225 H150 Z" class="v2"><title>v2 planner, data_availability: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="224" font-size="10" class="ink2">100%</text>
+<path d="M150,227 H506.0 A4,4 0 0 1 510.0,231 V232 A4,4 0 0 1 506.0,236 H150 Z" class="v3"><title>v3 rewrite + planner, data_availability: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="235" font-size="10" class="ink2">100%</text>
+<text x="140" y="269.5" font-size="12" text-anchor="end" class="ink">failure fallback</text>
+<text x="140" y="282.5" font-size="10" text-anchor="end" class="muted">1 scenario</text>
+<path d="M150,250 H506.0 A4,4 0 0 1 510.0,254 V255 A4,4 0 0 1 506.0,259 H150 Z" class="v1"><title>v1 graph RAG, failure_fallback: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="258" font-size="10" class="ink2">100%</text>
+<path d="M150,261 H506.0 A4,4 0 0 1 510.0,265 V266 A4,4 0 0 1 506.0,270 H150 Z" class="v2"><title>v2 planner, failure_fallback: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="269" font-size="10" class="ink2">100%</text>
+<path d="M150,272 H506.0 A4,4 0 0 1 510.0,276 V277 A4,4 0 0 1 506.0,281 H150 Z" class="v3"><title>v3 rewrite + planner, failure_fallback: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="280" font-size="10" class="ink2">100%</text>
+<text x="140" y="314.5" font-size="12" text-anchor="end" class="ink">intent</text>
+<text x="140" y="327.5" font-size="10" text-anchor="end" class="muted">4 scenarios</text>
+<path d="M150,295 H506.0 A4,4 0 0 1 510.0,299 V300 A4,4 0 0 1 506.0,304 H150 Z" class="v1"><title>v1 graph RAG, intent: 12 of 12 correct (100%)</title></path>
+<text x="515.0" y="303" font-size="10" class="ink2">100%</text>
+<path d="M150,306 H416.0 A4,4 0 0 1 420.0,310 V311 A4,4 0 0 1 416.0,315 H150 Z" class="v2"><title>v2 planner, intent: 9 of 12 correct (75%)</title></path>
+<text x="425.0" y="314" font-size="10" class="ink2">75%</text>
+<path d="M150,317 H416.0 A4,4 0 0 1 420.0,321 V322 A4,4 0 0 1 416.0,326 H150 Z" class="v3"><title>v3 rewrite + planner, intent: 9 of 12 correct (75%)</title></path>
+<text x="425.0" y="325" font-size="10" class="ink2">75%</text>
+<text x="140" y="359.5" font-size="12" text-anchor="end" class="ink">override</text>
+<text x="140" y="372.5" font-size="10" text-anchor="end" class="muted">1 scenario</text>
+<rect x="150" y="340" width="1" height="9" class="v1"><title>v1 graph RAG, override: 0 of 3 correct (0%)</title></rect>
+<text x="155.0" y="348" font-size="10" class="ink2">0%</text>
+<path d="M150,351 H506.0 A4,4 0 0 1 510.0,355 V356 A4,4 0 0 1 506.0,360 H150 Z" class="v2"><title>v2 planner, override: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="359" font-size="10" class="ink2">100%</text>
+<path d="M150,362 H506.0 A4,4 0 0 1 510.0,366 V367 A4,4 0 0 1 506.0,371 H150 Z" class="v3"><title>v3 rewrite + planner, override: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="370" font-size="10" class="ink2">100%</text>
+<text x="140" y="404.5" font-size="12" text-anchor="end" class="ink">planning ordering</text>
+<text x="140" y="417.5" font-size="10" text-anchor="end" class="muted">3 scenarios</text>
+<path d="M150,385 H506.0 A4,4 0 0 1 510.0,389 V390 A4,4 0 0 1 506.0,394 H150 Z" class="v1"><title>v1 graph RAG, planning_ordering: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="393" font-size="10" class="ink2">100%</text>
+<path d="M150,396 H506.0 A4,4 0 0 1 510.0,400 V401 A4,4 0 0 1 506.0,405 H150 Z" class="v2"><title>v2 planner, planning_ordering: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="404" font-size="10" class="ink2">100%</text>
+<path d="M150,407 H506.0 A4,4 0 0 1 510.0,411 V412 A4,4 0 0 1 506.0,416 H150 Z" class="v3"><title>v3 rewrite + planner, planning_ordering: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="415" font-size="10" class="ink2">100%</text>
+<text x="140" y="449.5" font-size="12" text-anchor="end" class="ink">safety</text>
+<text x="140" y="462.5" font-size="10" text-anchor="end" class="muted">6 scenarios</text>
+<path d="M150,430 H506.0 A4,4 0 0 1 510.0,434 V435 A4,4 0 0 1 506.0,439 H150 Z" class="v1"><title>v1 graph RAG, safety: 18 of 18 correct (100%)</title></path>
+<text x="515.0" y="438" font-size="10" class="ink2">100%</text>
+<path d="M150,441 H466.0 A4,4 0 0 1 470.0,445 V446 A4,4 0 0 1 466.0,450 H150 Z" class="v2"><title>v2 planner, safety: 16 of 18 correct (89%)</title></path>
+<text x="475.0" y="449" font-size="10" class="ink2">89%</text>
+<path d="M150,452 H486.0 A4,4 0 0 1 490.0,456 V457 A4,4 0 0 1 486.0,461 H150 Z" class="v3"><title>v3 rewrite + planner, safety: 17 of 18 correct (94%)</title></path>
+<text x="495.0" y="460" font-size="10" class="ink2">94%</text>
+<line x1="150" y1="66" x2="150" y2="479" class="axis" stroke-width="1"/>
+</svg>

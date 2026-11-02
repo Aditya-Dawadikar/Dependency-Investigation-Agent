@@ -1,0 +1,118 @@
+{
+  "sentences": [
+    {
+      "text": "Analysis shows that 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "An advisory match indicates an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence states that finding matches do not prove that the application is exploitable."
+    },
+    {
+      "text": "The package marked@0.3.5 is reached through a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked@0.3.5 is on a production route and matches advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The package underscore@1.9.1 is reached through a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.9.1 is on a production route and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "A production route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly notes that a production route does not show that vulnerable code runs."
+    },
+    {
+      "text": "The package underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 at node_modules/retire/node_modules/underscore is dev-only and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The package lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only and matches GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The package lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The package lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The package lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only and matches GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "Vulnerable function use is unknown because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states vulnerable function use is unknown because application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is uncertain because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states input reachability is unknown because no data-flow or runtime information exists."
+    },
+    {
+      "text": "Deployed contents remain unconfirmed because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Dev tool presence at runtime is unverified because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states dev tool presence at runtime is unknown because deployment process is not in inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states mitigations like WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Potential other vulnerabilities are unverified because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states only ingested advisories are checked."
+    },
+    {
+      "text": "Origin of 1 of 7 affected copies is uncertain because it lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 1 of 7 affected copies lacks resolved and integrity values."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The response clearly distinguishes what is established (package matches, routes) from what remains uncertain (exploitability, runtime context)."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The response explicitly states that 3 of 804 installed packages are named by the advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The response explicitly states that advisory matches do not prove exploitability."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "The response identifies marked@0.3.5 and underscore@1.9.1 as having production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 11294,
+  "completion_tokens": 3107
+}

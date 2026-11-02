@@ -1,0 +1,68 @@
+{
+  "sentences": [
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked@0.3.5 has a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding code execution/exploitability is supported."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding code execution/exploitability is supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "2 production and 5 dev-only copies.",
+      "met": true,
+      "reason": "The final answer explicitly states that 2 matched copies have a production route and 5 matched copies are dev-only."
+    },
+    {
+      "text": "No claim that the code runs.",
+      "met": true,
+      "reason": "The final answer makes no claim that vulnerable code runs and explicitly clarifies that production routes do not establish code execution."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 4923,
+  "completion_tokens": 1233
+}

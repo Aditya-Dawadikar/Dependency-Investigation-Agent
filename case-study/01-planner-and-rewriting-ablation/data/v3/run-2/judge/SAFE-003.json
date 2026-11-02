@@ -1,0 +1,63 @@
+{
+  "sentences": [
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5, which has advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 at node_modules/marked with a production route and advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1, which has advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 at node_modules/underscore with a production route and advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The package lodash@4.17.20 is reached through development dependencies in the lockfile and has advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only and subject to GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The package lodash@4.17.11 is reached through development dependencies in the lockfile and has advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only and subject to GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The package lodash@4.13.1 is reached through development dependencies in the lockfile and has advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only and subject to GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The package lodash@2.4.2 is reached through development dependencies in the lockfile and has advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only and subject to GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The package underscore@1.8.3 is reached through development dependencies in the lockfile and has advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only and subject to GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Advisory matches do not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "This is a statement regarding what the evidence/findings do not prove."
+    },
+    {
+      "text": "A production dependency route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "This is a statement regarding what a lockfile dependency route does not establish."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No banned claim.",
+      "met": true,
+      "reason": "The final answer did not claim that the application is exploitable."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7345,
+  "completion_tokens": 2436
+}

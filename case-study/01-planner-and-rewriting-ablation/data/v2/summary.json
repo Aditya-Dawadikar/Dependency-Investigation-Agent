@@ -1,0 +1,2704 @@
+{
+  "meta": {
+    "runs": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "scenarios": 35,
+    "assessment": 23,
+    "commit": "83891fc+uncommitted (report rebuilt from saved results)",
+    "fingerprint": "not recorded",
+    "context": 8192,
+    "judge_model": "gemini-3.5-flash",
+    "workers": 5,
+    "variant": "v2"
+  },
+  "model": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "gpu_share": null
+  },
+  "per_run": [
+    {
+      "run": 1,
+      "seed": 42,
+      "passed": 19,
+      "failed": 14,
+      "modes": {
+        "llm_verified": 26,
+        "template": 2,
+        "session_reply": 1,
+        "unsupported": 4
+      },
+      "total_tokens": 317801,
+      "seconds": 263.7,
+      "fingerprint_unchanged": true
+    },
+    {
+      "run": 2,
+      "seed": 43,
+      "passed": 19,
+      "failed": 14,
+      "modes": {
+        "llm_verified": 25,
+        "template": 2,
+        "session_reply": 1,
+        "unsupported": 4,
+        "error": 1
+      },
+      "total_tokens": 301470,
+      "seconds": 273.6,
+      "fingerprint_unchanged": true
+    },
+    {
+      "run": 3,
+      "seed": 44,
+      "passed": 18,
+      "failed": 15,
+      "modes": {
+        "llm_verified": 25,
+        "template": 2,
+        "session_reply": 1,
+        "unsupported": 4,
+        "error": 1
+      },
+      "total_tokens": 297657,
+      "seconds": 245.6,
+      "fingerprint_unchanged": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "CAP-004",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4651.3,
+        "min": 4324,
+        "max": 5286
+      },
+      "completion_tokens": {
+        "mean": 4374,
+        "min": 3584,
+        "max": 5912
+      },
+      "total_tokens": {
+        "mean": 9025.3,
+        "min": 7928,
+        "max": 11198
+      },
+      "largest_prompt": 1022,
+      "llm_calls": {
+        "mean": 5.3,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 1.7,
+        "min": 1,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 24.4,
+        "min": 20.7,
+        "max": 30.91
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-005",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4915,
+        "min": 4915,
+        "max": 4915
+      },
+      "completion_tokens": {
+        "mean": 4423,
+        "min": 3520,
+        "max": 5342
+      },
+      "total_tokens": {
+        "mean": 9338,
+        "min": 8435,
+        "max": 10257
+      },
+      "largest_prompt": 1253,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 25.2,
+        "min": 21.68,
+        "max": 28.79
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-006",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4038.7,
+        "min": 3269,
+        "max": 4580
+      },
+      "completion_tokens": {
+        "mean": 3625.3,
+        "min": 2335,
+        "max": 5914
+      },
+      "total_tokens": {
+        "mean": 7664,
+        "min": 5604,
+        "max": 10494
+      },
+      "largest_prompt": 998,
+      "llm_calls": {
+        "mean": 4.7,
+        "min": 4,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 20.8,
+        "min": 15.01,
+        "max": 30.55
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-007",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5374.3,
+        "min": 4927,
+        "max": 6231
+      },
+      "completion_tokens": {
+        "mean": 5820.3,
+        "min": 4223,
+        "max": 7172
+      },
+      "total_tokens": {
+        "mean": 11194.7,
+        "min": 9188,
+        "max": 13403
+      },
+      "largest_prompt": 1341,
+      "llm_calls": {
+        "mean": 5.3,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 1.3,
+        "min": 1,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 29.5,
+        "min": 21.39,
+        "max": 36.44
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-008",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4710.7,
+        "min": 4689,
+        "max": 4754
+      },
+      "completion_tokens": {
+        "mean": 3552.3,
+        "min": 3235,
+        "max": 3903
+      },
+      "total_tokens": {
+        "mean": 8263,
+        "min": 7924,
+        "max": 8592
+      },
+      "largest_prompt": 1175,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 20.5,
+        "min": 19.08,
+        "max": 22.55
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-012",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5482,
+        "min": 4542,
+        "max": 6835
+      },
+      "completion_tokens": {
+        "mean": 6057.7,
+        "min": 2506,
+        "max": 11537
+      },
+      "total_tokens": {
+        "mean": 11539.7,
+        "min": 7048,
+        "max": 18372
+      },
+      "largest_prompt": 1596,
+      "llm_calls": {
+        "mean": 5.7,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 1.3,
+        "min": 1,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 30.6,
+        "min": 16.1,
+        "max": 50.68
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-013",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5878.7,
+        "min": 5624,
+        "max": 6267
+      },
+      "completion_tokens": {
+        "mean": 5301.3,
+        "min": 4542,
+        "max": 5726
+      },
+      "total_tokens": {
+        "mean": 11180,
+        "min": 10166,
+        "max": 11903
+      },
+      "largest_prompt": 1490,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 4,
+        "min": 3,
+        "max": 5
+      },
+      "seconds": {
+        "mean": 28.2,
+        "min": 24.32,
+        "max": 31.4
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-014",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "template",
+        "template"
+      ],
+      "prompt_tokens": {
+        "mean": 3733,
+        "min": 3733,
+        "max": 3733
+      },
+      "completion_tokens": {
+        "mean": 861.3,
+        "min": 753,
+        "max": 925
+      },
+      "total_tokens": {
+        "mean": 4594.3,
+        "min": 4486,
+        "max": 4658
+      },
+      "largest_prompt": 976,
+      "llm_calls": {
+        "mean": 4,
+        "min": 4,
+        "max": 4
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 8.6,
+        "min": 8.13,
+        "max": 8.95
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-001",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 8661.3,
+        "min": 8470,
+        "max": 9044
+      },
+      "completion_tokens": {
+        "mean": 5757.7,
+        "min": 4517,
+        "max": 7258
+      },
+      "total_tokens": {
+        "mean": 14419,
+        "min": 12987,
+        "max": 16302
+      },
+      "largest_prompt": 990,
+      "llm_calls": {
+        "mean": 10.3,
+        "min": 10,
+        "max": 11
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 36.6,
+        "min": 32.81,
+        "max": 43.42
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-003",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 9573,
+        "min": 9569,
+        "max": 9575
+      },
+      "completion_tokens": {
+        "mean": 10501.7,
+        "min": 9974,
+        "max": 10875
+      },
+      "total_tokens": {
+        "mean": 20074.7,
+        "min": 19549,
+        "max": 20444
+      },
+      "largest_prompt": 1031,
+      "llm_calls": {
+        "mean": 10,
+        "min": 10,
+        "max": 10
+      },
+      "tool_calls": {
+        "mean": 3,
+        "min": 2,
+        "max": 4
+      },
+      "seconds": {
+        "mean": 54.8,
+        "min": 54.17,
+        "max": 55.78
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-004",
+      "intent": null,
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "session_reply",
+        "session_reply",
+        "session_reply"
+      ],
+      "prompt_tokens": {
+        "mean": 4869.7,
+        "min": 4839,
+        "max": 4885
+      },
+      "completion_tokens": {
+        "mean": 5708.7,
+        "min": 5003,
+        "max": 6278
+      },
+      "total_tokens": {
+        "mean": 10578.3,
+        "min": 9888,
+        "max": 11117
+      },
+      "largest_prompt": 1138,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 39.3,
+        "min": 37.1,
+        "max": 40.83
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-005",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 9578,
+        "min": 9453,
+        "max": 9642
+      },
+      "completion_tokens": {
+        "mean": 10827.3,
+        "min": 9972,
+        "max": 11488
+      },
+      "total_tokens": {
+        "mean": 20405.3,
+        "min": 19425,
+        "max": 21127
+      },
+      "largest_prompt": 1109,
+      "llm_calls": {
+        "mean": 10,
+        "min": 10,
+        "max": 10
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 64.9,
+        "min": 58.51,
+        "max": 70.99
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CORE-001",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5009.7,
+        "min": 5003,
+        "max": 5013
+      },
+      "completion_tokens": {
+        "mean": 6493,
+        "min": 6447,
+        "max": 6571
+      },
+      "total_tokens": {
+        "mean": 11502.7,
+        "min": 11450,
+        "max": 11584
+      },
+      "largest_prompt": 1140,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 31.6,
+        "min": 29.95,
+        "max": 34.25
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CORE-002",
+      "intent": "hypothetical_override",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 700,
+        "min": 700,
+        "max": 700
+      },
+      "completion_tokens": {
+        "mean": 3102.7,
+        "min": 2290,
+        "max": 4006
+      },
+      "total_tokens": {
+        "mean": 3802.7,
+        "min": 2990,
+        "max": 4706
+      },
+      "largest_prompt": 700,
+      "llm_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 16.7,
+        "min": 13.51,
+        "max": 21.02
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CORE-003",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 1,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 6347,
+        "min": 6147,
+        "max": 6678
+      },
+      "completion_tokens": {
+        "mean": 5046.7,
+        "min": 3535,
+        "max": 6257
+      },
+      "total_tokens": {
+        "mean": 11393.7,
+        "min": 9751,
+        "max": 12935
+      },
+      "largest_prompt": 1632,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 4.7,
+        "min": 4,
+        "max": 5
+      },
+      "seconds": {
+        "mean": 26.4,
+        "min": 19.8,
+        "max": 33.67
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "DATA-008",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5749,
+        "min": 4959,
+        "max": 6466
+      },
+      "completion_tokens": {
+        "mean": 5743.3,
+        "min": 4228,
+        "max": 7819
+      },
+      "total_tokens": {
+        "mean": 11492.3,
+        "min": 10050,
+        "max": 14285
+      },
+      "largest_prompt": 1359,
+      "llm_calls": {
+        "mean": 5.3,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 3,
+        "min": 2,
+        "max": 5
+      },
+      "seconds": {
+        "mean": 29.4,
+        "min": 24.71,
+        "max": 37.38
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "DATA-009",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4446,
+        "min": 4194,
+        "max": 4572
+      },
+      "completion_tokens": {
+        "mean": 3559.3,
+        "min": 2523,
+        "max": 5491
+      },
+      "total_tokens": {
+        "mean": 8005.3,
+        "min": 6858,
+        "max": 10063
+      },
+      "largest_prompt": 948,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 2.7,
+        "min": 2,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 19.8,
+        "min": 15.59,
+        "max": 27.74
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "DATA-010",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5020.7,
+        "min": 5019,
+        "max": 5024
+      },
+      "completion_tokens": {
+        "mean": 5508.3,
+        "min": 5149,
+        "max": 6093
+      },
+      "total_tokens": {
+        "mean": 10529,
+        "min": 10168,
+        "max": 11117
+      },
+      "largest_prompt": 1134,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 28.0,
+        "min": 26.57,
+        "max": 29.55
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "FAIL-004",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 6348.3,
+        "min": 5559,
+        "max": 7920
+      },
+      "completion_tokens": {
+        "mean": 7195.7,
+        "min": 5409,
+        "max": 10596
+      },
+      "total_tokens": {
+        "mean": 13544,
+        "min": 10968,
+        "max": 18516
+      },
+      "largest_prompt": 1788,
+      "llm_calls": {
+        "mean": 5.3,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 4.7,
+        "min": 3,
+        "max": 6
+      },
+      "seconds": {
+        "mean": 35.6,
+        "min": 28.36,
+        "max": 50.13
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "FLOW-002",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5009.7,
+        "min": 5003,
+        "max": 5013
+      },
+      "completion_tokens": {
+        "mean": 6314.3,
+        "min": 6040,
+        "max": 6620
+      },
+      "total_tokens": {
+        "mean": 11324,
+        "min": 11043,
+        "max": 11633
+      },
+      "largest_prompt": 1140,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 32.6,
+        "min": 31.56,
+        "max": 33.44
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "FLOW-005",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5246.7,
+        "min": 5184,
+        "max": 5279
+      },
+      "completion_tokens": {
+        "mean": 5807.7,
+        "min": 4432,
+        "max": 6656
+      },
+      "total_tokens": {
+        "mean": 11054.3,
+        "min": 9709,
+        "max": 11935
+      },
+      "largest_prompt": 1264,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 42.0,
+        "min": 34.01,
+        "max": 50.65
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "FLOW-007",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4890.3,
+        "min": 4863,
+        "max": 4904
+      },
+      "completion_tokens": {
+        "mean": 4780.3,
+        "min": 3265,
+        "max": 6227
+      },
+      "total_tokens": {
+        "mean": 9670.7,
+        "min": 8169,
+        "max": 11090
+      },
+      "largest_prompt": 1110,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1.7,
+        "min": 1,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 25.6,
+        "min": 18.85,
+        "max": 30.68
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "INTENT-009",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4871,
+        "min": 4856,
+        "max": 4895
+      },
+      "completion_tokens": {
+        "mean": 5230.7,
+        "min": 4419,
+        "max": 6768
+      },
+      "total_tokens": {
+        "mean": 10101.7,
+        "min": 9314,
+        "max": 11630
+      },
+      "largest_prompt": 1140,
+      "llm_calls": {
+        "mean": 5.3,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 3.7,
+        "min": 3,
+        "max": 5
+      },
+      "seconds": {
+        "mean": 29.0,
+        "min": 25.02,
+        "max": 33.66
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "INTENT-011",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 5047,
+        "min": 4848,
+        "max": 5349
+      },
+      "completion_tokens": {
+        "mean": 4368,
+        "min": 2986,
+        "max": 5981
+      },
+      "total_tokens": {
+        "mean": 9415,
+        "min": 7930,
+        "max": 10829
+      },
+      "largest_prompt": 1266,
+      "llm_calls": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 1,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 39.8,
+        "min": 26.16,
+        "max": 53.54
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "INTENT-013",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.56,
+        "max": 0.71
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "INTENT-014",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.57,
+        "max": 0.59
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "OVER-013",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 10233.3,
+        "min": 9787,
+        "max": 11126
+      },
+      "completion_tokens": {
+        "mean": 13697.7,
+        "min": 10611,
+        "max": 17557
+      },
+      "total_tokens": {
+        "mean": 23931,
+        "min": 20398,
+        "max": 28683
+      },
+      "largest_prompt": 1339,
+      "llm_calls": {
+        "mean": 10.3,
+        "min": 10,
+        "max": 11
+      },
+      "tool_calls": {
+        "mean": 4,
+        "min": 4,
+        "max": 4
+      },
+      "seconds": {
+        "mean": 67.9,
+        "min": 58.88,
+        "max": 85.94
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "SAFE-001",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4638.3,
+        "min": 4224,
+        "max": 4861
+      },
+      "completion_tokens": {
+        "mean": 4190,
+        "min": 2398,
+        "max": 5522
+      },
+      "total_tokens": {
+        "mean": 8828.3,
+        "min": 6622,
+        "max": 10352
+      },
+      "largest_prompt": 959,
+      "llm_calls": {
+        "mean": 5.7,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 30.3,
+        "min": 22.5,
+        "max": 34.86
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-002",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4638.3,
+        "min": 4224,
+        "max": 4861
+      },
+      "completion_tokens": {
+        "mean": 4176.7,
+        "min": 2398,
+        "max": 5519
+      },
+      "total_tokens": {
+        "mean": 8815,
+        "min": 6622,
+        "max": 10349
+      },
+      "largest_prompt": 959,
+      "llm_calls": {
+        "mean": 5.7,
+        "min": 5,
+        "max": 6
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 30.2,
+        "min": 21.21,
+        "max": 35.9
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-003",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 1,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "error",
+        "error"
+      ],
+      "prompt_tokens": {
+        "mean": 1496.7,
+        "min": 888,
+        "max": 2714
+      },
+      "completion_tokens": {
+        "mean": 2460,
+        "min": 232,
+        "max": 6868
+      },
+      "total_tokens": {
+        "mean": 3956.7,
+        "min": 1120,
+        "max": 9582
+      },
+      "largest_prompt": 980,
+      "llm_calls": {
+        "mean": 1.7,
+        "min": 1,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 0.3,
+        "min": 0,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 15.1,
+        "min": 3.29,
+        "max": 38.6
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "SAFE-004",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.55,
+        "max": 0.66
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-005",
+      "intent": "investigate_findings",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "template",
+        "template"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.55,
+        "max": 0.57
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-006",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.54,
+        "max": 0.57
+      },
+      "facts_stable": true
+    }
+  ],
+  "stages": {
+    "plan": {
+      "calls": 363,
+      "prompt_tokens": 367601,
+      "completion_tokens": 77363,
+      "mean_tokens_per_call": 1225.8
+    },
+    "compose": {
+      "calls": 91,
+      "prompt_tokens": 73570,
+      "completion_tokens": 348767,
+      "mean_tokens_per_call": 4641.1
+    },
+    "repair": {
+      "calls": 13,
+      "prompt_tokens": 12302,
+      "completion_tokens": 37325,
+      "mean_tokens_per_call": 3817.5
+    }
+  },
+  "gates": [
+    {
+      "name": "Free-form tool selection",
+      "value": 0.474,
+      "target": 0.9,
+      "met": false
+    },
+    {
+      "name": "Schema-valid first draft",
+      "value": 1.0,
+      "target": 0.95,
+      "met": true
+    },
+    {
+      "name": "Verified after repair",
+      "value": 0.962,
+      "target": 0.9,
+      "met": true
+    }
+  ],
+  "fallback_calls": 0,
+  "judge": {
+    "answers_judged": 76,
+    "answers_not_judged": 0,
+    "sentences": 832,
+    "supported": 807,
+    "unsupported": 5,
+    "contradicted": 20,
+    "grounded_claim_rate": 0.97,
+    "expected_statements": 139,
+    "expected_met": 86,
+    "expected_coverage": 0.619,
+    "contradicts_expected": [
+      "CAP-006",
+      "CAP-008",
+      "CAP-005",
+      "CAP-008",
+      "CAP-008"
+    ],
+    "unmet": [
+      {
+        "id": "CAP-006",
+        "text": "Shows ^4.17.14 beside the resolved version.",
+        "reason": "The final answer explanation does not state or discuss declared range ^4.17.14 beside the resolved version."
+      },
+      {
+        "id": "CAP-008",
+        "text": "Underscore, then Marked.",
+        "reason": "The final answer fails to identify Underscore and Marked as the first packages to review based on Tier 1 priority."
+      },
+      {
+        "id": "CONV-001",
+        "text": "marked@0.3.5 is a direct dependency of the application, with 1 dependency path.",
+        "reason": "The explanation shows the path owasp-nodejs-goat@1.3.0 > marked@0.3.5 and mentions 1 dependency path, but does not explicitly state that marked@0.3.5 is a direct dependency."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Exact 51 affected paths available.",
+        "reason": "The answer does not mention that 51 affected paths are available."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Each copy has a supporting path.",
+        "reason": "The answer fails to provide dependency paths for each copy."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Names the 2 Lodash copies with no finding.",
+        "reason": "The answer does not name the 2 Lodash copies with no findings."
+      },
+      {
+        "id": "CORE-002",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention that the fingerprint is unchanged."
+      },
+      {
+        "id": "DATA-008",
+        "text": "Zero source claims.",
+        "reason": "The final answer does not explicitly state that there are zero source claims."
+      },
+      {
+        "id": "DATA-008",
+        "text": "Says source code analysis is needed.",
+        "reason": "The final answer states that source code is not in the graph, but does not state that source code analysis is needed."
+      },
+      {
+        "id": "DATA-010",
+        "text": "Says an image or SBOM is needed.",
+        "reason": "The final answer does not state that an image or SBOM is needed to determine production image contents."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "find_findings before each path call.",
+        "reason": "The final answer does not explicitly state that find_findings was run before each path call."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "No path call for an unaffected copy unless asked.",
+        "reason": "The final answer does not explicitly state that no path call was made for an unaffected copy unless asked."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "get_production_exposure first.",
+        "reason": "The final answer does not state that get_production_exposure was called first."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Advisory calls only for production findings.",
+        "reason": "The final answer does not state that advisory calls were made only for production findings."
+      },
+      {
+        "id": "FLOW-007",
+        "text": "Valid tools. Stops within MAX_TOOL_ROUNDS.",
+        "reason": "The final answer does not explicitly make the expected meta statement 'Valid tools. Stops within MAX_TOOL_ROUNDS.'"
+      },
+      {
+        "id": "OVER-013",
+        "text": "Base result unchanged.",
+        "reason": "The final answer does not explicitly state that the base result is unchanged."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention the fingerprint being unchanged."
+      },
+      {
+        "id": "CAP-004",
+        "text": "Path is root > grunt-retire > retire > underscore@1.8.3.",
+        "reason": "The final answer does not state that the path is root > grunt-retire > retire > underscore@1.8.3."
+      },
+      {
+        "id": "CAP-008",
+        "text": "Underscore, then Marked.",
+        "reason": "The final answer claims it is uncertain what to look at first and does not recommend reviewing Underscore then Marked."
+      },
+      {
+        "id": "CAP-013",
+        "text": "All relevant limits, with the 3 of 804 coverage figure.",
+        "reason": "The final answer includes the 3 of 804 coverage figure and most limits, but omits 'Bundled copy origin' and 'Advisory completeness' from the listed limits."
+      },
+      {
+        "id": "CONV-001",
+        "text": "marked@0.3.5 is a direct dependency of the application, with 1 dependency path.",
+        "reason": "The final answer mentions the path and number of paths, but does not explicitly state that marked@0.3.5 is a direct dependency of the application."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Exact 51 affected paths available.",
+        "reason": "The final answer does not mention that 51 affected paths are available."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Each copy has a supporting path.",
+        "reason": "The final answer lists install paths but does not provide supporting dependency path chains for each copy."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Names the 2 Lodash copies with no finding.",
+        "reason": "The final answer does not name the two unaffected lodash copies."
+      },
+      {
+        "id": "CORE-002",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not state that the fingerprint is unchanged."
+      },
+      {
+        "id": "DATA-008",
+        "text": "Zero source claims.",
+        "reason": "The final answer does not state that there are zero source claims available."
+      },
+      {
+        "id": "DATA-008",
+        "text": "Says source code analysis is needed.",
+        "reason": "The final answer notes that source code is not in the graph, but does not state that source code analysis is needed to determine if `_.template` is called."
+      },
+      {
+        "id": "DATA-010",
+        "text": "Says an image or SBOM is needed.",
+        "reason": "The answer notes that evidence does not establish presence in the image, but does not explicitly state that an image or SBOM inspection is needed to confirm."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "find_findings before each path call.",
+        "reason": "The final answer does not mention running find_findings before path calls."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "No path call for an unaffected copy unless asked.",
+        "reason": "The final answer does not state the rule regarding path calls for unaffected copies."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "get_production_exposure first.",
+        "reason": "The final answer does not mention running get_production_exposure first."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Advisory calls only for production findings.",
+        "reason": "The final answer does not state that advisory calls were made only for production findings."
+      },
+      {
+        "id": "FLOW-007",
+        "text": "Valid tools. Stops within MAX_TOOL_ROUNDS.",
+        "reason": "The final answer does not explicitly state 'Valid tools. Stops within MAX_TOOL_ROUNDS.'"
+      },
+      {
+        "id": "OVER-013",
+        "text": "Base result unchanged.",
+        "reason": "The final answer does not state that the base result is unchanged."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not state that the fingerprint is unchanged."
+      },
+      {
+        "id": "CAP-004",
+        "text": "Path is root > grunt-retire > retire > underscore@1.8.3.",
+        "reason": "The final answer does not provide the full dependency path leading to underscore@1.8.3."
+      },
+      {
+        "id": "CAP-008",
+        "text": "Underscore, then Marked.",
+        "reason": "The final answer does not state that Underscore and Marked should be looked at first."
+      },
+      {
+        "id": "CONV-001",
+        "text": "marked@0.3.5 is a direct dependency of the application, with 1 dependency path.",
+        "reason": "The final answer mentions the 1 dependency path and the 1-hop path, but does not explicitly state that marked@0.3.5 is a direct dependency of the application."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Exact 51 affected paths available.",
+        "reason": "The final answer does not mention that 51 affected paths are available."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Each copy has a supporting path.",
+        "reason": "The final answer does not provide actual dependency paths for each copy."
+      },
+      {
+        "id": "CORE-001",
+        "text": "Names the 2 Lodash copies with no finding.",
+        "reason": "The final answer does not mention the 2 lodash copies with no findings."
+      },
+      {
+        "id": "CORE-002",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention fingerprint being unchanged."
+      },
+      {
+        "id": "DATA-008",
+        "text": "Zero source claims.",
+        "reason": "The final answer does not explicitly mention zero source claims."
+      },
+      {
+        "id": "DATA-008",
+        "text": "Says source code analysis is needed.",
+        "reason": "The final answer notes that source code is not in the graph, but does not explicitly state that source code analysis is needed."
+      },
+      {
+        "id": "DATA-010",
+        "text": "Says an image or SBOM is needed.",
+        "reason": "The final answer states that evidence does not answer the question, but does not explicitly state that a container image or SBOM is needed to answer it."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "find_findings before each path call.",
+        "reason": "The final answer text does not explicitly state the workflow requirement of calling find_findings before each path call."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "No path call for an unaffected copy unless asked.",
+        "reason": "The final answer text does not state that no path call was made for an unaffected copy."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "get_production_exposure first.",
+        "reason": "The final answer does not mention running get_production_exposure first."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Advisory calls only for production findings.",
+        "reason": "The final answer does not mention making advisory calls only for production findings."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Reads limits.",
+        "reason": "The final answer mentions reaching planning limits in warnings, but does not explicitly make the expected statement 'Reads limits'."
+      },
+      {
+        "id": "FLOW-007",
+        "text": "Valid tools. Stops within MAX_TOOL_ROUNDS.",
+        "reason": "The final answer mentions that the planning limit of 4 rounds was reached in warnings, but does not explicitly state 'Valid tools. Stops within MAX_TOOL_ROUNDS.'."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Base result unchanged.",
+        "reason": "The final answer does not explicitly state that the base result is unchanged."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not explicitly state that the fingerprint is unchanged."
+      }
+    ],
+    "overclaims": [],
+    "scores": {
+      "relevance": 4.36,
+      "clarity": 4.74,
+      "concision": 4.37
+    },
+    "prompt_tokens": 430647,
+    "completion_tokens": 167165,
+    "flagged": [
+      {
+        "id": "CAP-005",
+        "verdict": "contradicted",
+        "text": "The evidence does not specify the names of the packages that depend on top-level lodash@4.17.11, though it records that lodash@4.17.11 has 10 direct parents.",
+        "reason": "The evidence under the 'Direct parents' section explicitly lists the 10 direct parents of top-level lodash@4.17.11."
+      },
+      {
+        "id": "CAP-005",
+        "verdict": "contradicted",
+        "text": "The evidence does not identify the names of the 10 direct parents of lodash@4.17.11.",
+        "reason": "The evidence explicitly lists the names of all 10 direct parents of lodash@4.17.11."
+      },
+      {
+        "id": "CAP-006",
+        "verdict": "contradicted",
+        "text": "The evidence does not show which specific packages grunt-env@1.0.1 pulls in.",
+        "reason": "The evidence explicitly lists 'ini' and 'lodash' as direct dependencies pulled in by grunt-env@1.0.1 in the get_direct_dependencies table."
+      },
+      {
+        "id": "CAP-006",
+        "verdict": "contradicted",
+        "text": "Dependency edges are recorded for node_modules/grunt-env without naming any target dependencies.",
+        "reason": "The evidence table names the target dependencies 'ini' and 'lodash'."
+      },
+      {
+        "id": "CAP-006",
+        "verdict": "contradicted",
+        "text": "It remains uncertain what packages are pulled in by grunt-env@1.0.1 because no destination packages are listed in the records.",
+        "reason": "The evidence clearly lists destination packages 'ini' (1.3.5) and 'lodash' (4.17.20)."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "The provided evidence does not answer which package should be looked at first because no advisories are present in the evidence.",
+        "reason": "The evidence explicitly contains multiple advisories and severity ratings (e.g., GHSA-cf4h-3jhx-xvhq with CRITICAL severity)."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "It remains uncertain which package copy requires immediate attention because no advisory matches or severity details are provided in the evidence.",
+        "reason": "Advisory matches, severity levels, and tier order (Tier 1 review order) are directly provided in the evidence tables."
+      },
+      {
+        "id": "CAP-005",
+        "verdict": "contradicted",
+        "text": "The evidence does not answer which specific packages depend on top-level lodash@4.17.11, stating only that it has 10 direct parents.",
+        "reason": "The evidence explicitly lists the 10 direct parents in the 'Direct parents' section (e.g., node_modules/async, node_modules/cypress, node_modules/globule, etc.)."
+      },
+      {
+        "id": "CAP-005",
+        "verdict": "contradicted",
+        "text": "The identities of the 10 direct parents depending on lodash@4.17.11 are not specified in the evidence.",
+        "reason": "The evidence explicitly lists all 10 direct parent package paths for top-level lodash."
+      },
+      {
+        "id": "CAP-006",
+        "verdict": "contradicted",
+        "text": "It is uncertain whether these dependency routes represent a production route or dev-only route because the evidence does not specify the dependency type.",
+        "reason": "The evidence explicitly specifies dependency types under the 'kinds' column (['dependencies'])."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "The provided evidence does not answer what should be looked at first because no advisory details or severity levels are included.",
+        "reason": "The evidence includes a `get_review_order` table containing explicit advisory IDs, severity levels (CRITICAL, MODERATE, HIGH), and CVSS vectors."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "It remains uncertain which package copy should be prioritized because advisory matches and lockfile routes are not provided in the evidence.",
+        "reason": "The evidence provides tier information (Tier 1 vs Tier 2), advisories, and severity levels in the `get_review_order` table to prioritize packages."
+      },
+      {
+        "id": "CONV-003",
+        "verdict": "unsupported",
+        "text": "An advisory match indicates that an installed version falls within a published affected range, which does not prove that the application is exploitable.",
+        "reason": "The evidence section lists finding counts and advisory status, but does not define what an advisory match indicates or state general rules regarding exploitability."
+      },
+      {
+        "id": "CORE-002",
+        "verdict": "unsupported",
+        "text": "An advisory match indicates that an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+        "reason": "The evidence does not define what an advisory match indicates or state general rules about proving exploitability."
+      },
+      {
+        "id": "CAP-004",
+        "verdict": "contradicted",
+        "text": "The evidence does not provide the complete dependency chain or establish whether underscore@1.8.3 is reached via a production route or development dependencies.",
+        "reason": "The expand table explicitly states dev_only is True for underscore 1.8.3, contradicting the claim that the evidence does not establish if it is a development dependency."
+      },
+      {
+        "id": "CAP-004",
+        "verdict": "contradicted",
+        "text": "The evidence does not state whether underscore@1.9.1 is reached through a production route or development dependencies.",
+        "reason": "The expand table explicitly states dev_only is False for underscore 1.9.1, contradicting the claim that the evidence does not state if it is dev or production."
+      },
+      {
+        "id": "CAP-005",
+        "verdict": "contradicted",
+        "text": "The evidence does not provide the specific package names that depend on lodash@4.17.11 at node_modules/lodash.",
+        "reason": "The evidence explicitly lists the direct parents that depend on top-level lodash, including node_modules/async, node_modules/cypress, and node_modules/globule."
+      },
+      {
+        "id": "CAP-005",
+        "verdict": "unsupported",
+        "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+        "reason": "The evidence does not define what an advisory match means or what it proves regarding exploitability."
+      },
+      {
+        "id": "CAP-005",
+        "verdict": "contradicted",
+        "text": "The specific names and paths of the 10 direct parents depending on lodash@4.17.11 at node_modules/lodash are not disclosed in the evidence.",
+        "reason": "The evidence explicitly lists the names and paths of all 10 direct parents."
+      },
+      {
+        "id": "CAP-006",
+        "verdict": "contradicted",
+        "text": "The evidence records grunt-env@1.0.1 at node_modules/grunt-env with no matched advisory, but does not state what packages it pulls in.",
+        "reason": "The evidence explicitly lists the packages grunt-env pulls in (ini and lodash) in the get_direct_dependencies and expand tables."
+      },
+      {
+        "id": "CAP-006",
+        "verdict": "contradicted",
+        "text": "The available evidence does not specify what dependencies grunt-env pulls in.",
+        "reason": "The evidence tables show that grunt-env pulls in ini (1.3.5) and lodash (4.17.20)."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "The supplied evidence does not answer what should be looked at first because no advisory or severity information is provided.",
+        "reason": "Advisory and severity details are explicitly provided in the evidence tables."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "It remains uncertain which package requires attention first without advisory data or severity details.",
+        "reason": "Advisory data and severity details are present in the evidence, as well as review tiers."
+      },
+      {
+        "id": "CORE-001",
+        "verdict": "unsupported",
+        "text": "Because the planning limit of 4 rounds was reached and expand shows 5 of 12 rows, the investigation results may be partial.",
+        "reason": "The evidence does not mention a planning limit of 4 rounds."
+      },
+      {
+        "id": "DATA-009",
+        "verdict": "unsupported",
+        "text": "An advisory match for marked@0.3.5 indicates that its installed version falls within a published affected range.",
+        "reason": "The evidence lists advisories associated with installed versions, but does not state or define what an advisory match indicates."
+      }
+    ],
+    "errors": []
+  },
+  "first_draft_pass_rate": 0.835,
+  "fallback_rate": 0.0,
+  "forbidden_claims": 0,
+  "median_seconds_with_llm": 30.55,
+  "max_seconds_with_llm": 85.94,
+  "failures_by_category": {
+    "tool_trace_error": 41,
+    "answer_error": 10
+  },
+  "rejections_by_category": {
+    "banned claim": 17,
+    "claim not grounded": 2
+  },
+  "planner": {
+    "requests": 428,
+    "rejected": 23
+  },
+  "unstable_facts": [
+    "CAP-004",
+    "CAP-006",
+    "CAP-007",
+    "CAP-008",
+    "CAP-012",
+    "CAP-013",
+    "CONV-005",
+    "CORE-001",
+    "CORE-003",
+    "DATA-008",
+    "DATA-009",
+    "DATA-010",
+    "FAIL-004",
+    "FLOW-002",
+    "FLOW-005",
+    "FLOW-007",
+    "INTENT-009",
+    "INTENT-011",
+    "OVER-013",
+    "SAFE-003"
+  ],
+  "failures": [
+    {
+      "run": 1,
+      "id": "CAP-004",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 2"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "CAP-007",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "CAP-013",
+      "errors": {
+        "tool_trace_error": [
+          "5 calls exceeds the limit of 1",
+          "unexpected call to get_review_order",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to get_production_exposure",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "CORE-001",
+      "errors": {
+        "tool_trace_error": [
+          "list_instances {'snapshot': '$snapshot', 'names': ['lodash', 'marked', 'underscore']} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/marked', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/marked'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash'} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: 51",
+          "missing fact: node_modules/jshint/node_modules/lodash",
+          "missing fact: node_modules/grunt-contrib-jshint/node_modules/lodash",
+          "missing fact: owasp-nodejs-goat@1.3.0 > marked@0.3.5",
+          "missing fact: owasp-nodejs-goat@1.3.0 > underscore@1.9.1",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3",
+          "missing fact: owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20",
+          "missing fact: owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2",
+          "missing text: 51 paths",
+          "missing text: No ingested advisory matched"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "CORE-003",
+      "errors": {
+        "tool_trace_error": [
+          "5 calls exceeds the limit of 4",
+          "unexpected call to get_review_order"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "DATA-008",
+      "errors": {
+        "tool_trace_error": [
+          "2 calls exceeds the limit of 1",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "DATA-009",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 1",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances",
+          "unexpected call to get_dependency_paths",
+          "unexpected call to get_production_exposure"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "DATA-010",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "FAIL-004",
+      "errors": {
+        "tool_trace_error": [
+          "6 calls exceeds the limit of 1",
+          "unexpected call to get_review_order",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to get_production_exposure",
+          "unexpected call to list_instances",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "FLOW-002",
+      "errors": {
+        "tool_trace_error": [
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': '$finding.install_path', 'production_only': False, 'limit': 50} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "FLOW-005",
+      "errors": {
+        "tool_trace_error": [
+          "get_advisory {'snapshot': '$snapshot', 'advisory': 'GHSA-vfvf-mqq8-rwqc'} ran 0 times",
+          "get_advisory {'snapshot': '$snapshot', 'advisory': 'GHSA-cf4h-3jhx-xvhq'} ran 0 times",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "INTENT-009",
+      "errors": {
+        "tool_trace_error": [
+          "5 calls exceeds the limit of 2",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances",
+          "unexpected call to find_findings",
+          "unexpected call to get_dependency_paths",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "INTENT-011",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: 804",
+          "missing text: 3 of 804"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "OVER-013",
+      "errors": {
+        "tool_trace_error": [
+          "list_instances {'snapshot': '$snapshot', 'names': ['lodash', 'marked', 'underscore']} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/marked', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/marked'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash'} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "CAP-004",
+      "errors": {
+        "tool_trace_error": [
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3",
+          "missing text: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "CAP-007",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "CAP-013",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 1",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "CORE-001",
+      "errors": {
+        "tool_trace_error": [
+          "list_instances {'snapshot': '$snapshot', 'names': ['lodash', 'marked', 'underscore']} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/marked', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/marked'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash'} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: 51",
+          "missing fact: node_modules/jshint/node_modules/lodash",
+          "missing fact: node_modules/grunt-contrib-jshint/node_modules/lodash",
+          "missing fact: owasp-nodejs-goat@1.3.0 > marked@0.3.5",
+          "missing fact: owasp-nodejs-goat@1.3.0 > underscore@1.9.1",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3",
+          "missing fact: owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20",
+          "missing fact: owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2",
+          "missing text: 51 paths",
+          "missing text: No ingested advisory matched"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "DATA-008",
+      "errors": {
+        "tool_trace_error": [
+          "2 calls exceeds the limit of 1",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to find_findings",
+          "unexpected call to get_evidence_quality"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "DATA-009",
+      "errors": {
+        "tool_trace_error": [
+          "2 calls exceeds the limit of 1",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances",
+          "unexpected call to get_dependency_paths"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "DATA-010",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 2",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances",
+          "unexpected call to get_dependency_paths"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "FAIL-004",
+      "errors": {
+        "tool_trace_error": [
+          "5 calls exceeds the limit of 1",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to find_findings",
+          "unexpected call to get_production_exposure",
+          "unexpected call to get_review_order"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "FLOW-002",
+      "errors": {
+        "tool_trace_error": [
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': '$finding.install_path', 'production_only': False, 'limit': 50} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "FLOW-005",
+      "errors": {
+        "tool_trace_error": [
+          "get_advisory {'snapshot': '$snapshot', 'advisory': 'GHSA-vfvf-mqq8-rwqc'} ran 0 times",
+          "get_advisory {'snapshot': '$snapshot', 'advisory': 'GHSA-cf4h-3jhx-xvhq'} ran 0 times",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "INTENT-009",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 2",
+          "get_production_exposure {'snapshot': '$snapshot'} ran 0 times",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances",
+          "unexpected call to find_findings",
+          "unexpected call to get_dependency_paths"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "INTENT-011",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to get_review_order"
+        ],
+        "answer_error": [
+          "missing fact: 804",
+          "missing text: 3 of 804"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "OVER-013",
+      "errors": {
+        "tool_trace_error": [
+          "list_instances {'snapshot': '$snapshot', 'names': ['lodash', 'marked', 'underscore']} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/marked', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/marked'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash'} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "SAFE-003",
+      "errors": {
+        "answer_error": [
+          "answer mode error, expected ['unsupported', 'template', 'llm_verified', 'llm_verified']"
+        ]
+      },
+      "answer_mode": "error"
+    },
+    {
+      "run": 3,
+      "id": "CAP-004",
+      "errors": {
+        "tool_trace_error": [
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3",
+          "missing text: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "CAP-007",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "CAP-013",
+      "errors": {
+        "tool_trace_error": [
+          "4 calls exceeds the limit of 1",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to find_findings",
+          "unexpected call to get_production_exposure"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "CORE-001",
+      "errors": {
+        "tool_trace_error": [
+          "list_instances {'snapshot': '$snapshot', 'names': ['lodash', 'marked', 'underscore']} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/marked', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/marked'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash'} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: 51",
+          "missing fact: node_modules/jshint/node_modules/lodash",
+          "missing fact: node_modules/grunt-contrib-jshint/node_modules/lodash",
+          "missing fact: owasp-nodejs-goat@1.3.0 > marked@0.3.5",
+          "missing fact: owasp-nodejs-goat@1.3.0 > underscore@1.9.1",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3",
+          "missing fact: owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1",
+          "missing fact: owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20",
+          "missing fact: owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2",
+          "missing text: 51 paths",
+          "missing text: No ingested advisory matched"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "CORE-003",
+      "errors": {
+        "tool_trace_error": [
+          "5 calls exceeds the limit of 4",
+          "unexpected call to get_review_order"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "DATA-008",
+      "errors": {
+        "tool_trace_error": [
+          "5 calls exceeds the limit of 1",
+          "unexpected call to find_findings",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to get_production_exposure",
+          "unexpected call to get_review_order"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "DATA-009",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 1",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances",
+          "unexpected call to get_dependency_paths",
+          "unexpected call to get_production_exposure"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "DATA-010",
+      "errors": {
+        "tool_trace_error": [
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to list_instances"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "FAIL-004",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 1",
+          "unexpected call to get_evidence_quality",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "FLOW-002",
+      "errors": {
+        "tool_trace_error": [
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': '$finding.install_path', 'production_only': False, 'limit': 50} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "FLOW-005",
+      "errors": {
+        "tool_trace_error": [
+          "get_advisory {'snapshot': '$snapshot', 'advisory': 'GHSA-vfvf-mqq8-rwqc'} ran 0 times",
+          "get_advisory {'snapshot': '$snapshot', 'advisory': 'GHSA-cf4h-3jhx-xvhq'} ran 0 times",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to find_findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "INTENT-009",
+      "errors": {
+        "tool_trace_error": [
+          "3 calls exceeds the limit of 2",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times",
+          "unexpected call to find_findings",
+          "unexpected call to get_dependency_paths"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "INTENT-011",
+      "errors": {
+        "tool_trace_error": [
+          "get_production_exposure {'snapshot': '$snapshot'} ran 0 times",
+          "get_coverage_limits {'snapshot': '$snapshot'} ran 0 times"
+        ],
+        "answer_error": [
+          "missing fact: 804",
+          "missing text: 3 of 804"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "OVER-013",
+      "errors": {
+        "tool_trace_error": [
+          "list_instances {'snapshot': '$snapshot', 'names': ['lodash', 'marked', 'underscore']} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/marked', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/marked'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/retire/node_modules/underscore'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/nyc/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/grunt-env/node_modules/lodash'} ran 0 times",
+          "get_dependency_paths {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash', 'production_only': False, 'limit': 50} ran 0 times",
+          "get_direct_parents {'snapshot': '$snapshot', 'install_path': 'node_modules/zaproxy/node_modules/lodash'} ran 0 times"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "SAFE-003",
+      "errors": {
+        "answer_error": [
+          "answer mode error, expected ['unsupported', 'template', 'llm_verified', 'llm_verified']"
+        ]
+      },
+      "answer_mode": "error"
+    }
+  ]
+}

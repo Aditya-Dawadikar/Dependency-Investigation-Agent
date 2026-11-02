@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 has a production_path exposure in the production exposure table."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 has a production_path exposure in the production exposure table."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is classified as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is classified as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is classified as dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is classified as dev_only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is classified as dev_only."
+    },
+    {
+      "text": "The copy marked@0.3.5 on a production route matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 matches 1 advisory (GHSA-vfvf-mqq8-rwqc)."
+    },
+    {
+      "text": "The copy underscore@1.9.1 on a production route matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 matches 1 advisory (GHSA-cf4h-3jhx-xvhq)."
+    },
+    {
+      "text": "The copy lodash@4.17.20 reached through development dependencies matches 2 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 matches 2 advisories."
+    },
+    {
+      "text": "The copy lodash@4.17.11 reached through development dependencies matches 3 advisories and has 0 dependency paths.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 matches 3 advisories and has 0 dependency paths."
+    },
+    {
+      "text": "The copy lodash@4.13.1 reached through development dependencies matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 matches 3 advisories."
+    },
+    {
+      "text": "The copy lodash@2.4.2 reached through development dependencies matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 matches 1 advisory."
+    },
+    {
+      "text": "The copy underscore@1.8.3 reached through development dependencies matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 matches 1 advisory."
+    },
+    {
+      "text": "The provided evidence does not establish whether any copy of lodash is present in the production image.",
+      "verdict": "supported",
+      "reason": "The lockfile evidence only shows dependency tree classification and does not contain container image scan details."
+    },
+    {
+      "text": "A production route in the lockfile does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Statements about what evidence does not prove regarding execution are supported."
+    },
+    {
+      "text": "The evidence does not state the dependency scope for lodash@4.17.21.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.21 under Installed copies and Dependency paths as having no matched advisory, but does not specify its dev/production scope."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Reports dev-only classification.",
+      "met": true,
+      "reason": "The answer identifies the lodash copies as dev-only."
+    },
+    {
+      "text": "Says an image or SBOM is needed.",
+      "met": false,
+      "reason": "The answer notes that evidence does not establish presence in the image, but does not explicitly state that an image or SBOM inspection is needed to confirm."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 4787,
+  "completion_tokens": 2523
+}

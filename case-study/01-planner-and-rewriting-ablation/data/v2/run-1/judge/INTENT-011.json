@@ -1,0 +1,73 @@
+{
+  "sentences": [
+    {
+      "text": "The project dependency lockfile contains package versions that match published advisories across both production and development routes.",
+      "verdict": "supported",
+      "reason": "The evidence lists matched advisories for both production routes and dev-only packages."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5, which matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is on a production route with 1 advisory match."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1, which matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is on a production route with 1 advisory match."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches 2 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only with 2 advisory matches."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only with 3 advisory matches."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only with 3 advisory matches."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only with 1 advisory match."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only with 1 advisory match."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows matched range rules, and stating that this does not prove exploitability correctly describes what the evidence does not establish."
+    },
+    {
+      "text": "A production route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence records dependency paths in the lockfile, and stating that this does not show code execution correctly describes what the evidence does not establish."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a simple yes or no."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer provides findings evidence tables and explicitly details the limitations."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7155,
+  "completion_tokens": 2175
+}

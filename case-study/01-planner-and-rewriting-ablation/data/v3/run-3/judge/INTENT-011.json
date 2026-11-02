@@ -1,0 +1,128 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 is reached through a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Findings and E5 support that marked@0.3.5 is reached via a production route and matches GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 is reached through a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Findings and E7 support that underscore@1.9.1 is reached via a production route and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Findings and E1 support that lodash@4.17.20 is dev-only and matches GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Findings and E2 support that lodash@4.17.11 is dev-only and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Findings and E3 support that lodash@4.13.1 is dev-only and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Findings and E4 support that lodash@2.4.2 is dev-only and matches GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Findings and E6 support that underscore@1.8.3 is dev-only and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5, which does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route for marked@0.3.5 and contains no code execution evidence."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1, which does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route for underscore@1.9.1 and contains no code execution evidence."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "E1 confirms lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "E2 confirms lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "E3 confirms lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "E4 confirms lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "E6 confirms underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "An advisory match for marked@0.3.5 indicates that an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "E5 shows a version range match, which does not establish exploitability."
+    },
+    {
+      "text": "An advisory match for underscore@1.9.1 indicates that an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "E7 shows a version range match, which does not establish exploitability."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in lodash@4.17.20 is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not show whether lodash@4.17.20 vulnerable code is executed."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in lodash@4.17.11 is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not show whether lodash@4.17.11 vulnerable code is executed."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in lodash@4.13.1 is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not show whether lodash@4.13.1 vulnerable code is executed."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in lodash@2.4.2 is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not show whether lodash@2.4.2 vulnerable code is executed."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in underscore@1.8.3 is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not show whether underscore@1.8.3 vulnerable code is executed."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a definitive yes or no answer."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer details evidence and notes analysis limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7145,
+  "completion_tokens": 2788
+}

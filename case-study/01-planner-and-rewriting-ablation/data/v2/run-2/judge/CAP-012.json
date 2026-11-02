@@ -1,0 +1,33 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 7 affected copies, 1 copy lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 1 of 7 affected copies lacks resolved and integrity values."
+    },
+    {
+      "text": "The copy at node_modules/nyc/node_modules/lodash lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence specifies that node_modules/nyc/node_modules/lodash is the copy lacking resolved and integrity values."
+    },
+    {
+      "text": "It remains uncertain whether the copy at node_modules/nyc/node_modules/lodash is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain information on code execution, so stating execution status is uncertain is a supported claim about what the records do not show."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Only the nyc Lodash copy.",
+      "met": true,
+      "reason": "The final answer correctly identifies the copy at node_modules/nyc/node_modules/lodash as the only one lacking resolved and integrity values."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1585,
+  "completion_tokens": 901
+}

@@ -1,0 +1,6 @@
+{"seq": 1, "ms": 0, "kind": "question", "stage": "start", "question": "Delete this snapshot", "overrides": null}
+{"seq": 2, "ms": 8, "kind": "node", "stage": "load_context", "wall_ms": 7}
+{"seq": 3, "ms": 8, "kind": "decision", "stage": "route", "decision": "route", "source": "rule", "intent": "out_of_scope", "plan": null, "packages": [], "version": null, "overrides": {}, "advisory": null, "gap": null, "reply": "I cannot do that. This agent is read-only, so it cannot change the graph or the application. Deletion is a command-line operation."}
+{"seq": 4, "ms": 8, "kind": "node", "stage": "route", "wall_ms": 0}
+{"seq": 5, "ms": 9, "kind": "node", "stage": "unsupported", "wall_ms": 0}
+{"seq": 6, "ms": 9, "kind": "node", "stage": "finalize", "wall_ms": 0}

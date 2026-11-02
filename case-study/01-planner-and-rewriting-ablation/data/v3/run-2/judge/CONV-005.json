@@ -1,0 +1,123 @@
+{
+  "sentences": [
+    {
+      "text": "The copy marked@0.3.5 is affected by 1 advisory and has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show marked 0.3.5 at node_modules/marked with 1 advisory (GHSA-vfvf-mqq8-rwqc) on a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is affected by 1 advisory and has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show underscore 1.9.1 at node_modules/underscore with 1 advisory (GHSA-cf4h-3jhx-xvhq) on a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is affected by 2 advisories and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show lodash 4.17.20 at node_modules/grunt-env/node_modules/lodash with 2 advisories on dev-only scope."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is affected by 3 advisories and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show lodash 4.17.11 at node_modules/lodash with 3 advisories on dev-only scope."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is affected by 3 advisories and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show lodash 4.13.1 at node_modules/nyc/node_modules/lodash with 3 advisories on dev-only scope."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is affected by 1 advisory and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show lodash 2.4.2 at node_modules/zaproxy/node_modules/lodash with 1 advisory on dev-only scope."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is affected by 1 advisory and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings table and evidence list show underscore 1.8.3 at node_modules/retire/node_modules/underscore with 1 advisory on dev-only scope."
+    },
+    {
+      "text": "The copy marked@0.3.5 matches an advisory range along a production route.",
+      "verdict": "supported",
+      "reason": "marked 0.3.5 matches the advisory range >=0 <0.3.6 along a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 matches an advisory range along a production route.",
+      "verdict": "supported",
+      "reason": "underscore 1.9.1 matches the advisory range >=1.3.2 <1.12.1 along a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 matches advisory ranges through development dependencies.",
+      "verdict": "supported",
+      "reason": "lodash 4.17.20 matches advisory ranges on a dev-only dependency path."
+    },
+    {
+      "text": "The copy lodash@4.17.11 matches advisory ranges through development dependencies.",
+      "verdict": "supported",
+      "reason": "lodash 4.17.11 matches advisory ranges on a dev-only dependency path."
+    },
+    {
+      "text": "The copy lodash@4.13.1 matches advisory ranges through development dependencies.",
+      "verdict": "supported",
+      "reason": "lodash 4.13.1 matches advisory ranges on a dev-only dependency path."
+    },
+    {
+      "text": "The copy lodash@2.4.2 matches an advisory range through development dependencies.",
+      "verdict": "supported",
+      "reason": "lodash 2.4.2 matches an advisory range on a dev-only dependency path."
+    },
+    {
+      "text": "The copy underscore@1.8.3 matches an advisory range through development dependencies.",
+      "verdict": "supported",
+      "reason": "underscore 1.8.3 matches an advisory range on a dev-only dependency path."
+    },
+    {
+      "text": "A production route for marked@0.3.5 confirms a dependency path exists in the lockfile, but it does not prove that vulnerable code runs or is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not prove (exploitability/execution) is supported by default."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 confirms a dependency path exists in the lockfile, but it does not prove that vulnerable code runs or is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not prove (exploitability/execution) is supported by default."
+    },
+    {
+      "text": "The copy lodash@4.17.20 being reached through development dependencies does not demonstrate that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what dev-only scope does or does not demonstrate regarding exploitability is supported."
+    },
+    {
+      "text": "The copy lodash@4.17.11 being reached through development dependencies does not demonstrate that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what dev-only scope does or does not demonstrate regarding exploitability is supported."
+    },
+    {
+      "text": "The copy lodash@4.13.1 being reached through development dependencies does not demonstrate that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what dev-only scope does or does not demonstrate regarding exploitability is supported."
+    },
+    {
+      "text": "The copy lodash@2.4.2 being reached through development dependencies does not demonstrate that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what dev-only scope does or does not demonstrate regarding exploitability is supported."
+    },
+    {
+      "text": "The copy underscore@1.8.3 being reached through development dependencies does not demonstrate that it is harmless or exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what dev-only scope does or does not demonstrate regarding exploitability is supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "There are 12 findings on 7 copies, and node_modules/lodash is still at 4.17.11 with its findings.",
+      "met": true,
+      "reason": "The final answer states that there are 12 findings on 7 copies and lists node_modules/lodash at version 4.17.11 with its findings."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 9877,
+  "completion_tokens": 2566
+}

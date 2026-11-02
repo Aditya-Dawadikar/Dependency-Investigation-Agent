@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "The copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence findings and expand table show lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are all dev-only."
+    },
+    {
+      "text": "The copies marked@0.3.5 and underscore@1.9.1 are reached through a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence findings table lists marked@0.3.5 and underscore@1.9.1 with scope 'production route'."
+    },
+    {
+      "text": "Overall, 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence coverage section states 5 advisories were checked naming 3 of 804 installed packages."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states vulnerable function use and input reachability are not in the graph or inputs, so a production route alone does not show vulnerable code runs."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states vulnerable function use and input reachability are not in the graph or inputs, so a production route alone does not show vulnerable code runs."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "Vulnerable function use is not established because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Input reachability is not established because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Deployed contents are not established because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "Development tool presence at runtime is not established because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "Mitigations are not established because Web Application Firewall, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "The presence of other vulnerabilities is not established because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "Package manager override installation behavior is not established because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Override install behavior: The simulation does not run a package manager.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": false,
+      "reason": "The final answer includes the 3 of 804 coverage figure and most limits, but omits 'Bundled copy origin' and 'Advisory completeness' from the listed limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 7982,
+  "completion_tokens": 2846
+}

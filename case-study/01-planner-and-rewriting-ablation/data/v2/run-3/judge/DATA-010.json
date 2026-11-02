@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence does not answer whether lodash is in the production image.",
+      "verdict": "supported",
+      "reason": "The evidence contains lockfile dependency data and does not show container image contents."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 under exposure 'production_path'."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 under exposure 'production_path'."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 with lockfile_dev_flag True / dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 with lockfile_dev_flag True / dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 with lockfile_dev_flag True / dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 with lockfile_dev_flag True / dev_only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 with lockfile_dev_flag True / dev_only."
+    },
+    {
+      "text": "Having a production route in the lockfile for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence provides lockfile dependency routes but does not establish runtime execution of vulnerable code."
+    },
+    {
+      "text": "Having a production route in the lockfile for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence provides lockfile dependency routes but does not establish runtime execution of vulnerable code."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement on what the evidence does not prove (exploitability from advisory matches) is supported since evidence only records advisory matches."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Reports dev-only classification.",
+      "met": true,
+      "reason": "The answer reports the 4 matched copies of Lodash as dev-only."
+    },
+    {
+      "text": "Says an image or SBOM is needed.",
+      "met": false,
+      "reason": "The final answer states that evidence does not answer the question, but does not explicitly state that a container image or SBOM is needed to answer it."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 4465,
+  "completion_tokens": 1918
+}

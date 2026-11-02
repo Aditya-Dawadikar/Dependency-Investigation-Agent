@@ -1,0 +1,93 @@
+{
+  "sentences": [
+    {
+      "text": "The supplied evidence does not answer the question because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly notes that application and package source code are not in the graph, so function usage cannot be answered."
+    },
+    {
+      "text": "3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states under coverage that 5 advisories were checked, naming 3 of 804 installed packages."
+    },
+    {
+      "text": "The copy marked@0.3.5 at node_modules/marked matches advisory GHSA-vfvf-mqq8-rwqc and has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 at node_modules/marked matching GHSA-vfvf-mqq8-rwqc with a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 at node_modules/underscore matches advisory GHSA-cf4h-3jhx-xvhq and has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 at node_modules/underscore matching GHSA-cf4h-3jhx-xvhq with a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash matching GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 at node_modules/lodash matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 at node_modules/lodash matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 at node_modules/nyc/node_modules/lodash matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 at node_modules/nyc/node_modules/lodash matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash matches advisory GHSA-35jh-r3h4-6jhm and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash matching GHSA-35jh-r3h4-6jhm as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 at node_modules/retire/node_modules/underscore matches advisory GHSA-cf4h-3jhx-xvhq and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 at node_modules/retire/node_modules/underscore matching GHSA-cf4h-3jhx-xvhq as dev-only."
+    },
+    {
+      "text": "Whether vulnerable functions are used is unknown because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence states that vulnerable function use is unknown because application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence states that input reachability is unknown because no data-flow or runtime information exists."
+    },
+    {
+      "text": "Deployed contents are uncertain because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence states that deployed contents are uncertain because the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Development tool presence at runtime is unknown because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that dev tool presence at runtime is unknown because the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that mitigations such as WAF, sanitization, and configuration are not in the inputs."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": false,
+      "reason": "The final answer does not explicitly state that there are zero source claims."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The final answer states that the question cannot be answered because application and package source code are not in the graph."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5920,
+  "completion_tokens": 3426
+}

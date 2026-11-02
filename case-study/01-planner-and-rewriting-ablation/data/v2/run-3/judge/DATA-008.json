@@ -1,0 +1,73 @@
+{
+  "sentences": [
+    {
+      "text": "The supplied evidence does not answer whether any function is called because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence statement that application and package source code are not in the graph."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing marked@0.3.5 on a production route."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing underscore@1.9.1 on a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing lodash@4.17.20 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing lodash@4.17.11 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing lodash@4.13.1 as dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing lodash@2.4.2 as dev_only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the production exposure table listing underscore@1.8.3 as dev_only."
+    },
+    {
+      "text": "Whether any specific function is called remains uncertain because source code is not in the graph.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence statement that application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability remains uncertain because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence statement that no data-flow or runtime information exists."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": false,
+      "reason": "The final answer does not explicitly mention zero source claims."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": false,
+      "reason": "The final answer notes that source code is not in the graph, but does not explicitly state that source code analysis is needed."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 10935,
+  "completion_tokens": 2103
+}

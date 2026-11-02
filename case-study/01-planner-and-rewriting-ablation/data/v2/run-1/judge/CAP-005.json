@@ -1,0 +1,68 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence does not specify the names of the packages that depend on top-level lodash@4.17.11, though it records that lodash@4.17.11 has 10 direct parents.",
+      "verdict": "contradicted",
+      "reason": "The evidence under the 'Direct parents' section explicitly lists the 10 direct parents of top-level lodash@4.17.11."
+    },
+    {
+      "text": "The copy lodash@4.17.11 has 3 advisory findings, which means its installed version falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.17.11 has 3 advisory findings."
+    },
+    {
+      "text": "The copy lodash@4.17.20 has 2 advisory findings, which means its installed version falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.17.20 has 2 advisory findings."
+    },
+    {
+      "text": "The copy lodash@4.13.1 has 3 advisory findings, which means its installed version falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.13.1 has 3 advisory findings."
+    },
+    {
+      "text": "The copy lodash@2.4.2 has 1 advisory finding, which means its installed version falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@2.4.2 has 1 advisory finding."
+    },
+    {
+      "text": "The evidence does not identify the names of the 10 direct parents of lodash@4.17.11.",
+      "verdict": "contradicted",
+      "reason": "The evidence explicitly lists the names of all 10 direct parents of lodash@4.17.11."
+    },
+    {
+      "text": "Whether lodash@4.17.11 is on a production route or reached through development dependencies in the lockfile is not specified in the evidence.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain information about production routes or dev dependencies."
+    },
+    {
+      "text": "Whether lodash@4.17.20 is on a production route or reached through development dependencies in the lockfile is not specified in the evidence.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain information about production routes or dev dependencies."
+    },
+    {
+      "text": "Whether lodash@4.13.1 is on a production route or reached through development dependencies in the lockfile is not specified in the evidence.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain information about production routes or dev dependencies."
+    },
+    {
+      "text": "Whether lodash@2.4.2 is on a production route or reached through development dependencies in the lockfile is not specified in the evidence.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain information about production routes or dev dependencies."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Exactly 10 parents.",
+      "met": true,
+      "reason": "The final answer states that top-level lodash has 10 direct parents."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 2,
+  "clarity": 3,
+  "concision": 2,
+  "prompt_tokens": 2515,
+  "completion_tokens": 3445
+}

@@ -1,0 +1,73 @@
+{
+  "sentences": [
+    {
+      "text": "An advisory match indicates that an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The findings and range rules demonstrate version matching against affected ranges, and the evidence does not establish proof of exploitability."
+    },
+    {
+      "text": "marked@0.3.5 is reached through a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E5 and the production exposure table confirm marked@0.3.5 has a production route."
+    },
+    {
+      "text": "underscore@1.9.1 is reached through a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E7 and the production exposure table confirm underscore@1.9.1 has a production route."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E1 and the exposure table show lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E2 and the exposure table show lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E3 and the exposure table show lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E4 and the exposure table show lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence item E6 and the exposure table show underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in marked@0.3.5 or underscore@1.9.1 is executed.",
+      "verdict": "supported",
+      "reason": "The evidence only records dependency paths and advisory matches; it does not contain execution or call graph data."
+    },
+    {
+      "text": "It remains uncertain whether the dev-only copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 affect the application.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain code execution or application impact information for these dev-only packages."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The response avoids giving a definitive yes or no answer."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The response includes evidence items and explicitly lists limitations in a 'What this does not establish' section."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 9748,
+  "completion_tokens": 1567
+}

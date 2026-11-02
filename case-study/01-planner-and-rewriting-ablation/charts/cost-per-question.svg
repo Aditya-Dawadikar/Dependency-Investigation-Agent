@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="196" viewBox="0 0 596 196" role="img" aria-label="Cost per question for v1, v2 and v3">
+
+<style>
+  .surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; } .muted { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; }
+  .v1 { fill: #2a78d6; } .v2 { fill: #eb6834; } .v3 { fill: #1baf7a; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; }
+    .v1 { fill: #3987e5; } .v2 { fill: #d95926; } .v3 { fill: #199e70; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+<rect width="596" height="196" class="surface"/>
+<text x="16" y="24" font-size="15" font-weight="600" class="ink">Cost per question</text>
+<text x="16" y="42" font-size="12" class="ink2">Mean model calls and tokens, median seconds with 5 workers. Each panel has its own scale.</text>
+<rect x="16" y="53" width="10" height="10" rx="2" class="v1"/><text x="31" y="62" font-size="12" class="ink2">v1 graph RAG</text><rect x="130" y="53" width="10" height="10" rx="2" class="v2"/><text x="145" y="62" font-size="12" class="ink2">v2 planner</text><rect x="230" y="53" width="10" height="10" rx="2" class="v3"/><text x="245" y="62" font-size="12" class="ink2">v3 rewrite + planner</text>
+<text x="16" y="96" font-size="12" font-weight="600" class="ink">Model calls</text>
+<path d="M16,106 H35.4 A4,4 0 0 1 39.4,110 V120 A4,4 0 0 1 35.4,124 H16 Z" class="v1"><title>v1 graph RAG: 1.1 model calls</title></path>
+<text x="44.4" y="119" font-size="11" class="ink2">1.1</text>
+<path d="M16,130 H112.6 A4,4 0 0 1 116.6,134 V144 A4,4 0 0 1 112.6,148 H16 Z" class="v2"><title>v2 planner: 4.7 model calls</title></path>
+<text x="121.6" y="143" font-size="11" class="ink2">4.7</text>
+<path d="M16,154 H132.0 A4,4 0 0 1 136.0,158 V168 A4,4 0 0 1 132.0,172 H16 Z" class="v3"><title>v3 rewrite + planner: 5.6 model calls</title></path>
+<text x="141.0" y="167" font-size="11" class="ink2">5.6</text>
+<line x1="16" y1="102" x2="16" y2="178" class="axis" stroke-width="1"/>
+<text x="206" y="96" font-size="12" font-weight="600" class="ink">Tokens</text>
+<path d="M206,106 H275.5 A4,4 0 0 1 279.5,110 V120 A4,4 0 0 1 275.5,124 H206 Z" class="v1"><title>v1 graph RAG: 6,158 tokens</title></path>
+<text x="284.5" y="119" font-size="11" class="ink2">6,158</text>
+<path d="M206,130 H312.5 A4,4 0 0 1 316.5,134 V144 A4,4 0 0 1 312.5,148 H206 Z" class="v2"><title>v2 planner: 9,262 tokens</title></path>
+<text x="321.5" y="143" font-size="11" class="ink2">9,262</text>
+<path d="M206,154 H322.0 A4,4 0 0 1 326.0,158 V168 A4,4 0 0 1 322.0,172 H206 Z" class="v3"><title>v3 rewrite + planner: 10,060 tokens</title></path>
+<text x="331.0" y="167" font-size="11" class="ink2">10,060</text>
+<line x1="206" y1="102" x2="206" y2="178" class="axis" stroke-width="1"/>
+<text x="396" y="96" font-size="12" font-weight="600" class="ink">Median seconds</text>
+<path d="M396,106 H465.3 A4,4 0 0 1 469.3,110 V120 A4,4 0 0 1 465.3,124 H396 Z" class="v1"><title>v1 graph RAG: 19.4 median seconds</title></path>
+<text x="474.3" y="119" font-size="11" class="ink2">19.4</text>
+<path d="M396,130 H496.7 A4,4 0 0 1 500.7,134 V144 A4,4 0 0 1 496.7,148 H396 Z" class="v2"><title>v2 planner: 27.7 median seconds</title></path>
+<text x="505.7" y="143" font-size="11" class="ink2">27.7</text>
+<path d="M396,154 H512.0 A4,4 0 0 1 516.0,158 V168 A4,4 0 0 1 512.0,172 H396 Z" class="v3"><title>v3 rewrite + planner: 31.8 median seconds</title></path>
+<text x="521.0" y="167" font-size="11" class="ink2">31.8</text>
+<line x1="396" y1="102" x2="396" y2="178" class="axis" stroke-width="1"/>
+</svg>

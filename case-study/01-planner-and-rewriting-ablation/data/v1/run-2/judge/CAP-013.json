@@ -1,0 +1,138 @@
+{
+  "sentences": [
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing lodash 4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing lodash 4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing lodash 4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing lodash 2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing marked 0.3.5 has a production route."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing underscore 1.8.3 is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table and installed copies list showing underscore 1.9.1 has a production route."
+    },
+    {
+      "text": "A total of 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section and Installed copies summary."
+    },
+    {
+      "text": "Having a production dependency route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that source code, data-flow, and runtime info are absent."
+    },
+    {
+      "text": "Having a production dependency route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that source code, data-flow, and runtime info are absent."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the lockfile scope and lack of deployment inputs."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the lockfile scope and lack of deployment inputs."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the lockfile scope and lack of deployment inputs."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the lockfile scope and lack of deployment inputs."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the lockfile scope and lack of deployment inputs."
+    },
+    {
+      "text": "Vulnerable function use is not established because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Input reachability is not established because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Deployed contents are not established because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Development tool presence at runtime is not established because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not established because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Other vulnerabilities are not established because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Bundled copy origin is not established because bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Override install behavior is not established because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    },
+    {
+      "text": "Advisory completeness is not independently established because advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Directly stated under Installed copies limitations in evidence."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer states the 3 of 804 coverage figure and includes all required analysis limitations."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5995,
+  "completion_tokens": 3154
+}

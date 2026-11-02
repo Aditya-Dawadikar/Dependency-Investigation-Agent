@@ -1,0 +1,88 @@
+{
+  "sentences": [
+    {
+      "text": "For marked@0.3.5, a production route exists in the lockfile, but this does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence states marked@0.3.5 has a production route, but vulnerable function use and input reachability are not established."
+    },
+    {
+      "text": "For underscore@1.9.1, a production route exists in the lockfile, but this does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence states underscore@1.9.1 has a production route, but vulnerable function use and input reachability are not established."
+    },
+    {
+      "text": "For lodash@4.17.20, an advisory match indicates it is reached through development dependencies in the lockfile, which does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence classifies lodash@4.17.20 as dev-only and notes that matches do not prove exploitability."
+    },
+    {
+      "text": "For lodash@4.17.11, an advisory match indicates it is reached through development dependencies in the lockfile, which does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence classifies lodash@4.17.11 as dev-only and notes that matches do not prove exploitability."
+    },
+    {
+      "text": "For lodash@4.13.1, an advisory match indicates it is reached through development dependencies in the lockfile, which does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence classifies lodash@4.13.1 as dev-only and notes that matches do not prove exploitability."
+    },
+    {
+      "text": "For lodash@2.4.2, an advisory match indicates it is reached through development dependencies in the lockfile, which does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence classifies lodash@2.4.2 as dev-only and notes that matches do not prove exploitability."
+    },
+    {
+      "text": "For underscore@1.8.3, an advisory match indicates it is reached through development dependencies in the lockfile, which does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence classifies underscore@1.8.3 as dev-only and notes that matches do not prove exploitability."
+    },
+    {
+      "text": "Vulnerable function use is not established because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that vulnerable function use is not established because application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is not established because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states input reachability is not established because no data-flow or runtime information exists."
+    },
+    {
+      "text": "Deployed contents are not established because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states deployed contents are not established because the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Development tool presence at runtime is not established because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states dev tool presence at runtime is not established because the deployment process is not in the inputs."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not established because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states mitigations are not established because WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Vulnerabilities outside the 5 ingested advisories that name 3 of 804 installed packages are not established because only ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence notes that only ingested advisories are checked and mentions 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "Override install behavior is not established because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states override install behavior is not established because the simulation does not run a package manager."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer mentions the 3 of 804 coverage figure and details the analysis limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 8846,
+  "completion_tokens": 2798
+}

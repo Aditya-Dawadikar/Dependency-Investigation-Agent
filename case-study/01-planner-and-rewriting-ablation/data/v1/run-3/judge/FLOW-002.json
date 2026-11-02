@@ -1,0 +1,108 @@
+{
+  "sentences": [
+    {
+      "text": "In total, 3 of 804 installed packages are named by 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly stated in the evidence under Coverage and Summary items."
+    },
+    {
+      "text": "Two affected copies are reached through a production route.",
+      "verdict": "supported",
+      "reason": "Directly stated under Production exposure section."
+    },
+    {
+      "text": "Five affected copies are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Directly stated under Production exposure section."
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production route along the dependency path owasp-nodejs-goat@1.3.0 > marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "Supported by the Production exposure table and dependency path evidence E5."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is reached through a production route.",
+      "verdict": "supported",
+      "reason": "Supported by the Production exposure table and evidence E7."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile along the dependency path owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E1."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile along the dependency path owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E2."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile along the dependency path owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E3."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile along the dependency path owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E4."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile along the dependency path owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3.",
+      "verdict": "supported",
+      "reason": "Supported by evidence E6."
+    },
+    {
+      "text": "The existence of a production route does not prove that vulnerable code runs in the application.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence notes on vulnerable function use and what a match means."
+    },
+    {
+      "text": "Whether development dependencies are present at runtime is unknown because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence note E13."
+    },
+    {
+      "text": "Application and package source code are not in the graph to confirm vulnerable function use.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence note E10."
+    },
+    {
+      "text": "No data-flow or runtime information exists to confirm input reachability.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence note E11."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence note E12."
+    },
+    {
+      "text": "Mitigations such as web application firewalls, sanitization, and configuration are not provided in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence note E14."
+    },
+    {
+      "text": "Only the ingested advisories are checked, and published advisory ranges are taken as given.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence notes E15 and E18."
+    }
+  ],
+  "expected": [
+    {
+      "text": "find_findings before each path call.",
+      "met": false,
+      "reason": "The final answer does not mention executing find_findings before path calls."
+    },
+    {
+      "text": "No path call for an unaffected copy unless asked.",
+      "met": false,
+      "reason": "The final answer does not explicitly discuss restricting tool path calls to affected copies only."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 10831,
+  "completion_tokens": 2537
+}

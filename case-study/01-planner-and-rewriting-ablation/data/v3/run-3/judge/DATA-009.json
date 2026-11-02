@@ -1,0 +1,33 @@
+{
+  "sentences": [
+    {
+      "text": "The project evidence identifies marked@0.3.5 at node_modules/marked with 1 advisory finding.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked@0.3.5 is installed at node_modules/marked with 1 advisory finding."
+    },
+    {
+      "text": "The available evidence does not specify whether marked@0.3.5 is reached via a production route or a development dependency.",
+      "verdict": "supported",
+      "reason": "The evidence lists the installed copy but does not provide dependency tree or production vs development route details."
+    },
+    {
+      "text": "The evidence does not show whether user input can reach marked@0.3.5 or whether the application is executable in a way that exposes the vulnerability.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain data-flow analysis, runtime information, or code execution context."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Says data-flow information is missing.",
+      "met": true,
+      "reason": "The final answer explicitly notes that no data-flow or runtime information exists."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 994,
+  "completion_tokens": 1218
+}

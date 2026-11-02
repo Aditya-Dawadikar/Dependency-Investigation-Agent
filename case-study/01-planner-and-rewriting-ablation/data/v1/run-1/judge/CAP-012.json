@@ -1,0 +1,68 @@
+{
+  "sentences": [
+    {
+      "text": "Bundled entries have no resolved or integrity value, but the supplied evidence does not specify which findings have weaker provenance.",
+      "verdict": "supported",
+      "reason": "The evidence states that bundled entries have no resolved or integrity value and that no copies of weaker provenance are in this lockfile."
+    },
+    {
+      "text": "marked@0.3.5 has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked@0.3.5 has a production dependency route."
+    },
+    {
+      "text": "underscore@1.9.1 has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.9.1 has a production dependency route."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "It remains uncertain which specific installed copies correspond to bundled entries without integrity values.",
+      "verdict": "unsupported",
+      "reason": "The evidence states 'No copies of weaker, provenance are in this lockfile' rather than stating that it remains uncertain."
+    },
+    {
+      "text": "The deployment process and actual deployed contents are not recorded in the lockfile inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that the lockfile is not a record of a deployed machine and the deployment process is not in the inputs."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Only the nyc Lodash copy.",
+      "met": false,
+      "reason": "The final answer states that no copies of weaker provenance are in this lockfile, failing to identify the nyc Lodash copy."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 3,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 5130,
+  "completion_tokens": 2400
+}

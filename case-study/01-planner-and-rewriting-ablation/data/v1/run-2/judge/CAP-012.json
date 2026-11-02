@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The provided evidence does not state which findings have weaker provenance.",
+      "verdict": "contradicted",
+      "reason": "The evidence explicitly states under Installed copies that 'No copies of weaker, provenance are in this lockfile.'"
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence states 'Bundled copy origin: Bundled entries have no resolved or integrity value.'"
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 with a production route."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 with a production route."
+    },
+    {
+      "text": "It is uncertain which findings correspond to bundled entries that lack resolved or integrity values.",
+      "verdict": "contradicted",
+      "reason": "The evidence explicitly states that no copies of weaker provenance are in the lockfile."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so whether vulnerable code runs is unknown.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "No data-flow or runtime information exists to confirm input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states 'Input reachability: No data-flow or runtime information exists.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "Only the nyc Lodash copy.",
+      "met": false,
+      "reason": "The final answer states that no copies of weaker provenance are in the lockfile, failing to identify the nyc Lodash copy."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 2,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 5206,
+  "completion_tokens": 1912
+}

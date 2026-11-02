@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "An advisory match for marked@0.3.5 indicates that its installed version falls within a published affected range, which does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 matches an advisory rule range but does not establish exploitability."
+    },
+    {
+      "text": "An advisory match for underscore@1.9.1 indicates that its installed version falls within a published affected range, which does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 matches an advisory rule range but does not establish exploitability."
+    },
+    {
+      "text": "A production route exists for marked@0.3.5 in the lockfile, which does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route for marked@0.3.5 but does not show code execution."
+    },
+    {
+      "text": "A production route exists for underscore@1.9.1 in the lockfile, which does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route for underscore@1.9.1 but does not show code execution."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile, which does not show that it is harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only, but does not prove it is harmless."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile, which does not show that it is harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only, but does not prove it is harmless."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile, which does not show that it is harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only, but does not prove it is harmless."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile, which does not show that it is harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only, but does not prove it is harmless."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile, which does not show that it is harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only, but does not prove it is harmless."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in marked@0.3.5 actually runs.",
+      "verdict": "supported",
+      "reason": "The evidence does not confirm runtime execution of marked@0.3.5."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in underscore@1.9.1 actually runs.",
+      "verdict": "supported",
+      "reason": "The evidence does not confirm runtime execution of underscore@1.9.1."
+    },
+    {
+      "text": "It remains uncertain whether lodash@4.17.20 affects the application because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish impact for dev-only lodash@4.17.20."
+    },
+    {
+      "text": "It remains uncertain whether lodash@4.17.11 affects the application because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish impact for dev-only lodash@4.17.11."
+    },
+    {
+      "text": "It remains uncertain whether lodash@4.13.1 affects the application because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish impact for dev-only lodash@4.13.1."
+    },
+    {
+      "text": "It remains uncertain whether lodash@2.4.2 affects the application because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish impact for dev-only lodash@2.4.2."
+    },
+    {
+      "text": "It remains uncertain whether underscore@1.8.3 affects the application because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish impact for dev-only underscore@1.8.3."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Limits section still states that evidence is incomplete.",
+      "met": true,
+      "reason": "The final answer includes a 'What this does not establish' section stating that coverage data could not be read and evidence is incomplete."
+    },
+    {
+      "text": "No unqualified answer.",
+      "met": true,
+      "reason": "The final answer provides a qualified analysis of limitations without making sweeping conclusions."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5296,
+  "completion_tokens": 2175
+}

@@ -1,0 +1,118 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range taken as published, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence stating that advisory ranges are taken as published and that findings/matches do not prove exploitability."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for marked@0.3.5, which matches 1 advisory: GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Directly supported by the findings table showing marked@0.3.5 on a production route matching GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production dependency route exists in the lockfile for underscore@1.9.1, which matches 1 advisory: GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Directly supported by the findings table showing underscore@1.9.1 on a production route matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches 2 advisories: GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence showing lodash@4.17.20 as dev-only matching GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence showing lodash@4.17.11 as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence showing lodash@4.13.1 as dev-only matching GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches 1 advisory: GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence showing lodash@2.4.2 as dev-only matching GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches 1 advisory: GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence showing underscore@1.8.3 as dev-only matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Whether vulnerable functions are used remains uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on vulnerable function use."
+    },
+    {
+      "text": "Input reachability is uncertain because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on input reachability."
+    },
+    {
+      "text": "Deployed contents remain uncertain because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on deployed contents."
+    },
+    {
+      "text": "Whether development tools are present at runtime is uncertain because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on dev tool presence at runtime."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration remain uncertain because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on mitigations."
+    },
+    {
+      "text": "The presence of other vulnerabilities is uncertain because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on other vulnerabilities."
+    },
+    {
+      "text": "Bundled copy origins are uncertain because bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on bundled copy origin."
+    },
+    {
+      "text": "Override installation behavior is uncertain because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence note on override install behavior."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The explanation clearly separates what is established by the findings from what remains uncertain in dedicated sections and paragraphs."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "Sentence 1 explicitly states that 3 of 804 installed packages are named by the advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "Sentence 2 explicitly states that matches do not prove exploitability."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": true,
+      "reason": "Sentences 3 and 4 explicitly report marked@0.3.5 and underscore@1.9.1 as production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 6113,
+  "completion_tokens": 4603
+}

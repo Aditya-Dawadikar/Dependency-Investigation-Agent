@@ -1,0 +1,88 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 as having a production route/production_path."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 as having a production route/production_path."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence contains advisory version range matches but does not provide exploitability details."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence details dependency routes but contains no runtime code execution data for marked@0.3.5."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence details dependency routes but contains no runtime code execution data for underscore@1.9.1."
+    },
+    {
+      "text": "The evidence does not answer the question.",
+      "verdict": "supported",
+      "reason": "The provided evidence only shows lockfile findings and advisories, which is insufficient to determine overall security."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in marked@0.3.5 is executed.",
+      "verdict": "supported",
+      "reason": "Runtime execution of marked@0.3.5 is not established in the evidence."
+    },
+    {
+      "text": "It remains uncertain whether the vulnerable code in underscore@1.9.1 is executed.",
+      "verdict": "supported",
+      "reason": "Runtime execution of underscore@1.9.1 is not established in the evidence."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The answer refrains from giving a definitive yes or no answer."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The answer reports the evidence findings and explicitly notes what the evidence does not establish."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 13288,
+  "completion_tokens": 1877
+}
