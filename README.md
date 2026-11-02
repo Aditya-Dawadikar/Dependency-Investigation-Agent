@@ -98,7 +98,7 @@ flowchart LR
 | Entry point | What it sends to the agent |
 |---|---|
 | `depgraph chat` | Each typed line, after the chat session turns it into a question that stands alone. `q1`, `q2`, and `q3` expand to the brief's questions. |
-| `depgraph ask "<question>"` | One question. `--override PATH=VERSION` supplies a what-if change directly, and `--trace` prints the steps. |
+| `depgraph ask "<question>"` | One question. `--override PATH=VERSION` supplies a what-if change directly, and `--trace` prints the steps. `--agent v1\|v2\|v3` picks a version, and `--debug` (or `AGENT_DEBUG=1`) writes every stage to a file in `runs/debug/` as it runs, one file per question: each model prompt and reply in full, each tool call and its data, the digests the planner sees, the evidence cards, and verification. |
 | `depgraph eval` and `scripts/run_evals.py` | Each golden scenario's question, with a scripted or live model depending on the mode |
 
 The agent itself is stateless. Every call to `Agent.ask(question, overrides, followup)` starts from an empty state and reads the graph again.

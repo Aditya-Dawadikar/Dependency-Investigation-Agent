@@ -106,6 +106,7 @@ def graph_rag_retrieve(runner: ToolRunner, question: str, log: RunLog) -> None:
     dependencies, and each named advisory is read.
     """
     entities = link_entities(question)
+    log.show("entities", "retrieve", **entities)
     runner.call("find_findings", package=None, advisory=None, install_path=None)
     runner.call("get_production_exposure")
     runner.call("get_coverage_limits")

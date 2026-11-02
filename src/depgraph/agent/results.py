@@ -60,6 +60,7 @@ class ToolRunner:
             evidence=len(result.evidence), warnings=result.warnings,
             wall_ms=round((time.monotonic() - started) * 1000),
         )
+        self._log.show("tool_result", "execute", tool=tool, handle=handle, result=result)
         return result
 
     def handle_of(self, result: ToolResult) -> str:

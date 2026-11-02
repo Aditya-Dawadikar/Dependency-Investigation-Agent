@@ -26,6 +26,9 @@ class Settings:
 
     agent_variant selects the agent version: "routed" (the default), or the ablation versions
     "v1", "v2", and "v3". See depgraph/agent/variants.py.
+
+    debug writes every stage of a run to a file in runs/debug/ as it happens: what each model
+    call is sent and returns, each tool call and its data. Set AGENT_DEBUG=1 or pass ask --debug.
     """
     neo4j_uri: str
     neo4j_user: str
@@ -43,6 +46,7 @@ class Settings:
     ollama_model: str = ""
     intent_router: str = "rules"
     agent_variant: str = "routed"
+    debug: bool = False
     gemini_api_key: str = field(default="", repr=False)
 
 
@@ -77,5 +81,6 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         ollama_model=values.get("OLLAMA_MODEL", ""),
         intent_router=values.get("INTENT_ROUTER", "llm"),
         agent_variant=values.get("AGENT_VARIANT", "routed"),
+        debug=values.get("AGENT_DEBUG", "").lower() in {"1", "true", "yes"},
         gemini_api_key=values.get("GEMINI_API_KEY", ""),
     )

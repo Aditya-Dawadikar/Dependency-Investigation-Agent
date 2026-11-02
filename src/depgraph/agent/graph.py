@@ -13,6 +13,7 @@ from langgraph.graph import END, StateGraph
 
 from depgraph.agent.cards import build_cards
 from depgraph.agent.context import build_compose_context, build_converse_context, build_repair_context
+from depgraph.agent.debug import DebugLog, debug_path
 from depgraph.agent.events import RunLog, invoke_logged, usage_of
 from depgraph.agent.intent import route_with_llm
 from depgraph.agent.llm import parse_draft
@@ -86,14 +87,22 @@ class Agent:
         A followup is shown to the model with the fresh evidence, and its reply is verified as usual.
         """
         started = time.monotonic()
-        log = RunLog()
-        log.add("question", "start", question=question, overrides=overrides)
-        state = self._graph.invoke(
-            {
-                "question": question, "overrides": overrides, "followup": followup, "warnings": [], "results": [],
-                "failures": [], "log": log,
-            }
-        )
+        debug = DebugLog(debug_path(question, self._settings.agent_variant)) if self._settings.debug else None
+        log = RunLog(echo=debug)
+        try:
+            log.add("question", "start", question=question, overrides=overrides, agent_variant=self._settings.agent_variant)
+            state = self._graph.invoke(
+                {
+                    "question": question, "overrides": overrides, "followup": followup, "warnings": [],
+                    "results": [], "failures": [], "log": log,
+                }
+            )
+            if debug is not None:
+                log.show("final_answer", "finalize", answer=state.get("answer"))
+                state["debug_log"] = str(debug.path)
+        finally:
+            if debug is not None:
+                debug.close()
         self._write_trace(state, time.monotonic() - started)
         return state
 
@@ -417,6 +426,7 @@ def _timed(name: str, node: Callable[[AgentState], dict[str, Any]]) -> Callable[
     """Record when each graph node runs and how long it takes."""
 
     def run(state: AgentState) -> dict[str, Any]:
+        state["log"].show("node_start", name)
         started = time.monotonic()
         update = node(state)
         state["log"].add("node", name, wall_ms=round((time.monotonic() - started) * 1000))

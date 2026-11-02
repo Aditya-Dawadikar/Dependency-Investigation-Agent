@@ -125,10 +125,13 @@ def plan_with_llm(
     Returns:
         Warnings about limits reached. Tool results go to the runner.
     """
-    model = llm.bind_tools(tool_schemas())
+    schemas = tool_schemas()
+    log.show("planner_tools", "plan", tools=schemas, max_rounds=max_rounds, max_calls=max_calls)
+    model = llm.bind_tools(schemas)
     digests: list[str] = []
     made = 0
     for round_number in range(1, max_rounds + 1):
+        log.show("planner_round", "plan", round=round_number, calls_made=made, digests=list(digests))
         response = invoke_logged(model, build_plan_context(question, digests), log, "plan")
         requests = getattr(response, "tool_calls", None) or []
         if not requests:

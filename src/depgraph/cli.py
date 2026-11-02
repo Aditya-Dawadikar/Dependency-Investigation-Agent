@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from depgraph.agent.chat import format_trace, run_chat
@@ -11,6 +12,7 @@ from depgraph.agent.graph import Agent
 from depgraph.agent.llm import ConfigurationError, build_llm
 from depgraph.agent.router import BRIEF_QUESTIONS
 from depgraph.agent.style import Theme, enable_windows_color, use_color
+from depgraph.agent.variants import VARIANTS
 from depgraph.config import Settings, load_settings
 from depgraph.evaluation import MODES, evaluate
 from depgraph.graph.repository import GraphRepository
@@ -60,6 +62,11 @@ def _parser() -> argparse.ArgumentParser:
     ask.add_argument("question", help="A question, or q1, q2, or q3 for the brief's questions")
     ask.add_argument("--override", action="append", default=[], metavar="PATH=VERSION")
     ask.add_argument("--trace", action="store_true")
+    ask.add_argument("--agent", choices=VARIANTS, help="Agent version. Defaults to AGENT_VARIANT, or routed")
+    ask.add_argument(
+        "--debug", action="store_true",
+        help="Write every stage to a file in runs/debug/ as it runs: model prompts and replies, tool calls and data",
+    )
 
     commands.add_parser("chat", help="Ask questions in an interactive shell")
 
@@ -125,8 +132,13 @@ def _agent(service: GraphService, settings: Settings) -> Agent:
 def _ask(service: GraphService, settings: Settings, args: argparse.Namespace) -> None:
     """Answer a question and print the answer, with the route and calls if asked."""
     overrides = dict(item.split("=", 1) for item in args.override)
+    settings = replace(
+        settings, agent_variant=args.agent or settings.agent_variant, debug=args.debug or settings.debug
+    )
     state = _agent(service, settings).ask(BRIEF_QUESTIONS.get(args.question.lower(), args.question), overrides or None)
     print(state["answer"])
+    if state.get("debug_log"):
+        print(f"\nDebug log written to {state['debug_log']}")
     if args.trace:
         print(f"\n{format_trace(state)}")
 

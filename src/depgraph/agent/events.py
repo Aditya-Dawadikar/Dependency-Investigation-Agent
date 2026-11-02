@@ -5,28 +5,39 @@ Settings and credentials are never recorded.
 """
 
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 
 @dataclass
 class RunLog:
-    """Ordered events for one question."""
+    """Ordered events for one question.
+
+    echo, if set, receives every event as it happens, for live debugging. See agent/debug.py.
+    """
     events: list[dict[str, Any]] = field(default_factory=list)
     _started: float = field(default_factory=time.monotonic)
+    echo: Callable[[dict[str, Any]], None] | None = None
 
     def add(self, kind: str, stage: str, **details: Any) -> None:
         """Record one event with its order and time since the run began."""
-        self.events.append(
-            {
-                "seq": len(self.events) + 1,
-                "ms": round((time.monotonic() - self._started) * 1000),
-                "kind": kind,
-                "stage": stage,
-                **details,
-            }
-        )
+        event = {
+            "seq": len(self.events) + 1,
+            "ms": round((time.monotonic() - self._started) * 1000),
+            "kind": kind,
+            "stage": stage,
+            **details,
+        }
+        self.events.append(event)
+        if self.echo is not None:
+            self.echo(event)
+
+    def show(self, kind: str, stage: str, **details: Any) -> None:
+        """Send debug-only detail, such as raw tool data, to echo. Nothing is recorded."""
+        if self.echo is not None:
+            self.echo({"seq": None, "ms": round((time.monotonic() - self._started) * 1000),
+                       "kind": kind, "stage": stage, **details})
 
     def of_kind(self, kind: str) -> list[dict[str, Any]]:
         """Return events of one kind, in order."""
@@ -60,6 +71,7 @@ def invoke_logged(model: Any, messages: Sequence[Any], log: RunLog, stage: str) 
         Exception: Whatever the model raised, after it has been recorded.
     """
     prompt = [{"role": message.type, "content": message.content} for message in messages]
+    log.show("llm_request", stage, prompt=prompt)
     started = time.monotonic()
     try:
         response = model.invoke(messages)
