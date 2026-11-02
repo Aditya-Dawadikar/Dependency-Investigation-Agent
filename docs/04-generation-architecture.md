@@ -10,6 +10,7 @@ Generation turns tool results into an answer. It uses a LangGraph state machine 
 > - A plan can ask a clarifying question, which ends the run with `answer_mode` set to `clarify`.
 > - The [golden catalog](07-golden-dataset-guidelines.md#5-scenario-catalog) sets the rule plans, not the routing table below.
 > - The verifier adds the checks in [limits found in live runs](#limits-found-in-live-runs).
+> - With a model and `INTENT_ROUTER=llm`, the model classifies the intent after the rule guards, and the rules below are the fallback. See [intent routing](../README.md#intent-routing).
 
 ## Design goals
 

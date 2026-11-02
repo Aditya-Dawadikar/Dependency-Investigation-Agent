@@ -52,7 +52,7 @@ def format_trace(state: dict[str, Any]) -> str:
     calls = runner.calls if runner else []
     lines = [
         "--- trace",
-        f"intent: {route.intent if route else None}",
+        f"intent: {route.intent if route else None} (source: {state.get('route_source') or 'rule'})",
         f"mode: {state.get('answer_mode')}",
         f"tool calls: {len(calls)}",
     ]

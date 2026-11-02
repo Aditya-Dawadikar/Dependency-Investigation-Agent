@@ -63,12 +63,13 @@ _GRAPH_TERMS = re.compile(
 _STOP_WORDS = {"we", "the", "it", "this", "that", "our", "only"}
 
 
-def route_question(question: str, overrides: dict[str, str] | None = None) -> Route:
-    """Classify a question and extract its entities.
+def guard_question(question: str, overrides: dict[str, str] | None = None) -> Route | None:
+    """Apply the checks that never go to a model: refusals, Cypher, writes, and CLI overrides.
 
-    Args:
-        question: The question as typed.
-        overrides: Overrides from the command line, which skip text parsing.
+    Both routers run this first, so a model never decides whether a request is refused.
+
+    Returns:
+        The route for a guarded question, or None if the question needs classifying.
     """
     text = question.strip()
     if overrides:
@@ -87,13 +88,8 @@ def route_question(question: str, overrides: dict[str, str] | None = None) -> Ro
             reply="I do not run supplied Cypher, and no tool accepts a query. Questions run fixed, read-only queries. "
             + SUPPORTED,
         )
-
-    advisory = _ADVISORY.search(text)
-    if advisory and not HYPOTHETICAL.search(text):
-        return Route("explain_advisory", plan="advisory", advisory=advisory.group(1))
-    if HYPOTHETICAL.search(text):
-        return _route_hypothetical(text)
-
+    if _ADVISORY.search(text) or HYPOTHETICAL.search(text):
+        return None
     if _DELETE.search(text):
         return Route("out_of_scope", reply=f"I cannot do that. {READ_ONLY} Deletion is a command-line operation.")
     if _ADD.search(text):
@@ -106,6 +102,26 @@ def route_question(question: str, overrides: dict[str, str] | None = None) -> Ro
             reply=f"{READ_ONLY} I can run a simulation instead. Ask, for example: "
             '"What if top-level Lodash were 4.17.21?"',
         )
+    return None
+
+
+def route_question(question: str, overrides: dict[str, str] | None = None) -> Route:
+    """Classify a question with rules and extract its entities.
+
+    Args:
+        question: The question as typed.
+        overrides: Overrides from the command line, which skip text parsing.
+    """
+    guarded = guard_question(question, overrides)
+    if guarded:
+        return guarded
+    text = question.strip()
+
+    advisory = _ADVISORY.search(text)
+    if advisory and not HYPOTHETICAL.search(text):
+        return Route("explain_advisory", plan="advisory", advisory=advisory.group(1))
+    if HYPOTHETICAL.search(text):
+        return _route_hypothetical(text)
 
     if _NOT_ESTABLISHED.search(text):
         return Route("assurance_limits", plan="limits")

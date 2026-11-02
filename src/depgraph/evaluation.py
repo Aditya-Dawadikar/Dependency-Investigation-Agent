@@ -235,6 +235,8 @@ def run_agent_scenario(
     elif scenario["fixture"] == "FX-INJECT":
         wrapped = _FaultyTools(tools, details=source["injected_details"])
 
+    if mode != "live":
+        settings = replace(settings, intent_router="rules")
     llm = None
     if mode == "scripted":
         llm = ScriptedModel(_scripted_outputs(scenario))

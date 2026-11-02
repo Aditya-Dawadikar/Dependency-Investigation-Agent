@@ -14,6 +14,7 @@ from langgraph.graph import END, StateGraph
 from depgraph.agent.cards import build_cards
 from depgraph.agent.context import build_compose_context, build_converse_context, build_repair_context
 from depgraph.agent.events import RunLog, invoke_logged, usage_of
+from depgraph.agent.intent import route_with_llm
 from depgraph.agent.llm import parse_draft
 from depgraph.agent.models import AgentState, ExplanationDraft, Issue, Route
 from depgraph.agent.planner import plan_with_llm
@@ -157,13 +158,22 @@ class Agent:
         }
 
     def _route(self, state: AgentState) -> dict[str, Any]:
-        route = route_question(state["question"], state.get("overrides"))
+        """Route with the model when one is set and INTENT_ROUTER is llm, otherwise with rules.
+
+        CLI overrides always use rules, because they skip text parsing.
+        """
+        warnings = list(state["warnings"])
+        if self._llm is not None and self._settings.intent_router == "llm" and not state.get("overrides"):
+            route, source, notes = route_with_llm(self._llm, state["question"], state["log"])
+            warnings += notes
+        else:
+            route, source = route_question(state["question"], state.get("overrides")), "rule"
         state["log"].add(
-            "decision", "route", decision="route", intent=route.intent, plan=route.plan, packages=route.packages,
-            version=route.version, overrides=route.overrides, advisory=route.advisory, gap=route.gap,
-            reply=route.reply,
+            "decision", "route", decision="route", source=source, intent=route.intent, plan=route.plan,
+            packages=route.packages, version=route.version, overrides=route.overrides, advisory=route.advisory,
+            gap=route.gap, reply=route.reply,
         )
-        return {"route": route, "route_source": "rule"}
+        return {"route": route, "route_source": source, "warnings": warnings}
 
     def _after_route(self, state: AgentState) -> str:
         route = state["route"]
