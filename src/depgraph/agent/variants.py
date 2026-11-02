@@ -83,7 +83,11 @@ def link_entities(question: str) -> dict[str, list[str]]:
     Package names are candidates only: a name that is not installed returns no rows.
     """
     paths = list(dict.fromkeys(_install_paths(question)))
-    advisories = list(dict.fromkeys(match.upper() for match in _ADVISORY.findall(question)))
+    # Keep IDs as written: GHSA IDs are stored with a lowercase body, so upper-casing one
+    # makes get_advisory fail. Repeats that differ only in case are dropped.
+    advisories: dict[str, str] = {}
+    for match in _ADVISORY.findall(question):
+        advisories.setdefault(match.lower(), match)
     text = _ADVISORY.sub(" ", _INSTALL_PATH.sub(" ", question))
     names = [
         token.lower().rstrip(".-")
@@ -91,7 +95,7 @@ def link_entities(question: str) -> dict[str, list[str]]:
         if token.lower().rstrip(".-") not in _STOP_WORDS and not _VERSION.fullmatch(token)
     ]
     names += [path.removeprefix("node_modules/").split("/node_modules/")[-1] for path in paths]
-    return {"names": list(dict.fromkeys(names)), "paths": paths, "advisories": advisories}
+    return {"names": list(dict.fromkeys(names)), "paths": paths, "advisories": list(advisories.values())}
 
 
 def graph_rag_retrieve(runner: ToolRunner, question: str, log: RunLog) -> None:

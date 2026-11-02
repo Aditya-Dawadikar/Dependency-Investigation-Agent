@@ -22,7 +22,7 @@ _INTENT_LIMITS = {
     "explain_advisory": ("Vulnerable function use", "Input reachability", "Advisory completeness"),
     "free_form": ("Vulnerable function use", "Input reachability", "Other vulnerabilities"),
 }
-_GAPS = {
+GAPS = {
     "source": "Source code analysis is needed to answer this. The graph holds no source code, so I make no claim about calls.",
     "reachability": "Data-flow information is missing, so the records cannot show whether input reaches this package.",
     "image": "An image or SBOM is needed to confirm deployed contents. The lockfile only gives a dev-only or production classification.",
@@ -278,7 +278,7 @@ def render_limits(route: Route, results: Sequence[ToolResult], failures: Sequenc
         "the vulnerable code runs.",
     )
     if route.gap:
-        lines.insert(1, f"- **Missing information:** {_GAPS[route.gap]}")
+        lines.insert(1, f"- **Missing information:** {GAPS[route.gap]}")
     coverage = next((result for result in results if result.tool == "get_coverage_limits"), None)
     if coverage is None and failures:
         lines.insert(1, "- **Incomplete evidence:** Coverage data could not be read, so this evidence is incomplete.")

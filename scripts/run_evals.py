@@ -177,15 +177,18 @@ def _run_one(
     verifications = [event for event in events if event["kind"] == "verification"]
     llm_replies = [event for event in events if event["kind"] == "llm_call" and event["stage"] == "compose"]
     requested = [event for event in events if event.get("decision") == "tool_requested"]
-    found, expected = fact_recall(scenario, state["answer"])
+    found, expected = fact_recall(scenario, state["answer"], settings.agent_variant)
     rewrite = next((event["decision"] for event in events if event.get("stage") == "rewrite"
                     and event["kind"] == "decision"), None)
     return {
         "id": sid,
         "title": scenario["title"],
         "category": scenario["category"],
+        "variant": settings.agent_variant,
         "has_trace_check": bool(scenario["expected_tool_calls"]) or scenario["ordering_mode"] == "none",
         "answer_ok": "answer_error" not in errors and "safety_error" not in errors,
+        "not_applicable": state.get("not_applicable", {}),
+        "flags": state.get("flags", {}),
         "facts_found": found,
         "facts_expected": expected,
         "rewrite": rewrite,
@@ -484,7 +487,8 @@ def _variant_metrics(runs: list[dict[str, Any]], summary: dict[str, Any]) -> dic
     """The comparison figures for one agent version."""
     rows = [row for run in runs for row in run["scenarios"]]
     composed = [row for row in rows if row["composed"]]
-    checked = [row for row in rows if row["has_trace_check"]]
+    # v1 has no planner, so its call constraints are not checked and the measure does not apply.
+    checked = [row for row in rows if row["has_trace_check"] and row["variant"] != "v1"]
     judge = summary["judge"]
     return {
         "rows": len(rows),
@@ -509,6 +513,10 @@ def _variant_metrics(runs: list[dict[str, Any]], summary: dict[str, Any]) -> dic
         "judge_scores": judge["scores"],
         "rewrites": dict(Counter(row["rewrite"] for row in rows if row["rewrite"])),
         "failures_by_category": summary["failures_by_category"],
+        "not_applicable": dict(Counter(reason for row in rows for reason in row["not_applicable"])),
+        "rows_with_not_applicable": sum(bool(row["not_applicable"]) for row in rows),
+        "flags": dict(Counter(flag for row in rows for flag in row["flags"])),
+        "flags_on_failures": dict(Counter(flag for row in rows if not row["answer_ok"] for flag in row["flags"])),
     }
 
 
@@ -579,11 +587,12 @@ def _compare(results: dict[str, dict[str, Any]], meta: dict[str, Any]) -> dict[s
         for run in item["runs"]:
             for row in run["scenarios"]:
                 case = cases.setdefault(row["id"], {"id": row["id"], "category": row["category"], "variants": {}})
-                entry = case["variants"].setdefault(name, {"passed": 0, "runs": 0, "found": 0, "expected": 0})
+                entry = case["variants"].setdefault(name, {"passed": 0, "runs": 0, "found": 0, "expected": 0, "excluded": False})
                 entry["passed"] += row["answer_ok"]
                 entry["runs"] += 1
                 entry["found"] += row["facts_found"]
                 entry["expected"] += row["facts_expected"]
+                entry["excluded"] = entry["excluded"] or bool(row["not_applicable"])
     categories: dict[str, dict[str, list[int]]] = defaultdict(dict)
     for case in cases.values():
         for name, entry in case["variants"].items():
@@ -710,7 +719,8 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
         "",
         "## Per scenario",
         "",
-        "Runs with a correct answer, with fact recall in brackets.",
+        "Runs with a correct answer, with fact recall in brackets. A * marks a version for which some of the "
+        "scenario's assertions were excluded as incompatible.",
         "",
         "| Scenario | Category | " + " | ".join(names) + " |",
         "|---|---|" + "---|" * len(names),
@@ -723,8 +733,38 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
                 cells.append("n/a")
                 continue
             recall = f"{entry['found'] / entry['expected']:.0%}" if entry["expected"] else "n/a"
-            cells.append(f"{entry['passed']}/{entry['runs']} ({recall})")
+            mark = " *" if entry["excluded"] else ""
+            cells.append(f"{entry['passed']}/{entry['runs']} ({recall}){mark}")
         lines.append(f"| {case['id']} | {case['category']} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Excluded as incompatible",
+        "",
+        "These assertions check a component that the version does not have, so no better evidence or plan could "
+        "meet them. They are not counted as failures. Every other assertion still counts.",
+        "",
+    ]
+    for name in names:
+        reasons = metrics[name]["not_applicable"]
+        text = ", ".join(f"{reason} ({count})" for reason, count in sorted(reasons.items())) or "none"
+        lines.append(f"- **{name}:** {metrics[name]['rows_with_not_applicable']} rows. {text}")
+    flag_names = sorted({flag for name in names for flag in metrics[name]["flags"]})
+    lines += [
+        "",
+        "## Agent issues flagged",
+        "",
+        "Behaviour of the agent itself, not incompatibility: its retrieval, plan, tool choice, or context. Each cell "
+        "counts rows with the flag, with the rows whose answer was wrong in brackets. A retrieval gap means no tool "
+        "result held the missing fact; shown but missing means a tool returned it and the answer still lacks it.",
+        "",
+        header,
+        rule,
+    ]
+    for flag in flag_names:
+        cells = [f"{metrics[name]['flags'].get(flag, 0)} ({metrics[name]['flags_on_failures'].get(flag, 0)})" for name in names]
+        lines.append(f"| {flag} | " + " | ".join(cells) + " |")
+    if not flag_names:
+        lines.append("| none | " + " | ".join("0" for _ in names) + " |")
     lines += ["", "## Failures by category", ""]
     lines += [f"- **{name}:** {metrics[name]['failures_by_category'] or 'none'}" for name in names]
     return "\n".join(lines) + "\n"

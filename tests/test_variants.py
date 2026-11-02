@@ -30,7 +30,15 @@ def _rewrite(text, *sub_questions):
 def test_entity_linking_skips_common_words_that_are_package_names():
     entities = link_entities("Which copies of Lodash should we look at, and what is GHSA-35jh-r3h4-6jhm?")
     assert entities["names"] == ["lodash"]
-    assert entities["advisories"] == ["GHSA-35JH-R3H4-6JHM"]
+    assert entities["advisories"] == ["GHSA-35jh-r3h4-6jhm"]
+
+
+def test_v1_reads_a_named_advisory(tools):
+    """Advisory IDs keep their case, so get_advisory finds the advisory."""
+    state = Agent(tools, _variant("v1")).ask("What is GHSA-vfvf-mqq8-rwqc?")
+    calls = [call for call in state["runner"].calls if call["tool"] == "get_advisory"]
+    assert [call["arguments"]["advisory"] for call in calls] == ["GHSA-vfvf-mqq8-rwqc"]
+    assert not state["runner"].failures
 
 
 def test_entity_linking_reads_install_paths_and_backticks():
@@ -126,3 +134,43 @@ def test_v3_plans_from_the_rewrite(tools):
 def test_v2_and_v3_need_a_model(tools):
     for variant in ("v2", "v3"):
         assert Agent(tools, _variant(variant)).ask("What affects prod?")["answer_mode"] == "unsupported"
+
+
+def test_incompatible_assertions_are_excluded_by_version():
+    from depgraph.evaluation import split_incompatible
+
+    errors = {
+        "routing_error": ["intent free_form, expected assurance_limits"],
+        "tool_trace_error": ["get_review_order {} ran 0 times"],
+        "answer_error": ["missing text: Source code analysis is needed", "missing fact: 51"],
+    }
+    kept, skipped = split_incompatible(errors, "v1")
+    assert kept == {"answer_error": ["missing fact: 51"]}
+    assert set(skipped) == {
+        "no intent router", "no planner, so call constraints do not apply", "text written only by the router's gap label",
+    }
+    kept, _ = split_incompatible(errors, "v2")
+    assert kept["tool_trace_error"] == ["get_review_order {} ran 0 times"]
+    assert split_incompatible(errors, "routed") == (errors, {})
+
+
+def test_failures_are_diagnosed_from_what_was_retrieved(tools):
+    from depgraph.evaluation import diagnose
+
+    state = Agent(tools, _variant("v1")).ask("Which copies of marked are affected?")
+    errors = {
+        "answer_error": ["missing fact: node_modules/marked", "missing fact: 9.9.9-never"],
+        "tool_trace_error": ["get_review_order {} ran 0 times", "unexpected call to find_findings"],
+    }
+    flags = diagnose(errors, {**state, "retrieved": state["results"]}, "v1")
+    assert flags["shown_but_missing"] == ["node_modules/marked"]
+    assert flags["retrieval_gap"] == ["9.9.9-never"]
+    assert flags["required_tool_not_called"] and flags["extra_or_over_limit_calls"]
+
+
+def test_router_only_text_is_not_expected_from_ablation_versions():
+    from depgraph.evaluation import fact_recall
+
+    scenario = {"expected_facts": {}, "layer": ["L2"], "required_text": ["Source code analysis is needed", "do not prove"]}
+    assert fact_recall(scenario, "Findings do not prove it.", "v2") == (1, 1)
+    assert fact_recall(scenario, "Findings do not prove it.") == (1, 2)

@@ -523,8 +523,10 @@ The comparison reports:
 |---|---|
 | Answer correct | No answer or safety errors: every expected fact and required text present, and no forbidden claim. This is the main measure. |
 | Fact recall | The share of expected facts and required text found, which gives partial credit |
-| Scenarios passed | Every hard assertion, including tool-trace constraints. Routing is checked only for `routed`. |
-| Tool trace within constraints | The planner's process. Scenarios limit which tools may run, so `v1` fails these by design, and this is not used to rank versions. |
+| Scenarios passed | Every hard assertion that applies to the version, including tool-trace constraints for versions with a planner |
+| Tool trace within constraints | The planner's process. It is n/a for `v1`, which has no planner, and it is not used to rank versions. |
+| Excluded as incompatible | Assertions that check a part the version lacks, so no better evidence or plan could meet them: routing (no router in v1, v2, v3), tool-trace constraints (v1), text only the router writes, and scenarios whose `requires` names a missing part. These are listed, not counted as failures. |
+| Agent issues flagged | The cause behind each counted failure: `retrieval_gap` (no tool result held the fact), `shown_but_missing` (a tool returned it, the answer lacks it), `required_tool_not_called`, `extra_or_over_limit_calls`, `context_trimmed`, `planner_limit`, and `wrong_answer_mode` |
 | Judge measures | Grounded claim rate, expected statements met, and mean scores, for model-written answers |
 | Cost | Tool calls, LLM calls, tokens, and seconds per question. For `v3`, how many rewrites were accepted, unchanged, rejected, or failed |
 | Does each step help? | Paired by scenario and run on answer correctness: wins, losses, a two-sided exact sign test, the mean change in fact recall, and the scenarios fixed or broken in most runs, for v1 to v2 (the planner), v2 to v3 (rewriting), and v1 to v3 |

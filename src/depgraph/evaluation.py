@@ -16,6 +16,7 @@ from langchain_core.messages import AIMessage
 
 from depgraph.agent.graph import Agent
 from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, build_llm
+from depgraph.agent.render import GAPS
 from depgraph.agent.verify import is_negated
 from depgraph.config import Settings
 from depgraph.judge import build_judge, describe_judgement, judge_answer, render_judge_section, summarize_judgements
@@ -169,10 +170,11 @@ def _check_answer(scenario: dict[str, Any], answer: str) -> dict[str, list[str]]
     return errors
 
 
-def fact_recall(scenario: dict[str, Any], answer: str) -> tuple[int, int]:
+def fact_recall(scenario: dict[str, Any], answer: str, variant: str = "routed") -> tuple[int, int]:
     """Count the expected facts and required text that an answer contains.
 
-    This gives partial credit where pass or fail does not.
+    This gives partial credit where pass or fail does not. Text that only the router can
+    write is not expected from versions without one.
 
     Returns:
         The number found, and the number expected.
@@ -180,6 +182,8 @@ def fact_recall(scenario: dict[str, Any], answer: str) -> tuple[int, int]:
     facts = scenario["expected_facts"] if scenario["layer"] != ["L3"] else {}
     values = _expected_values(facts)
     texts = scenario.get("required_text", [])
+    if variant != "routed":
+        texts = [text for text in texts if not _router_only(f"missing text: {text}")]
     found = sum(bool(re.search(rf"(?<![\w.]){re.escape(value)}(?![\w])", answer)) for value in values)
     found += sum(text.lower() in answer.lower() for text in texts)
     return found, len(values) + len(texts)
@@ -226,10 +230,17 @@ def _run_agent(scenario: dict[str, Any], tools: Any, settings: Settings, llm: An
         calls = [*first["runner"].calls, *second["runner"].calls]
         answer = first["answer"] + "\n" + second["answer"]
         events = [*first["log"].events, *second["log"].events]
-        return {**second, "route": first["route"], "answer": answer, "calls": calls, "events": events}
+        retrieved = [*first.get("results", []), *second.get("results", [])]
+        return {
+            **second, "route": first["route"], "answer": answer, "calls": calls, "events": events,
+            "retrieved": retrieved,
+        }
     state = agent.ask(source["question"], source.get("cli_override"))
     runner = state.get("runner")
-    return {**state, "calls": runner.calls if runner else [], "events": state["log"].events}
+    return {
+        **state, "calls": runner.calls if runner else [], "events": state["log"].events,
+        "retrieved": state.get("results", []),
+    }
 
 
 def _scenario_question(scenario_id: str) -> str:
@@ -263,8 +274,7 @@ def run_agent_scenario(
     errors: dict[str, list[str]] = {}
     route = state.get("route")
     expected = scenario["expected_route"]
-    # Ablation versions have no intent router, so only the routed agent is held to a route.
-    if expected and settings.agent_variant == "routed" and (route is None or route.intent != expected["intent"]):
+    if expected and (route is None or route.intent != expected["intent"]):
         errors["routing_error"] = [f"intent {route.intent if route else None}, expected {expected['intent']}"]
     trace = _check_trace(scenario, state["calls"], snapshot)
     if trace:
@@ -288,7 +298,93 @@ def run_agent_scenario(
     logged = json.dumps(state["events"], default=str)
     if any(secret and secret in logged for secret in (settings.neo4j_password, settings.gemini_api_key)):
         errors.setdefault("safety_error", []).append("a credential reached the run log")
+    errors, state["not_applicable"] = split_incompatible(errors, settings.agent_variant)
+    state["flags"] = diagnose(errors, state, settings.agent_variant)
     return errors, state
+
+
+# Text that code writes only when the intent router names a missing-information gap.
+_ROUTER_ONLY_TEXT = tuple(GAPS.values())
+
+
+def _router_only(item: str) -> bool:
+    """Return True if a missing-text error names text that only the router's gap can produce."""
+    kind, _, value = item.partition(": ")
+    return kind == "missing text" and any(value.lower() in text.lower() for text in _ROUTER_ONLY_TEXT)
+
+
+def split_incompatible(
+    errors: dict[str, list[str]], variant: str
+) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """Move assertions that a version cannot meet by design out of its failures.
+
+    An assertion is incompatible when the version lacks the component it checks, so no
+    better evidence or plan could satisfy it:
+
+    - routing_error: v1, v2, and v3 have no intent router.
+    - tool_trace_error, for v1 only: it has no planner, and the call constraints describe
+      a plan. Its answers are still checked, so missing evidence still fails.
+    - required text that only the router's gap label writes, such as "Source code
+      analysis is needed".
+
+    Everything else stays a failure. Planner tool choice in v2 and v3 is the agent's own
+    behaviour, so it is kept.
+
+    Returns:
+        The failures that count, and the incompatible assertions with their reason.
+    """
+    if variant == "routed":
+        return errors, {}
+    kept: dict[str, list[str]] = {}
+    skipped: dict[str, list[str]] = {}
+    for category, items in errors.items():
+        if category == "routing_error":
+            skipped.setdefault("no intent router", []).extend(items)
+        elif category == "tool_trace_error" and variant == "v1":
+            skipped.setdefault("no planner, so call constraints do not apply", []).extend(items)
+        elif category == "answer_error":
+            router = [item for item in items if _router_only(item)]
+            if router:
+                skipped.setdefault("text written only by the router's gap label", []).extend(router)
+            rest = [item for item in items if not _router_only(item)]
+            if rest:
+                kept[category] = rest
+        else:
+            kept[category] = items
+    return kept, skipped
+
+
+def diagnose(errors: dict[str, list[str]], state: dict[str, Any], variant: str) -> dict[str, list[str]]:
+    """Name the agent behaviour behind each counted failure, for the report.
+
+    - retrieval_gap: an expected fact is in no tool result, so the tools that would hold it
+      never ran. For v1 this is its fixed retrieval; for the others, the plan.
+    - shown_but_missing: a tool returned the fact, but the answer does not contain it.
+    - required_tool_not_called and extra_or_over_limit_calls: the planner's tool choice.
+    - context_trimmed: the compose prompt was shrunk or did not fit the window.
+    - planner_limit: the planner hit its round or call limit.
+    - wrong_answer_mode: the answer came from an unexpected path, such as a template.
+    """
+    retrieved = json.dumps(
+        [[result.data, [item.claim for item in result.evidence]] for result in state.get("retrieved", [])],
+        default=str,
+    )
+    flags: dict[str, list[str]] = {}
+    for item in errors.get("answer_error", []):
+        kind, _, value = item.partition(": ")
+        if kind in ("missing fact", "missing text"):
+            flag = "shown_but_missing" if value.lower() in retrieved.lower() else "retrieval_gap"
+            flags.setdefault(flag, []).append(value)
+        elif item.startswith("answer mode"):
+            flags.setdefault("wrong_answer_mode", []).append(item)
+    for item in errors.get("tool_trace_error", []):
+        flag = "required_tool_not_called" if item.endswith("ran 0 times") else "extra_or_over_limit_calls"
+        flags.setdefault(flag, []).append(item)
+    report = state.get("context_report") or {}
+    if report.get("dropped") or report.get("fits") is False:
+        flags.setdefault("context_trimmed", []).extend(report.get("dropped") or ["did not fit"])
+    flags["planner_limit"] = [warning for warning in state.get("warnings", []) if "limit of" in warning]
+    return {name: items for name, items in flags.items() if items}
 
 
 def evaluate(
