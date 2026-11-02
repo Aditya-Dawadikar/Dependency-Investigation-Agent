@@ -46,9 +46,313 @@ Gemini prompts, including package names and advisory text, are sent to Google. T
 
 Ollama must be running to act as the fallback, and `OLLAMA_MODEL` must be set. Leave `OLLAMA_MODEL` empty for no fallback.
 
+## Agent architecture
+
+The agent answers questions about the dependency graph. Rules and code produce every fact. The model classifies the question, chooses tools only for open-ended questions, and writes only the explanation, which code checks before it is shown. The full design is in [generation architecture](docs/04-generation-architecture.md) and [context and memory](docs/08-context-and-memory.md).
+
+This section covers the parts of the agent. [Data paths](#data-paths) covers the routes a question can take through them.
+
+```mermaid
+flowchart LR
+    subgraph Input
+        CHAT[depgraph chat]
+        ASK[depgraph ask]
+        EVAL[Evaluation harness]
+    end
+    subgraph Middleware
+        SESSION[Session layer<br/>chat.py, memory.py]
+        AGENT[Orchestrator<br/>graph.py Agent]
+        STAGES[Stage modules<br/>routing, planning,<br/>execution, answer building]
+        SHARED[Shared services<br/>model client, event log]
+        SESSION --> AGENT --> STAGES --> SHARED
+    end
+    subgraph Backend
+        TOOLS[InvestigationTools<br/>tools/investigation.py]
+        REPO[GraphRepository<br/>graph/repository.py]
+        SVC[GraphService<br/>graph/service.py]
+        NEO[(Neo4j)]
+        OSV[OSV range matcher<br/>matching/osv.py]
+        GEMINI[Gemini]
+        OLLAMA[Ollama]
+        TOOLS --> REPO --> SVC --> NEO
+        TOOLS -->|simulate_override| OSV
+    end
+    subgraph Output
+        ANSWER[Markdown answer]
+        TRACE[runs/trace.jsonl]
+        REPORT[Evaluation reports]
+    end
+    CHAT --> SESSION
+    ASK --> AGENT
+    EVAL --> AGENT
+    STAGES -->|tool runner| TOOLS
+    SHARED -->|model client| GEMINI
+    SHARED -.->|on error| OLLAMA
+    AGENT --> ANSWER
+    AGENT --> TRACE
+    SHARED -->|event log| REPORT
+```
+
+### Input
+
+| Entry point | What it sends to the agent |
+|---|---|
+| `depgraph chat` | Each typed line, after the chat session turns it into a question that stands alone. `q1`, `q2`, and `q3` expand to the brief's questions. |
+| `depgraph ask "<question>"` | One question. `--override PATH=VERSION` supplies a what-if change directly, and `--trace` prints the steps. |
+| `depgraph eval` and `scripts/run_evals.py` | Each golden scenario's question, with a scripted or live model depending on the mode |
+
+The agent itself is stateless. Every call to `Agent.ask(question, overrides, followup)` starts from an empty state and reads the graph again.
+
+### Middleware
+
+The middleware has four layers. The session layer exists only in chat. The orchestrator is the LangGraph `Agent`, and each of its nodes calls a stage module. The stage modules share the model client, the event log, and common types. Arrows show which module calls which, and edge labels name the graph node or function that makes the call.
+
+```mermaid
+flowchart TB
+    subgraph SESSION[Session layer - chat only]
+        CHAT[Chat shell<br/>chat.py]
+        MEM[Session memory<br/>memory.py]
+        CHAT --> MEM
+    end
+
+    subgraph ORCH[Orchestrator]
+        AGENT[Agent<br/>graph.py<br/>LangGraph StateGraph over AgentState]
+    end
+
+    subgraph STAGES[Stage modules - called by the Agent's nodes]
+        direction LR
+        subgraph ROUTING[Routing]
+            INTENT[Intent router<br/>intent.py]
+            RULES[Guards and keyword rules<br/>router.py]
+            INTENT --> RULES
+        end
+        subgraph PLANNING[Planning]
+            PLANS[Fixed plans<br/>plans.py]
+            PLANNER[Tool planner<br/>planner.py]
+        end
+        subgraph EXEC[Execution]
+            RUNNER[Tool runner<br/>results.py<br/>snapshot pinning, dedupe, result store]
+        end
+        subgraph ANSWER[Answer building]
+            CARDS[Evidence cards<br/>cards.py]
+            RENDER[Facts, limits, templates<br/>render.py]
+            CTX[Prompt builder<br/>context.py]
+            VERIFY[Verifier<br/>verify.py]
+        end
+    end
+
+    subgraph SHARED[Shared services]
+        direction LR
+        CLIENT[Model client<br/>llm.py FallbackModel]
+        EVENTS[Event log<br/>events.py RunLog, invoke_logged]
+        MODELS[Shared types<br/>models.py Route, Card, ExplanationDraft]
+        CONFIG[Settings<br/>config.py]
+    end
+
+    MEM -->|rewrite checks| RULES
+    CHAT -->|ask, converse| AGENT
+    AGENT -->|route| INTENT
+    AGENT -->|fixed_plan| PLANS
+    AGENT -->|llm_plan| PLANNER
+    AGENT -->|creates per run| RUNNER
+    AGENT -->|render_facts, finalize| CARDS
+    AGENT -->|render_facts, finalize, template_explain| RENDER
+    AGENT -->|compose, repair| CTX
+    AGENT -->|verify| VERIFY
+    PLANS -->|call| RUNNER
+    PLANNER -->|call, expand| RUNNER
+    PLANNER -->|plan prompt, digests| CTX
+
+    INTENT -->|classify| EVENTS
+    PLANNER -->|tool choice| EVENTS
+    AGENT -->|compose, repair, converse| EVENTS
+    EVENTS -->|invoke| CLIENT
+    RUNNER -->|tool calls| EVENTS
+    AGENT -.->|limits| CONFIG
+```
+
+Every model call goes through `invoke_logged` in `events.py`, which records the prompt, the reply, tokens, and time before handing the call to the model client. Stage modules never call Neo4j directly. Fixed plans and the tool planner go through the tool runner, which pins the snapshot, reuses identical calls, and keeps each full result under a handle that the planner can `expand`.
+
+| Layer | Component | Module | Model | Role |
+|---|---|---|---|---|
+| Session | Chat shell | `agent/chat.py` | Small talk only | Reads lines, handles `/` commands, and calls `Agent.ask` or `Agent.converse` |
+| Session | Session memory | `agent/memory.py` | No | Resolves "it", "what about marked?", and answers to clarifying questions into full questions. It keeps questions and subjects, never answers. |
+| Orchestrator | Agent | `agent/graph.py` | No | A LangGraph `StateGraph` over `AgentState`. Its nodes call the stage modules and choose the next node from the result. |
+| Routing | Intent router | `agent/intent.py` | Yes | The model returns one of eight intents and the entities it read in the question. Code keeps only entities written in the question. |
+| Routing | Guards and keyword rules | `agent/router.py` | No | Refuse credential questions, Cypher, and write requests before any model call. The keyword rules give the detailed plan, and route when the model is unavailable. |
+| Planning | Fixed plans | `agent/plans.py` | No | A set tool sequence for each known intent. Asks a clarifying question when a target is ambiguous. |
+| Planning | Tool planner | `agent/planner.py` | Yes | For free-form questions, the model calls tools from an allowlist of 13. Pydantic validates arguments, and limits apply: 4 rounds and 12 calls by default. |
+| Execution | Tool runner | `agent/results.py` | No | Created once per run. Injects the snapshot, reuses identical calls, records failures, and stores results under handles. |
+| Answer building | Evidence cards | `agent/cards.py` | No | Groups evidence into labelled cards such as `E1` that the model cites |
+| Answer building | Facts, limits, templates | `agent/render.py` | No | Renders the findings tables, the limits section, the evidence list, and the template explanation |
+| Answer building | Prompt builder | `agent/context.py` | No | Builds the planner, compose, repair, and small talk prompts within the context budget, and wraps advisory text as untrusted |
+| Answer building | Verifier | `agent/verify.py` | No | Checks citations, grounding of entities, numbers, packages, and weaknesses, scope wording, omitted copies, and banned claims such as "is safe" |
+| Shared | Model client | `agent/llm.py` | Yes | `FallbackModel` tries Gemini, then Ollama, on each call, and parses JSON output. See [Models](#models). |
+| Shared | Event log | `agent/events.py` | No | `RunLog` records every node, decision, prompt, reply, and tool call for one run |
+| Shared | Shared types | `agent/models.py` | No | `Route`, `Card`, `ExplanationDraft`, `Issue`, and `AgentState` |
+| Shared | Settings | `config.py` | No | Model choice, router choice, and the planning and repair limits |
+
+#### Agent graph
+
+`Agent._build()` compiles this LangGraph `StateGraph`. Each node is a method on `Agent`, wrapped by `_timed` so the event log records when it ran and for how long. A labelled edge is taken only when its condition holds, and an unlabelled edge always runs. Nodes marked *model* call the model client when one is configured.
+
+```mermaid
+stateDiagram-v2
+    direction TB
+    [*] --> load_context
+    load_context --> route: snapshot found
+    load_context --> finalize: no snapshot, answer set
+
+    route --> unsupported: refusal, clarify reply,<br/>or out_of_scope
+    route --> fixed_plan: route has a plan
+    route --> llm_plan: free_form, model set
+    route --> unsupported: free_form, no model
+
+    fixed_plan --> unsupported: plan asks a question
+    fixed_plan --> render_facts: tools ran
+
+    llm_plan --> render_facts
+
+    render_facts --> compose: model set, results and cards
+    render_facts --> template_explain: otherwise
+
+    compose --> verify: draft returned
+    compose --> template_explain: model failed or<br/>context too large
+
+    verify --> finalize: no issues
+    verify --> repair: issues, attempts under<br/>MAX_REPAIR_ATTEMPTS
+    verify --> template_explain: issues, limit reached
+
+    repair --> verify
+    template_explain --> finalize
+    unsupported --> finalize
+    finalize --> [*]
+
+    route: route (model)
+    llm_plan: llm_plan (model)
+    compose: compose (model)
+    repair: repair (model)
+```
+
+| Node | Calls | Writes to state |
+|---|---|---|
+| `load_context` | `InvestigationTools.list_snapshots` | `snapshot_id` and a new tool runner, or an `error` answer |
+| `route` | `intent.route_with_llm`, or `router.route_question` with no model or `INTENT_ROUTER=rules` | `route`, `route_source` |
+| `fixed_plan` | `plans.run_plan` | Tool results, or a clarifying reply on the route |
+| `llm_plan` | `planner.plan_with_llm` | Tool results, planner warnings |
+| `unsupported` | None | The refusal or clarifying answer, mode `unsupported` or `clarify` |
+| `render_facts` | `cards.build_cards`, `render.render_facts` | `cards`, `facts_markdown`, warnings |
+| `compose` | `context.build_compose_context`, then the model | `draft`, or no draft if the model failed |
+| `verify` | `verify.verify_draft` | `issues` |
+| `repair` | `context.build_repair_context`, then the model | A new `draft`, `repair_attempts` |
+| `template_explain` | `render.template_explanation` | `explanation`, mode `template` or `error` |
+| `finalize` | `render.render_limits`, `render.render_evidence`, `render.render_answer` | `answer`, mode `llm_verified` if a draft survived |
+
+### Backend
+
+| Service | Used for | Access |
+|---|---|---|
+| `InvestigationTools` | The read-only tools, in `tools/investigation.py`. Each returns a `ToolResult` with data, evidence, and warnings. | Through the tool runner, except `list_snapshots`, which `load_context` calls to pick the snapshot |
+| `GraphRepository` and `GraphService` | Fixed, parameterised Cypher, in `graph/repository.py` and `graph/service.py` | Read transactions. No tool accepts a query. |
+| Neo4j | The dependency graph: packages, installed copies, edges, advisories, and findings | Read only from the agent. Ingest and delete are CLI commands. |
+| OSV range matcher | Re-checks affected ranges for `simulate_override`, in `matching/osv.py` | In process, no I/O |
+| Gemini | Routing, tool planning, explanations, repair, and small talk | Through the model client. Prompts include package names and advisory text. |
+| Ollama, `qwen3:8b` | The same calls, when a Gemini call raises an error | Local, at `OLLAMA_URL` |
+
+### Output
+
+Every answer is Markdown in a fixed order. The model can change only the explanation:
+
+1. Question, snapshot, and explanation source: `LLM, verified` or `Rule-based template`
+2. **Findings:** tables and paths rendered by code
+3. **Explanation:** verified model text, or the template
+4. **What this does not establish:** limits rendered by code
+5. **Evidence:** each label and the record it points to
+6. **Warnings:** truncation, fallbacks, and tool warnings
+
+Each answer also has an answer mode:
+
+| Mode | Meaning |
+|---|---|
+| `llm_verified` | The model's explanation passed the verifier |
+| `template` | The model failed, its draft was rejected, or no model is set |
+| `clarify` | The agent needs a choice, such as which installed copy is meant |
+| `unsupported` | Refused, out of scope, or a free-form question with no model |
+| `error` | No data, such as an empty graph |
+
+Alongside the answer, `depgraph ask` and `depgraph chat` append one record per question to `runs/trace.jsonl`. Evaluations write the full event log for each scenario, as described in [evaluations with a live model](#evaluations-with-a-live-model).
+
+The [LLM judge](#llm-judge) in `src/depgraph/judge.py` is not part of the agent. It scores answers only during live evaluations, after they are final.
+
+## Data paths
+
+Every question takes one of the paths below. The route and the checks along the way decide which.
+
+```mermaid
+flowchart TD
+    Q[Question] --> CS{Chat session}
+    CS -->|small talk| P7[7. Small talk reply]
+    CS -->|unclear reference| P10[10. Session asks]
+    CS -->|"why? or explain"| P8[8. Follow-up]
+    CS -->|rewritten or plain question| SNAP{Snapshot loaded?}
+    SNAP -->|no| P11[11. No data]
+    SNAP -->|yes| OV{"--override given?"}
+    OV -->|yes, path 6| PLAN
+    OV -->|no| GUARD{Safety guards}
+    GUARD -->|refused| P5[5. Refusal]
+    GUARD --> ROUTE{Model picks intent}
+    ROUTE -->|out_of_scope| P5
+    ROUTE -->|known intent| PLAN{Fixed plan}
+    ROUTE -->|free_form| FREE[2. Model chooses tools]
+    PLAN -->|ambiguous target| P4[4. Clarifying question]
+    PLAN --> FACTS[Facts rendered]
+    FREE --> FACTS
+    P8 --> SNAP
+    FACTS --> DRAFT{Model draft verified?}
+    DRAFT -->|yes, maybe after repair| P1[1. Verified answer]
+    DRAFT -->|no, or model down| P3[3. Template answer]
+```
+
+The chat session exists only in `depgraph chat`, so paths 7 to 10 apply there. The other entry points start at the snapshot check.
+
+| # | Path | When | What happens | Model calls | Mode |
+|---|---|---|---|---|---|
+| 1 | Verified answer | A known intent, such as "Which copies are affected?" | Router, fixed plan, facts, model draft, and the verifier passes | Route, compose, and a repair if needed | `llm_verified` |
+| 2 | Free-form investigation | The router returns `free_form`, such as "Which version does grunt-env use?" | The model calls read-only tools for up to 4 rounds, then continues as path 1 | Route, 1 to 4 planning rounds, compose | `llm_verified` or `template` |
+| 3 | Template answer | The draft fails the verifier after repair, the model is down, or the evidence does not fit the context | `template_explain` replaces the whole explanation. The tables are unchanged. | As far as it got | `template` |
+| 4 | Clarifying question | Several copies match, or a version or package is missing | The agent asks and runs no simulation. In chat, the next reply is turned into the full question. | Route | `clarify` |
+| 5 | Refusal | Credentials, Cypher, a write request, or an unrelated question | A fixed reply. Guards refuse before any model call, and the router refuses out-of-scope questions. | None from the guards, route for out of scope | `unsupported` |
+| 6 | CLI override | `depgraph ask q2 --override node_modules/lodash=4.17.21` | Skips the guards' text checks and the router, runs the simulation plan, then continues as path 1 | Compose | `llm_verified` or `template` |
+| 7 | Small talk | "hello", "thanks" | The model replies with no tools. A reply that states a version, count, path, advisory, or safety claim is replaced by a fixed reply. | 1 | None |
+| 8 | Follow-up | "why?" or "explain that simply" after an answer | Reruns the last question with the follow-up added, so facts are read again and the reply is verified. Shows only the new sentences, or says the last answer stands. | As path 1 | As path 1 |
+| 9 | Rewritten question | "What about marked?" or "trace it" | The session rewrites the line into a full question, shows the rewrite, then runs path 1 | As path 1 | As path 1 |
+| 10 | Session asks | A reference the session cannot resolve, such as "it" with two possible subjects | The session asks which is meant. The agent does not run. | None | None |
+| 11 | No data | Nothing has been ingested | Stops with the ingest command to run | None | `error` |
+
+### Intent routing
+
+The router decides between paths 1, 2, 4, and 5. With a model configured and `INTENT_ROUTER=llm`, the default, it works in four steps:
+
+1. **Guards.** The safety guards run first. A refused question never reaches the model, so a prompt injection cannot talk its way past a refusal.
+2. **Classify.** The model returns JSON with an intent and the entities it copied from the question. The prompt contains only the question, with no graph data or earlier answers.
+3. **Ground.** Code drops any entity that is not written in the question, or has the wrong form. A version the model guessed is removed, so the agent asks for it instead of simulating it.
+4. **Plan.** Code builds the route from the intent and the grounded entities. When the keyword rules in `router.py` reach the same intent, their route is used, because it carries the finer plan choice, such as `exposure` or `impact`. A missing entity becomes a clarifying question.
+
+If the model call fails or returns invalid JSON, the keyword rules route the question, and the answer carries a warning. They also route every question when `INTENT_ROUTER=rules` or no model is set, and in the `tool`, `rules`, and `scripted` evaluation modes, so those stay deterministic. Each routing decision is logged with the model's intent, the rule intent, whether they agreed, and any dropped entities.
+
+Some phrasings that only the model routes, from one run on `gemini-3.5-flash`:
+
+| Question | Keyword rules | Model router |
+|---|---|---|
+| "Where does marked come from?" | `free_form` | `trace_instance` |
+| "Imagine the top-level lodash were bumped to 4.17.21" | `free_form` | `hypothetical_override` |
+| "Should I worry about underscore in the live app?" | `free_form` | `production_impact` |
+| "Can attackers actually hit the lodash bug?" | `free_form` | `assurance_limits` |
+
+
 ## Interactive chat
 
-Neo4j must be running. Each question that needs the model uses your Gemini quota.
+Neo4j must be running. Each question uses your Gemini quota, because routing calls the model unless a rule guard refuses the question first.
 
 ```sh
 uv run depgraph chat
@@ -105,7 +409,7 @@ The scenarios' `modes` tags decide what `depgraph eval` runs:
 | Both no-model and live modes | 6 |
 | Live only | 6 |
 
-The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 29 is higher than the 12 tagged `live`. Of the 29, 23 call the model and rules answer the other 6, such as refusals. It skips the other 11 on purpose:
+The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 29 is higher than the 12 tagged `live`. Before model routing was added, 23 of the 29 called the model and rules answered the other 6, such as refusals. Now every scenario that passes the rule guards also makes a routing call. It skips the other 11 on purpose:
 
 | Scenarios | Why the benchmark skips them |
 |---|---|
@@ -191,6 +495,7 @@ The judge adds one model call per model-written answer. Template answers are not
 Each scenario's progress line shows its result, such as `judge: 5/6 grounded`. The report has an **LLM judge** section with the grounded claim rate, flagged sentences, expected statements met, answers that contradict the expected answer, answers that overclaim, and mean relevance, clarity, and concision scores. Full verdicts are in `run-N/judge/`, or under `judge` on each result in the file `depgraph eval` writes.
 
 The judge's opinion does not affect pass or fail, and the agent's token and timing figures exclude it. It has no fallback, so one model scores a whole run, and an answer it cannot judge is listed as not judged. Treat flagged sentences as items for human review.
+
 
 ## Reading the results
 
