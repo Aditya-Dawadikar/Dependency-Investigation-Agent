@@ -18,6 +18,7 @@ This folder describes the knowledge graph and the agent that investigates it.
 | [Agent capabilities](06-agent-capabilities.md) | Questions the agent can answer and the query behind each one |
 | [Golden dataset guidelines](07-golden-dataset-guidelines.md) | Scenario schema, catalog, reference facts, metrics, and gates for evaluation |
 | [Context and memory](08-context-and-memory.md) | LLM context, token budget, result expansion, session memory, and turn selection |
+| [Override simulation](09-override-simulation.md) | How `simulate_override` computes a what-if step by step, its result, worked examples, edge cases, and how the agent reaches it |
 
 ## System summary
 

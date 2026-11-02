@@ -353,76 +353,11 @@ owasp-nodejs-goat@1.3.0
 
 ## Override simulation
 
-`simulate_override` answers a "what if" without writing to Neo4j.
+`simulate_override` answers a "what if" without writing to Neo4j. It reads the current findings and path counts, re-matches only the changed copies against their package's advisory ranges with the same matcher that ingestion uses, diffs the findings, recounts copies and paths, and checks the new version against every declared range on the copy's incoming edges. Edges and nested copies never change.
 
-```mermaid
-sequenceDiagram
-    participant A as Caller
-    participant O as simulate_override
-    participant R as Repository
-    participant M as Matcher
+For the brief's override, top-level Lodash 4.17.11 to 4.17.21, findings go from 12 to 9, affected copies from 7 to 6, and paths to affected copies from 51 to 17. One parent range conflicts: `cypress` declares exactly `4.17.11`.
 
-    A->>O: snapshot and overrides
-    O->>R: Read fingerprint
-    O->>R: Read instances and advisory ranges
-    O->>R: Read parent edges for overridden copies
-    O->>O: Build version overlay in memory
-    O->>M: Evaluate base versions
-    O->>M: Evaluate overlaid versions
-    O->>O: Diff findings
-    O->>O: Check parent ranges
-    O->>R: Read affected paths
-    O->>R: Read fingerprint again
-    O-->>A: Change report
-```
-
-Algorithm:
-
-1. Check that each override key is an existing `install_path`.
-2. Check that each new version parses.
-3. Build `effective_version(path) = overlay.get(path, stored_version)`.
-4. Run the same matcher on base and overlaid versions.
-5. Group findings as `removed`, `added`, and `unchanged`.
-6. Check each incoming edge's declared range against the new version.
-7. Attach paths to each changed copy. Edges are never altered.
-8. Confirm the fingerprint did not change.
-
-Reuse of the same matcher is deliberate, since a separate override path could disagree with it.
-
-### Expected result for the brief's override
-
-Override: `packages["node_modules/lodash"]` to `4.17.21`
-
-| Result | Value |
-|---|---|
-| Findings removed | 3: all three Lodash advisories on the top-level copy |
-| Findings added | 0 |
-| Findings unchanged | 9 |
-| Affected copies | 7 to 6 |
-| Paths to affected copies | 51 to 17 |
-| Copies still affected | Lodash 4.17.20, 4.13.1, 2.4.2; Underscore 1.9.1, 1.8.3; Marked 0.3.5 |
-| Dependency edges changed | 0 |
-| Base graph fingerprint | Unchanged |
-| Parent range conflicts | 1 of 10 |
-
-Parent range check, measured with npm `semver`:
-
-| Parent | Declared | 4.17.21 satisfies it? |
-|---|---|---|
-| `async` | `^4.17.10` | Yes |
-| **`cypress`** | **`4.17.11`** | **No** |
-| `globule` | `~4.17.10` | Yes |
-| `grunt-contrib-watch` | `^4.17.10` | Yes |
-| `grunt-if/node_modules/jshint` | `~4.17.10` | Yes |
-| `grunt-jsbeautifier` | `>=2.4.1` | Yes |
-| `grunt-legacy-log` | `~4.17.5` | Yes |
-| `grunt-legacy-log-utils` | `~4.17.10` | Yes |
-| `grunt-legacy-util` | `~4.17.10` | Yes |
-| `grunt-retire/node_modules/form-data/node_modules/async` | `^4.17.10` | Yes |
-
-The conflict is a warning. The brief defines a hypothetical inventory change, so the simulation still completes. A real package manager might install another copy for `cypress` rather than changing it, which the simulation does not model.
-
-The report also states two limits. Replacing a version keeps the stored edges, even if the new version declared different dependencies. It also says nothing about advisories outside the graph.
+The full execution, result fields, worked examples, edge cases, and how the agent reaches the tool are in [Override simulation](09-override-simulation.md).
 
 ## Answering the brief's questions
 

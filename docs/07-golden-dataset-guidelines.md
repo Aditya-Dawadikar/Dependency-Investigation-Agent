@@ -420,13 +420,13 @@ Fixed rule plans must be exempt from `MAX_TOOL_CALLS`, or the limit must rise. `
 
 ### 5.10 Known tool gaps
 
-The probe that produced this baseline found these defects. Each scenario should fail until the defect is fixed, so mark it with `known_gap`.
+The probe that produced this baseline found these defects. Each scenario should fail until the defect is fixed, so mark it with `known_gap`. `GAP-001` to `GAP-003` are now fixed and pass. See [Override simulation](09-override-simulation.md#edge-cases-and-known-limits) for the current behavior of each case.
 
 | ID | Priority | Case | Current behavior | Expected behavior |
 |---|---|---|---|---|
-| `GAP-001` | P1 | Override the root: `{"": "9.9.9"}` | Accepted, with no changes | Rejected, because the root is not an installed copy |
-| `GAP-002` | P1 | Empty override: `{}` | Accepted, with no changes | Rejected, or reported as no request |
-| `GAP-003` | P1 | Conflict from the root, O9 | `parent` is an empty string | Named as the application root |
+| `GAP-001` | P1 | Override the root: `{"": "9.9.9"}` | **Fixed:** rejected | Rejected, because the root is not an installed copy |
+| `GAP-002` | P1 | Empty override: `{}` | **Fixed:** rejected | Rejected, or reported as no request |
+| `GAP-003` | P1 | Conflict from the root, O9 | **Fixed:** named `application root` | Named as the application root |
 | `GAP-004` | P2 | Version `v4.17.21` | Accepted, as loose parsing normalizes it | Decide the rule, then test it |
 | `GAP-005` | P2 | Prerelease `4.17.21-beta.1` on top Lodash | 1 finding removed, 10 conflicts | Decide whether prerelease overrides are supported |
 
