@@ -23,6 +23,9 @@ class Settings:
 
     intent_router is "llm" or "rules". It defaults to "rules" here so that code building
     Settings directly, such as tests, makes no routing calls. load_settings defaults to "llm".
+
+    agent_variant selects the agent version: "routed" (the default), or the ablation versions
+    "v1", "v2", and "v3". See depgraph/agent/variants.py.
     """
     neo4j_uri: str
     neo4j_user: str
@@ -39,6 +42,7 @@ class Settings:
     default_snapshot: str | None = None
     ollama_model: str = ""
     intent_router: str = "rules"
+    agent_variant: str = "routed"
     gemini_api_key: str = field(default="", repr=False)
 
 
@@ -54,6 +58,8 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         raise SystemExit("NEO4J_PASSWORD is not set. Copy .env.example to .env and set it.")
     if values.get("INTENT_ROUTER", "llm") not in {"llm", "rules"}:
         raise SystemExit("INTENT_ROUTER must be llm or rules.")
+    if values.get("AGENT_VARIANT", "routed") not in {"routed", "v1", "v2", "v3"}:
+        raise SystemExit("AGENT_VARIANT must be routed, v1, v2, or v3.")
     return Settings(
         neo4j_uri=values.get("NEO4J_URI", "bolt://127.0.0.1:7687"),
         neo4j_user=values.get("NEO4J_USER", "neo4j"),
@@ -70,5 +76,6 @@ def load_settings(env_file: Path = Path(".env")) -> Settings:
         default_snapshot=values.get("DEFAULT_SNAPSHOT") or None,
         ollama_model=values.get("OLLAMA_MODEL", ""),
         intent_router=values.get("INTENT_ROUTER", "llm"),
+        agent_variant=values.get("AGENT_VARIANT", "routed"),
         gemini_api_key=values.get("GEMINI_API_KEY", ""),
     )

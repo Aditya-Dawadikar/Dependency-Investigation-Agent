@@ -85,6 +85,7 @@ class AgentState(TypedDict, total=False):
     log: Any
 
     route: Route
+    plan_question: str
     results: list[ToolResult]
     failures: list[str]
     route_source: Literal["rule", "llm"]

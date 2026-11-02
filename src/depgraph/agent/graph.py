@@ -27,7 +27,8 @@ from depgraph.agent.render import (
     template_explanation,
 )
 from depgraph.agent.results import ToolRunner
-from depgraph.agent.router import SUPPORTED, route_question
+from depgraph.agent.router import SUPPORTED, guard_question, route_question
+from depgraph.agent.variants import graph_rag_retrieve, rewrite_query
 from depgraph.agent.verify import banned_claims, verify_draft
 from depgraph.config import Settings
 from depgraph.tools.investigation import InvestigationTools
@@ -113,6 +114,8 @@ class Agent:
             "route": self._route,
             "fixed_plan": self._fixed_plan,
             "llm_plan": self._llm_plan,
+            "retrieve": self._retrieve,
+            "rewrite": self._rewrite,
             "unsupported": self._unsupported,
             "render_facts": self._render_facts,
             "compose": self._compose,
@@ -132,6 +135,8 @@ class Agent:
             "fixed_plan", lambda state: "unsupported" if state["route"].reply else "render_facts"
         )
         graph.add_edge("llm_plan", "render_facts")
+        graph.add_edge("retrieve", "render_facts")
+        graph.add_edge("rewrite", "llm_plan")
         graph.add_edge("unsupported", "finalize")
         graph.add_conditional_edges("render_facts", self._after_facts)
         graph.add_conditional_edges("compose", lambda state: "verify" if state.get("draft") else "template_explain")
@@ -163,7 +168,12 @@ class Agent:
         CLI overrides always use rules, because they skip text parsing.
         """
         warnings = list(state["warnings"])
-        if self._llm is not None and self._settings.intent_router == "llm" and not state.get("overrides"):
+        variant = self._settings.agent_variant
+        if variant != "routed":
+            # Ablation versions keep only the rule guards. Everything else is free-form.
+            route = guard_question(state["question"], state.get("overrides")) or Route("free_form")
+            source = "rule" if route.intent != "free_form" else variant
+        elif self._llm is not None and self._settings.intent_router == "llm" and not state.get("overrides"):
             route, source, notes = route_with_llm(self._llm, state["question"], state["log"])
             warnings += notes
         else:
@@ -181,7 +191,25 @@ class Agent:
             return "unsupported"
         if route.plan:
             return "fixed_plan"
-        return "llm_plan" if self._llm else "unsupported"
+        variant = self._settings.agent_variant
+        if variant == "v1":
+            return "retrieve"
+        if not self._llm:
+            return "unsupported"
+        return "rewrite" if variant == "v3" else "llm_plan"
+
+    def _retrieve(self, state: AgentState) -> dict[str, Any]:
+        """v1: graph RAG retrieval, with no model."""
+        runner = state["runner"]
+        graph_rag_retrieve(runner, state["question"], state["log"])
+        return {"results": runner.results(), "failures": runner.failures}
+
+    def _rewrite(self, state: AgentState) -> dict[str, Any]:
+        """v3: rewrite the question for the planner. The answer still addresses the original."""
+        text, notes = rewrite_query(self._llm, state["question"], state["log"])
+        if text != state["question"]:
+            text = f"{text}\n\nOriginal question, as asked: {state['question']}"
+        return {"plan_question": text, "warnings": [*state["warnings"], *notes]}
 
     def _fixed_plan(self, state: AgentState) -> dict[str, Any]:
         """Run a rule plan. A clarifying question replaces the facts."""
@@ -199,7 +227,7 @@ class Agent:
             warnings += plan_with_llm(
                 self._llm,
                 runner,
-                state["question"],
+                state.get("plan_question") or state["question"],
                 self._settings.max_tool_rounds,
                 self._settings.max_tool_calls,
                 state["log"],
@@ -364,6 +392,7 @@ class Agent:
         record = {
             "run_id": uuid.uuid4().hex,
             "question": state["question"],
+            "agent_variant": self._settings.agent_variant,
             "snapshot_id": state.get("snapshot_id"),
             "intent": route.intent if route else None,
             "route_source": state.get("route_source"),
