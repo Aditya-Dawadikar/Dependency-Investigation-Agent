@@ -57,7 +57,9 @@ def _copy_facts(results: Sequence[ToolResult]) -> dict[str, dict[str, Any]]:
     for result in _by_tool(results, "list_instances"):
         for row in result.data:
             if row["install_path"] in copies or len(result.data) <= MAX_GENERIC_CARDS:
-                copy(row)["sources"] += _at_pointer(result, row["evidence"])
+                item = copy(row)
+                item["sources"] += _at_pointer(result, row["evidence"])
+                item["finding_count"] = max(item.get("finding_count", 0), row.get("findings") or 0)
     for result in _by_tool(results, "get_dependency_paths"):
         install_path = result.arguments["install_path"]
         if install_path in copies:
@@ -82,6 +84,10 @@ def _copy_cards(results: Sequence[ToolResult]) -> list[tuple[str, str, str, list
             parts.append(item["scope"])
         if advisories:
             parts.append(f"{counted(len(advisories), 'advisory').replace('advisorys', 'advisories')}: {', '.join(advisories)}")
+        elif item.get("finding_count"):
+            # This run did not list findings, so the IDs are unknown here, but the copy has
+            # some. Saying "no matched advisory" would contradict the findings question.
+            parts.append(f"{counted(item['finding_count'], 'advisory finding')}, advisory IDs not retrieved")
         else:
             parts.append("no matched advisory")
         if "paths" in item:
