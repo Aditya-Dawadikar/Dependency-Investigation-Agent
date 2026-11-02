@@ -462,7 +462,8 @@ uv run python scripts/run_evals.py --provider ollama --runs 3
 |---|---|---|
 | `--provider` | `gemini` | `gemini` or `ollama` |
 | `--model` | `gemini-3.5-flash`, or `qwen3:8b` with Ollama | Model to test |
-| `--runs` | `3` | Number of independent runs |
+| `--runs` | `3` | Number of independent runs. Runs are sequential. |
+| `--workers` | `5` | Scenarios run at once within each run, on threads. `1` runs them one at a time. |
 | `--judge-model` | The tested Gemini model, or `gemini-3.5-flash` with Ollama | Gemini model used by the judge |
 | `--only` | all | Run one scenario ID. Can repeat. |
 | `--base-seed` | `42` | Seed of the first run, increased by one for each later run |

@@ -39,9 +39,11 @@ import math
 import statistics
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
@@ -69,6 +71,7 @@ TOOL_SELECTION_TARGET = 0.9
 SCHEMA_TARGET = 0.95
 VERIFIED_TARGET = 0.9
 SECONDS_TARGET = 30
+DEFAULT_WORKERS = 5
 # A conversation can end on a turn the session answers itself, such as "Which do you mean?",
 # so the agent sets no answer mode. Reports need a string to count and sort.
 NO_AGENT_MODE = "session_reply"
@@ -221,29 +224,48 @@ def _run_one(
 
 def _run_all(
     index: int, seed: int, scenarios: list[dict[str, Any]], tools: InvestigationTools, settings: Settings,
-    snapshot: str, folder: Path, url: str, model: str, judge: Any,
+    snapshot: str, folder: Path, url: str, model: str, judge: Any, workers: int = DEFAULT_WORKERS,
 ) -> dict[str, Any]:
-    """Run every scenario once with a freshly loaded model and its own seed."""
+    """Run every scenario once with a freshly loaded model and its own seed.
+
+    Scenarios run on a pool of worker threads. Each one builds its own agent, model client,
+    tool runner, and run log, and every graph read opens its own Neo4j session, so they
+    share nothing but the driver. Rows keep the scenario order, whatever order they finish in.
+    """
     if settings.llm_provider == "ollama":
         _unload(url, model)
     for name in ("events", "answers", "judge"):
         (folder / name).mkdir(parents=True, exist_ok=True)
     run_settings = replace(settings, llm_seed=seed)
     fingerprint = tools.find_findings(snapshot).graph_fingerprint
-    rows = []
+    rows: list[dict[str, Any] | None] = [None] * len(scenarios)
+    printing = threading.Lock()
     started = time.monotonic()
-    for position, scenario in enumerate(scenarios, start=1):
-        row = _run_one(scenario, tools, run_settings, snapshot, folder, judge)
-        rows.append(row)
-        print(
-            f"{settings.agent_variant} run {index} [{position}/{len(scenarios)}] {row['id']:<11} {row['status']:<5} {row['answer_mode']:<13}"
-            f"{row['total_tokens']:>6} tokens {row['seconds']:>6}s  judge: {describe_judgement(row['judge'])}",
-            flush=True,
+    with ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix="eval") as pool:
+        # Turns in a conversation must run in order, so a long conversation is the slowest
+        # scenario. Starting the longest first keeps it from becoming the tail of the run.
+        longest_first = sorted(
+            enumerate(scenarios), key=lambda pair: -len(pair[1]["input"].get("turns", [None]))
         )
+        futures = {
+            pool.submit(_run_one, scenario, tools, run_settings, snapshot, folder, judge): position
+            for position, scenario in longest_first
+        }
+        for done, future in enumerate(as_completed(futures), start=1):
+            row = future.result()
+            rows[futures[future]] = row
+            with printing:
+                print(
+                    f"{settings.agent_variant} run {index} [{done}/{len(scenarios)}] {row['id']:<11} {row['status']:<5} "
+                    f"{str(row['answer_mode']):<13}{row['total_tokens']:>6} tokens {row['seconds']:>6}s  "
+                    f"judge: {describe_judgement(row['judge'])}",
+                    flush=True,
+                )
     result = {
         "run": index,
         "seed": seed,
         "seconds": round(time.monotonic() - started, 1),
+        "workers": workers,
         "fingerprint_unchanged": tools.find_findings(snapshot).graph_fingerprint == fingerprint,
         "scenarios": rows,
     }
@@ -384,6 +406,8 @@ def _render(summary: dict[str, Any]) -> str:
         *_model_lines(info),
         f"- **Fallback model calls:** {summary['fallback_calls']}",
         f"- **Code:** {meta['commit']}. **Graph:** {meta['fingerprint'][:12]}. **Context window:** {meta['context']}",
+        f"- **Workers:** {meta.get('workers', 1)} scenarios at a time within each run. Seconds per question include "
+        "time spent waiting for the model while other scenarios use it, so compare them only at the same setting.",
         "",
         "Expected values were hand-checked by Aditya. A pass means the hard assertions held, which does not prove that the explanation text is true.",
         "",
@@ -646,7 +670,8 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
         "comes from how evidence is gathered. Routing assertions are checked only for routed, because the other "
         "versions have no router.",
         "",
-        f"- **Runs:** {meta['runs']} per version, seeds {meta['seeds']}. **Scenarios:** {meta['scenarios']}. "
+        f"- **Runs:** {meta['runs']} per version, seeds {meta['seeds']}, {meta.get('workers', 1)} workers. "
+        f"**Scenarios:** {meta['scenarios']}. "
         f"**Code:** {meta['commit']}. **Judge:** {meta['judge_model']}",
         "",
         "## Headline",
@@ -779,6 +804,78 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _write_reports(
+    results: dict[str, dict[str, Any]], info: dict[str, Any], meta: dict[str, Any], variants: list[str],
+    folder: Path, model: str,
+) -> bool:
+    """Write each version's summary, and the comparison when there are several. Returns True on any failure."""
+    failed = False
+    for variant, item in results.items():
+        summary = _aggregate(item["runs"], info, {**meta, "variant": variant})
+        item["summary"] = summary
+        report = _render(summary)
+        (item["folder"] / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        (item["folder"] / "summary.md").write_text(report, encoding="utf-8")
+        failed = failed or bool(summary["failures"])
+        if len(variants) == 1:
+            print("\n" + report)
+    if len(variants) > 1:
+        comparison = _compare(results, {**meta, "model": model})
+        report = _render_comparison(comparison)
+        (folder / "comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+        (folder / "comparison.md").write_text(report, encoding="utf-8")
+        print("\n" + report)
+    return failed
+
+
+def _load_runs(folder: Path) -> list[dict[str, Any]]:
+    """Read saved runs. Older results may hold None as an answer mode."""
+    runs = []
+    for path in sorted(folder.glob("run-*/results.json"), key=lambda item: int(item.parent.name.split("-")[1])):
+        run = json.loads(path.read_text(encoding="utf-8"))
+        for row in run["scenarios"]:
+            row["answer_mode"] = row.get("answer_mode") or NO_AGENT_MODE
+        runs.append(run)
+    return runs
+
+
+def _rebuild_reports(folder: Path, model: str, judge_model: str, only: list[str] | None) -> None:
+    """Rebuild the reports of a finished benchmark from its saved results, without running anything."""
+    variants = [name for name in VARIANTS if (folder / name).is_dir()]
+    single = not variants
+    if single:
+        variants = ["routed"]
+    scenarios = _select_scenarios()
+    if only:
+        scenarios = [item for item in scenarios if item["scenario_id"] in only]
+    results: dict[str, dict[str, Any]] = {}
+    for variant in variants:
+        base = folder if single else folder / variant
+        runs = _load_runs(base)
+        if not runs:
+            raise SystemExit(f"No run-N/results.json under {base}")
+        skipped = {
+            item["scenario_id"]: f"needs {', '.join(missing_components(item, variant))}"
+            for item in scenarios
+            if missing_components(item, variant)
+        }
+        results[variant] = {"runs": runs, "folder": base, "not_run": skipped}
+    first = next(iter(results.values()))["runs"]
+    meta = {
+        "runs": len(first),
+        "seeds": [run["seed"] for run in first],
+        "scenarios": len(scenarios),
+        "assessment": sum(item["assessment_scope"] for item in scenarios),
+        "commit": f"{_commit()} (report rebuilt from saved results)",
+        "fingerprint": "not recorded",
+        "context": load_settings().llm_context,
+        "judge_model": judge_model,
+        "workers": first[0].get("workers", 1),
+    }
+    _write_reports(results, _gemini_info(model), meta, variants, folder, model)
+    print(f"Reports rebuilt in {folder}")
+
+
 def main() -> None:
     """Run the evaluation and write the report."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -790,11 +887,23 @@ def main() -> None:
         help="Agent versions to evaluate, such as --agent v1 v2 v3. Defaults to routed.",
     )
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument(
+        "--workers", type=int, default=DEFAULT_WORKERS,
+        help=f"Scenarios to run at once within a run. Runs stay sequential. Defaults to {DEFAULT_WORKERS}; 1 is sequential.",
+    )
     parser.add_argument("--url", default=BASE_URL)
     parser.add_argument("--base-seed", type=int, default=42)
     parser.add_argument("--only", action="append", help="Run only this scenario ID. Can repeat.")
     parser.add_argument("--output", type=Path, default=Path("runs/evals"))
+    parser.add_argument(
+        "--report-only", type=Path, metavar="FOLDER",
+        help="Rebuild the reports of a finished benchmark folder from its saved results, and run nothing.",
+    )
     args = parser.parse_args()
+    if args.report_only:
+        model = args.model or DEFAULT_GEMINI_MODEL
+        _rebuild_reports(args.report_only, model, args.judge_model or model, args.only)
+        return
 
     gemini = args.provider == "gemini"
     model = args.model or (DEFAULT_GEMINI_MODEL if gemini else DEFAULT_OLLAMA_MODEL)
@@ -834,7 +943,7 @@ def main() -> None:
             runs = [
                 _run_all(
                     index, seed, runnable, tools, variant_settings, snapshot, base / f"run-{index}", args.url,
-                    model, judge,
+                    model, judge, args.workers,
                 )
                 for index, seed in enumerate(seeds, start=1)
             ]
@@ -849,24 +958,9 @@ def main() -> None:
         "fingerprint": fingerprint,
         "context": settings.llm_context,
         "judge_model": judge_model,
+        "workers": args.workers,
     }
-    failed = False
-    for variant, item in results.items():
-        summary = _aggregate(item["runs"], info, {**meta, "variant": variant})
-        item["summary"] = summary
-        report = _render(summary)
-        (item["folder"] / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        (item["folder"] / "summary.md").write_text(report, encoding="utf-8")
-        failed = failed or bool(summary["failures"])
-        if len(variants) == 1:
-            print("\n" + report)
-
-    if len(variants) > 1:
-        comparison = _compare(results, {**meta, "model": model})
-        report = _render_comparison(comparison)
-        (folder / "comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8")
-        (folder / "comparison.md").write_text(report, encoding="utf-8")
-        print("\n" + report)
+    failed = _write_reports(results, info, meta, variants, folder, model)
     print(f"Logs: {folder}")
     sys.exit(1 if failed else 0)
 
