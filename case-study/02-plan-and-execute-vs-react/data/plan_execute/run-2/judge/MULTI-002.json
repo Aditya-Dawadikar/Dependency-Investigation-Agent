@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "The affected copy marked@0.3.5 has a production route and its direct parent is owasp-nodejs-goat@1.3.0.",
+      "verdict": "supported",
+      "reason": "The evidence states marked@0.3.5 at node_modules/marked has a production route and its direct parent is the application root, owasp-nodejs-goat@1.3.0."
+    },
+    {
+      "text": "The affected copy underscore@1.9.1 has a production route and its direct parent is owasp-nodejs-goat@1.3.0.",
+      "verdict": "supported",
+      "reason": "The evidence states underscore@1.9.1 at node_modules/underscore has a production route and its direct parent is the application root, owasp-nodejs-goat@1.3.0."
+    },
+    {
+      "text": "The copy marked@0.3.5 at node_modules/marked matches advisory GHSA-vfvf-mqq8-rwqc and has a production route.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 at node_modules/marked matches GHSA-vfvf-mqq8-rwqc and has a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 at node_modules/underscore matches advisory GHSA-cf4h-3jhx-xvhq and has a production route.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 at node_modules/underscore matches GHSA-cf4h-3jhx-xvhq and has a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash matches advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9, and its direct parent is grunt-env@1.0.1 at node_modules/grunt-env reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only, matches GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9, and has direct parent grunt-env@1.0.1 at node_modules/grunt-env."
+    },
+    {
+      "text": "The copy lodash@4.17.11 at node_modules/lodash matches advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw, and its direct parents include async@2.6.1 at node_modules/async, cypress@3.3.1 at node_modules/cypress, globule@1.2.1 at node_modules/globule, grunt-contrib-watch@1.1.0 at node_modules/grunt-contrib-watch, jshint@2.9.7 at node_modules/grunt-if/node_modules/jshint, grunt-jsbeautifier@0.2.13 at node_modules/grunt-jsbeautifier, grunt-legacy-log@2.0.0 at node_modules/grunt-legacy-log, grunt-legacy-log-utils@2.0.1 at node_modules/grunt-legacy-log-utils, grunt-legacy-util@1.1.1 at node_modules/grunt-legacy-util, and async@2.6.1 at node_modules/grunt-retire/node_modules/form-data/node_modules/async reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists all 10 direct parents and advisories for dev-only lodash@4.17.11 at node_modules/lodash."
+    },
+    {
+      "text": "The copy lodash@4.13.1 at node_modules/nyc/node_modules/lodash matches advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw, and its direct parents include babel-generator@6.11.4 at node_modules/nyc/node_modules/babel-generator, babel-template@6.9.0 at node_modules/nyc/node_modules/babel-template, babel-traverse@6.11.4 at node_modules/nyc/node_modules/babel-traverse, and babel-types@6.11.1 at node_modules/nyc/node_modules/babel-types reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists all 4 direct parents and advisories for dev-only lodash@4.13.1 at node_modules/nyc/node_modules/lodash."
+    },
+    {
+      "text": "The copy lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash matches advisory GHSA-35jh-r3h4-6jhm, and its direct parent is zaproxy@0.2.0 at node_modules/zaproxy reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash is dev-only, matches GHSA-35jh-r3h4-6jhm, and has parent zaproxy@0.2.0 at node_modules/zaproxy."
+    },
+    {
+      "text": "The copy underscore@1.8.3 at node_modules/retire/node_modules/underscore matches advisory GHSA-cf4h-3jhx-xvhq, and its direct parent is retire@1.1.6 at node_modules/retire reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 at node_modules/retire/node_modules/underscore is dev-only, matches GHSA-cf4h-3jhx-xvhq, and has parent retire@1.1.6 at node_modules/retire."
+    },
+    {
+      "text": "An advisory match indicates an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "This is a supported negative claim clarifying what the records do and do not show."
+    },
+    {
+      "text": "A production route shows that a production dependency route exists in the lockfile, but it does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "This is a supported negative claim clarifying what production routes in lockfiles demonstrate."
+    },
+    {
+      "text": "Copies reached through development dependencies in the lockfile are dev-only, but they are not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "This is a supported negative claim clarifying dev-only status."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 6587,
+  "completion_tokens": 2852
+}

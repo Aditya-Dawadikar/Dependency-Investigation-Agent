@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "No affected copies of lodash are shown to have a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 0 matched copies have a production dependency route."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile with advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only with advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile with advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only with advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile with advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only with advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile with advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only with advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile at node_modules/grunt-env/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is at node_modules/grunt-env/node_modules/lodash."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile at node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is at node_modules/lodash."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile at node_modules/nyc/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is at node_modules/nyc/node_modules/lodash."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile at node_modules/zaproxy/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is at node_modules/zaproxy/node_modules/lodash."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "unsupported",
+      "reason": "The evidence does not define what an advisory match means."
+    },
+    {
+      "text": "The evidence does not detail the specific issue descriptions for GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, or GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain specific issue descriptions for the advisories."
+    },
+    {
+      "text": "The evidence does not show whether vulnerable code runs for these development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence does not indicate whether vulnerable code runs."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 3,
+  "prompt_tokens": 2967,
+  "completion_tokens": 2927
+}

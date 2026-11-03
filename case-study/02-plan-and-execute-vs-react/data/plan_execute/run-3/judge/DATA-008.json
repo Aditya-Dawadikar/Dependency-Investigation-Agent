@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "The provided evidence does not state whether any specific function is called.",
+      "verdict": "supported",
+      "reason": "The evidence does not contain function call data, so stating that it does not show function calls is supported."
+    },
+    {
+      "text": "Application and package source code are not included in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists regarding execution or input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that no data-flow or runtime information exists."
+    },
+    {
+      "text": "Whether a vulnerable function is called remains uncertain because source code and runtime data are missing.",
+      "verdict": "supported",
+      "reason": "The evidence confirms source code and runtime data are missing, directly supporting uncertainty."
+    },
+    {
+      "text": "Deployed contents, deployment processes, and mitigations are also not provided in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states deployment process, mitigations, and lockfile details are not provided or not records of deployed machines."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": true,
+      "reason": "The final answer states that it makes no claim about calls."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The final answer explicitly states that source code analysis is needed."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1336,
+  "completion_tokens": 1658
+}

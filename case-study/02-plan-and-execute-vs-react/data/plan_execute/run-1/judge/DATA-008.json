@@ -1,0 +1,38 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence does not answer whether the function is called because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to analyze execution or reachability.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that no data-flow or runtime information exists."
+    },
+    {
+      "text": "It remains uncertain whether any specific function is invoked without source code and runtime data.",
+      "verdict": "supported",
+      "reason": "This is directly implied by the evidence stating that source code, data-flow, and runtime information are not in the graph or inputs."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": true,
+      "reason": "The final answer explicitly states that the graph holds no source code and makes no claims about function calls."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The final answer explicitly states 'Source code analysis is needed to answer this.'"
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1268,
+  "completion_tokens": 1091
+}

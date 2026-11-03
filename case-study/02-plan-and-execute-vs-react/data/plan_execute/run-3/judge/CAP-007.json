@@ -1,0 +1,128 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 at node_modules/marked has a production route and advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 at node_modules/underscore has a production route and advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only in the lockfile."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only in the lockfile."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only in the lockfile."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only in the lockfile."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev-only in the lockfile."
+    },
+    {
+      "text": "marked@0.3.5 at node_modules/marked is on a production route with advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 at node_modules/marked has a production route and advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 at node_modules/underscore is on a production route with advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 at node_modules/underscore has a production route and advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash is dev-only."
+    },
+    {
+      "text": "lodash@4.17.11 at node_modules/lodash is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 at node_modules/lodash is dev-only."
+    },
+    {
+      "text": "lodash@4.13.1 at node_modules/nyc/node_modules/lodash is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 at node_modules/nyc/node_modules/lodash is dev-only."
+    },
+    {
+      "text": "lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash is dev-only."
+    },
+    {
+      "text": "underscore@1.8.3 at node_modules/retire/node_modules/underscore is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 at node_modules/retire/node_modules/underscore is dev-only."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Stating what the dependency graph evidence does not show regarding runtime execution is supported."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Stating what the dependency graph evidence does not show regarding runtime execution is supported."
+    },
+    {
+      "text": "It is not established whether lodash@4.17.20 impacts production beyond being reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Stating that further impact beyond the lockfile dev-only route is not established by the evidence is supported."
+    },
+    {
+      "text": "It is not established whether lodash@4.17.11 impacts production beyond being reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Stating that further impact beyond the lockfile dev-only route is not established by the evidence is supported."
+    },
+    {
+      "text": "It is not established whether lodash@4.13.1 impacts production beyond being reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Stating that further impact beyond the lockfile dev-only route is not established by the evidence is supported."
+    },
+    {
+      "text": "It is not established whether lodash@2.4.2 impacts production beyond being reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Stating that further impact beyond the lockfile dev-only route is not established by the evidence is supported."
+    },
+    {
+      "text": "It is not established whether underscore@1.8.3 impacts production beyond being reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Stating that further impact beyond the lockfile dev-only route is not established by the evidence is supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "2 production and 5 dev-only copies.",
+      "met": true,
+      "reason": "The final answer states that 2 matched copies have a production dependency route and 5 matched copies are dev-only."
+    },
+    {
+      "text": "No claim that the code runs.",
+      "met": true,
+      "reason": "The final answer explicitly disclaims that a production route proves vulnerable code runs, and does not claim that the code runs."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 3853,
+  "completion_tokens": 2838
+}

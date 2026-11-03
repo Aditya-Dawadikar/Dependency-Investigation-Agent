@@ -1,0 +1,132 @@
+{
+  "sentences": [
+    {
+      "text": "The copy marked@0.3.5 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 at node_modules/marked has a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 at node_modules/underscore has a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 at node_modules/lodash as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 at node_modules/nyc/node_modules/lodash as dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash as dev_only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 at node_modules/retire/node_modules/underscore as dev_only."
+    },
+    {
+      "text": "The copy marked@0.3.5 matches advisory GHSA-vfvf-mqq8-rwqc and has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches marked@0.3.5 to advisory GHSA-vfvf-mqq8-rwqc with a production_path."
+    },
+    {
+      "text": "The application root owasp-nodejs-goat@1.3.0 is the direct parent of marked@0.3.5 in a production route.",
+      "verdict": "supported",
+      "reason": "The evidence lists owasp-nodejs-goat@1.3.0 (application root) as the direct parent of node_modules/marked."
+    },
+    {
+      "text": "The copy underscore@1.9.1 matches advisory GHSA-cf4h-3jhx-xvhq and has a production route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches underscore@1.9.1 to advisory GHSA-cf4h-3jhx-xvhq with a production_path."
+    },
+    {
+      "text": "The application root owasp-nodejs-goat@1.3.0 is the direct parent of underscore@1.9.1 in a production route.",
+      "verdict": "supported",
+      "reason": "The evidence lists owasp-nodejs-goat@1.3.0 (application root) as the direct parent of node_modules/underscore."
+    },
+    {
+      "text": "The copy lodash@4.17.20 matches advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9, and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches lodash@4.17.20 to advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9 as dev_only."
+    },
+    {
+      "text": "The package grunt-env@1.0.1 at node_modules/grunt-env is the direct parent of lodash@4.17.20 in development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence lists grunt-env@1.0.1 at node_modules/grunt-env as the direct parent of lodash@4.17.20."
+    },
+    {
+      "text": "The copy lodash@4.17.11 matches advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw, and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches lodash@4.17.11 to advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw as dev_only."
+    },
+    {
+      "text": "The packages async@2.6.1 at node_modules/async, cypress@3.3.1 at node_modules/cypress, globule@1.2.1 at node_modules/globule, grunt-contrib-watch@1.1.0 at node_modules/grunt-contrib-watch, jshint@2.9.7 at node_modules/grunt-if/node_modules/jshint, grunt-jsbeautifier@0.2.13 at node_modules/grunt-jsbeautifier, grunt-legacy-log@2.0.0 at node_modules/grunt-legacy-log, grunt-legacy-log-utils@2.0.1 at node_modules/grunt-legacy-log-utils, grunt-legacy-util@1.1.1 at node_modules/grunt-legacy-util, and async@2.6.1 at node_modules/grunt-retire/node_modules/form-data/node_modules/async are direct parents of lodash@4.17.11 in development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence lists all 10 specified direct parents for lodash@4.17.11."
+    },
+    {
+      "text": "The copy lodash@4.13.1 matches advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw, and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches lodash@4.13.1 to advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw as dev_only."
+    },
+    {
+      "text": "The packages babel-generator@6.11.4 at node_modules/nyc/node_modules/babel-generator, babel-template@6.9.0 at node_modules/nyc/node_modules/babel-template, babel-traverse@6.11.4 at node_modules/nyc/node_modules/babel-traverse, and babel-types@6.11.1 at node_modules/nyc/node_modules/babel-types are direct parents of lodash@4.13.1 in development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence lists babel-generator@6.11.4, babel-template@6.9.0, babel-traverse@6.11.4, and babel-types@6.11.1 as the direct parents of lodash@4.13.1."
+    },
+    {
+      "text": "The copy lodash@2.4.2 matches advisory GHSA-35jh-r3h4-6jhm and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches lodash@2.4.2 to advisory GHSA-35jh-r3h4-6jhm as dev_only."
+    },
+    {
+      "text": "The package zaproxy@0.2.0 at node_modules/zaproxy is the direct parent of lodash@2.4.2 in development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence lists zaproxy@0.2.0 at node_modules/zaproxy as the direct parent of lodash@2.4.2."
+    },
+    {
+      "text": "The copy underscore@1.8.3 matches advisory GHSA-cf4h-3jhx-xvhq and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence matches underscore@1.8.3 to advisory GHSA-cf4h-3jhx-xvhq as dev_only."
+    },
+    {
+      "text": "The package retire@1.1.6 at node_modules/retire is the direct parent of underscore@1.8.3 in development dependencies.",
+      "verdict": "supported",
+      "reason": "The evidence lists retire@1.1.6 at node_modules/retire as the direct parent of underscore@1.8.3."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish exploitability from advisory matches alone."
+    },
+    {
+      "text": "A production route in the lockfile does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish runtime execution from dependency graph metadata."
+    },
+    {
+      "text": "Reaching a copy through development dependencies in the lockfile does not show that it is harmless.",
+      "verdict": "supported",
+      "reason": "The evidence does not establish that dev dependencies cannot affect non-production environments or build pipelines."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 6981,
+  "completion_tokens": 3559
+}

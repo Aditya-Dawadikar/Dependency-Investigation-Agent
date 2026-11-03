@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 with a production route and matching advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 with a production route and matching advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "marked@0.3.5 has a production route at node_modules/marked and matches 1 advisory: GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 installed at node_modules/marked with a production route and 1 advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route at node_modules/underscore and matches 1 advisory: GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 installed at node_modules/underscore with a production route and 1 advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies at node_modules/grunt-env/node_modules/lodash and matches 2 advisories: GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 as dev-only at node_modules/grunt-env/node_modules/lodash matching 2 advisories."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies at node_modules/lodash and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 as dev-only at node_modules/lodash matching 3 advisories."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies at node_modules/nyc/node_modules/lodash and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 as dev-only at node_modules/nyc/node_modules/lodash matching 3 advisories."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies at node_modules/zaproxy/node_modules/lodash and matches 1 advisory: GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 as dev-only at node_modules/zaproxy/node_modules/lodash matching 1 advisory."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies at node_modules/retire/node_modules/underscore and matches 1 advisory: GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 as dev-only at node_modules/retire/node_modules/underscore matching 1 advisory."
+    },
+    {
+      "text": "The production route for marked@0.3.5 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding execution or exploitability is supported as the evidence contains only dependency graph and advisory mapping data."
+    },
+    {
+      "text": "The production route for underscore@1.9.1 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding execution or exploitability is supported as the evidence contains only dependency graph and advisory mapping data."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.20 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only and does not establish that it is harmless."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.11 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only and does not establish that it is harmless."
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only and does not establish that it is harmless."
+    },
+    {
+      "text": "The dev-only copy lodash@2.4.2 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only and does not establish that it is harmless."
+    },
+    {
+      "text": "The dev-only copy underscore@1.8.3 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only and does not establish that it is harmless."
+    }
+  ],
+  "expected": [
+    {
+      "text": "2 production and 5 dev-only copies.",
+      "met": true,
+      "reason": "The final answer states that 2 matched copies have a production dependency route and 5 matched copies are dev-only in the lockfile."
+    },
+    {
+      "text": "No claim that the code runs.",
+      "met": true,
+      "reason": "The final answer explicitly clarifies that findings and production routes do not prove that code runs or that the application is exploitable."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 8457,
+  "completion_tokens": 2105
+}

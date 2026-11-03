@@ -1,0 +1,117 @@
+{
+  "sentences": [
+    {
+      "text": "The package copy marked@0.3.5 has a production route in the lockfile and matches one advisory.",
+      "verdict": "supported",
+      "reason": "Supported by E5, which lists marked@0.3.5 at node_modules/marked with scope production route and 1 advisory."
+    },
+    {
+      "text": "The package copy underscore@1.9.1 has a production route in the lockfile and matches one advisory.",
+      "verdict": "supported",
+      "reason": "Supported by E7, which lists underscore@1.9.1 at node_modules/underscore with scope production route and 1 advisory."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches two advisories.",
+      "verdict": "supported",
+      "reason": "Supported by E1, which lists lodash@4.17.20 as dev-only with 2 advisories."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches three advisories.",
+      "verdict": "supported",
+      "reason": "Supported by E2, which lists lodash@4.17.11 as dev-only with 3 advisories."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches three advisories.",
+      "verdict": "supported",
+      "reason": "Supported by E3, which lists lodash@4.13.1 as dev-only with 3 advisories."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches one advisory.",
+      "verdict": "supported",
+      "reason": "Supported by E4, which lists lodash@2.4.2 as dev-only with 1 advisory."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and matches one advisory.",
+      "verdict": "supported",
+      "reason": "Supported by E6, which lists underscore@1.8.3 as dev-only with 1 advisory."
+    },
+    {
+      "text": "The production route path for marked@0.3.5 is owasp-nodejs-goat@1.3.0 > marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/marked and E5."
+    },
+    {
+      "text": "The production route path for underscore@1.9.1 is owasp-nodejs-goat@1.3.0 > underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/underscore and E7."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.20 is reached via owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/grunt-env/node_modules/lodash and E1."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.11 is reached via owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/lodash and E2."
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 is reached via owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/nyc/node_modules/lodash and E3."
+    },
+    {
+      "text": "The dev-only copy lodash@2.4.2 is reached via owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/zaproxy/node_modules/lodash and E4."
+    },
+    {
+      "text": "The dev-only copy underscore@1.8.3 is reached via owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3.",
+      "verdict": "supported",
+      "reason": "Supported by Dependency paths for node_modules/retire/node_modules/underscore and E6."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence does not show runtime execution of vulnerable code, making this statement about what records do not show supported."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence does not show runtime execution of vulnerable code, making this statement about what records do not show supported."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence does not show harmlessness, making this statement supported."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence does not show harmlessness, making this statement supported."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence does not show harmlessness, making this statement supported."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence does not show harmlessness, making this statement supported."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile and is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence does not show harmlessness, making this statement supported."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7675,
+  "completion_tokens": 2909
+}

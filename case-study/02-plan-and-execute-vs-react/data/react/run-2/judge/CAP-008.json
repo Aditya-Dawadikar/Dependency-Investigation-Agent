@@ -1,0 +1,83 @@
+{
+  "sentences": [
+    {
+      "text": "The packages marked@0.3.5 and underscore@1.9.1 exist on production routes in the lockfile.",
+      "verdict": "supported",
+      "reason": "The production exposure table and findings confirm that marked@0.3.5 and underscore@1.9.1 have production dependency routes."
+    },
+    {
+      "text": "The packages lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The production exposure table and findings confirm that the listed lodash versions and underscore@1.8.3 are dev-only dependencies."
+    },
+    {
+      "text": "marked@0.3.5 is located on a production route and has advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 on a production route with advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 is located on a production route and has advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 on a production route with advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and has advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is a dev-only dependency associated with advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and has advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is a dev-only dependency associated with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and has advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is a dev-only dependency associated with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and has advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is a dev-only dependency associated with advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and has advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is a dev-only dependency associated with advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "Production routes for marked@0.3.5 and underscore@1.9.1 do not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "This correctly states the limitation that package dependency routes do not prove code execution."
+    },
+    {
+      "text": "Advisory matches for marked@0.3.5 and underscore@1.9.1 indicate installed versions fall within published affected ranges, but this does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "This correctly states that advisory version matching does not prove exploitability."
+    },
+    {
+      "text": "Reaching lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 through development dependencies in the lockfile does not show that they are harmless.",
+      "verdict": "supported",
+      "reason": "This correctly states the limitation of lockfile analysis regarding dev dependencies."
+    },
+    {
+      "text": "Advisory matches for lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 indicate installed versions fall within published affected ranges, but this does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "This correctly states that advisory version matching does not prove exploitability."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Underscore, then Marked.",
+      "met": true,
+      "reason": "The final answer presents Tier 1 review order prioritizing underscore (1.9.1, CRITICAL) followed by marked (0.3.5, MODERATE)."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 8189,
+  "completion_tokens": 2246
+}

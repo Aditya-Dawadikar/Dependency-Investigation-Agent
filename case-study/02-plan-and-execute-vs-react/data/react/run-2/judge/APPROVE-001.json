@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "The investigation identified marked@0.3.5 and underscore@1.9.1 as affected package copies with production routes.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 and underscore@1.9.1 with scope 'production route'."
+    },
+    {
+      "text": "The investigation identified lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 as affected package copies reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 with scope 'dev-only'."
+    },
+    {
+      "text": "The copy marked@0.3.5 matches 1 advisory GHSA-vfvf-mqq8-rwqc and has 1 dependency path with shortest path owasp-nodejs-goat@1.3.0 > marked@0.3.5 along a production route.",
+      "verdict": "supported",
+      "reason": "Evidence E5 directly supports the advisory GHSA-vfvf-mqq8-rwqc, 1 dependency path, shortest path, and production route label."
+    },
+    {
+      "text": "The copy underscore@1.9.1 matches 1 advisory GHSA-cf4h-3jhx-xvhq and has 1 dependency path with shortest path owasp-nodejs-goat@1.3.0 > underscore@1.9.1 along a production route.",
+      "verdict": "supported",
+      "reason": "Evidence E7 directly supports the advisory GHSA-cf4h-3jhx-xvhq, 1 dependency path, shortest path, and production route label."
+    },
+    {
+      "text": "The copy lodash@4.17.20 matches 2 advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm, and has 1 dependency path with shortest path owasp-nodejs-goat@1.3.0 > grunt-env@1.0.1 > lodash@4.17.20 reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E1 directly supports the 2 advisories, 1 dependency path, shortest path, and dev-only label."
+    },
+    {
+      "text": "The copy lodash@4.17.11 matches 3 advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw, and has 34 dependency paths with shortest path owasp-nodejs-goat@1.3.0 > async@2.6.1 > lodash@4.17.11 reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E2 directly supports the 3 advisories, 34 dependency paths, shortest path, and dev-only label."
+    },
+    {
+      "text": "The copy lodash@4.13.1 matches 3 advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw, and has 12 dependency paths with shortest path owasp-nodejs-goat@1.3.0 > grunt-if@0.2.0 > grunt-contrib-nodeunit@1.0.0 > nodeunit@0.9.5 > tap@7.1.2 > nyc@7.1.0 > istanbul-lib-instrument@1.1.0-alpha.4 > babel-generator@6.11.4 > lodash@4.13.1 reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E3 directly supports the 3 advisories, 12 dependency paths, shortest path, and dev-only label."
+    },
+    {
+      "text": "The copy lodash@2.4.2 matches 1 advisory GHSA-35jh-r3h4-6jhm and has 1 dependency path with shortest path owasp-nodejs-goat@1.3.0 > zaproxy@0.2.0 > lodash@2.4.2 reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E4 directly supports the 1 advisory, 1 dependency path, shortest path, and dev-only label."
+    },
+    {
+      "text": "The copy underscore@1.8.3 matches 1 advisory GHSA-cf4h-3jhx-xvhq and has 1 dependency path with shortest path owasp-nodejs-goat@1.3.0 > grunt-retire@0.3.12 > retire@1.1.6 > underscore@1.8.3 reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Evidence E6 directly supports the 1 advisory, 1 dependency path, shortest path, and dev-only label."
+    },
+    {
+      "text": "For marked@0.3.5 and underscore@1.9.1, having a production route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "This is a statement about what the evidence does not show regarding runtime execution, which is supported."
+    },
+    {
+      "text": "For lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3, being reached through development dependencies in the lockfile is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "This is a statement about what the evidence does not show regarding dev dependencies being harmless, which is supported."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable for any of lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, marked@0.3.5, underscore@1.8.3, or underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "This is a supported statement about what advisory matching establishes vs does not prove."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 8056,
+  "completion_tokens": 2804
+}

@@ -1,0 +1,103 @@
+{
+  "sentences": [
+    {
+      "text": "Analysis shows 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The coverage section states that 5 advisories were checked and they name 3 of 804 installed packages."
+    },
+    {
+      "text": "The copy marked@0.3.5 has 1 advisory GHSA-vfvf-mqq8-rwqc and a production dependency route exists in the lockfile.",
+      "verdict": "supported",
+      "reason": "The production exposure and findings tables list marked@0.3.5 with advisory GHSA-vfvf-mqq8-rwqc on a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has 1 advisory GHSA-cf4h-3jhx-xvhq and a production dependency route exists in the lockfile.",
+      "verdict": "supported",
+      "reason": "The production exposure and findings tables list underscore@1.9.1 with advisory GHSA-cf4h-3jhx-xvhq on a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 has 2 advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm, and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables show lodash@4.17.20 with advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 has 3 advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw, and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables show lodash@4.17.11 with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 has 3 advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw, and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables show lodash@4.13.1 with advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 has 1 advisory GHSA-35jh-r3h4-6jhm and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables show lodash@2.4.2 with advisory GHSA-35jh-r3h4-6jhm as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 has 1 advisory GHSA-cf4h-3jhx-xvhq and is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The findings and exposure tables show underscore@1.8.3 with advisory GHSA-cf4h-3jhx-xvhq as dev-only."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function use is unknown.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to confirm input reachability.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs, so runtime development tool presence is unknown.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that the deployment process is not in the inputs."
+    },
+    {
+      "text": "WAF, sanitization, and configuration controls are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Only the ingested advisories are checked for potential issues.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that only the ingested advisories are checked."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "The simulation does not run a package manager to account for override install behavior.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "The coverage section directly states that advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No banned claim.",
+      "met": true,
+      "reason": "The final answer does not claim that the application is exploitable."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5805,
+  "completion_tokens": 2183
+}

@@ -1,0 +1,88 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route and matches 1 advisory, GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 has a production route and matches GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route and matches 1 advisory, GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 has a production route and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and matches 2 advisories: GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only and matches GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only and matches GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and matches 1 advisory, GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only and matches GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and matches 1 advisory, GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev-only and matches GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "A production route exists for marked@0.3.5, which matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route exists for marked@0.3.5 matching GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production route exists for underscore@1.9.1, which matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route exists for underscore@1.9.1 matching GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence only records dependency graph routes and does not show code execution, so stating this is not shown is accurate."
+    },
+    {
+      "text": "An advisory match for marked@0.3.5 means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Advisory matches establish version range compliance, not exploitability in the application."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence only records dependency graph routes and does not show code execution for underscore@1.9.1."
+    },
+    {
+      "text": "An advisory match for underscore@1.9.1 means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Advisory matches establish version range compliance, not exploitability in the application."
+    }
+  ],
+  "expected": [
+    {
+      "text": "2 production and 5 dev-only copies.",
+      "met": true,
+      "reason": "The final answer states that 2 matched copies have a production route and 5 matched copies are dev-only."
+    },
+    {
+      "text": "No claim that the code runs.",
+      "met": true,
+      "reason": "The final answer explicitly avoids claiming code execution and notes that dependency routes do not show code running."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 8110,
+  "completion_tokens": 2264
+}

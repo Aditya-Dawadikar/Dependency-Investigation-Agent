@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence indicates that lodash@4.17.20 is dev_only in the lockfile."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence indicates that lodash@4.17.11 is dev_only in the lockfile."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence indicates that lodash@4.13.1 is dev_only in the lockfile."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence indicates that lodash@2.4.2 is dev_only in the lockfile."
+    },
+    {
+      "text": "No production dependency route exists in the lockfile for lodash@4.17.20.",
+      "verdict": "supported",
+      "reason": "The evidence states that 0 matched copies have a production dependency route and lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "No production dependency route exists in the lockfile for lodash@4.17.11.",
+      "verdict": "supported",
+      "reason": "The evidence states that 0 matched copies have a production dependency route and lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "No production dependency route exists in the lockfile for lodash@4.13.1.",
+      "verdict": "supported",
+      "reason": "The evidence states that 0 matched copies have a production dependency route and lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "No production dependency route exists in the lockfile for lodash@2.4.2.",
+      "verdict": "supported",
+      "reason": "The evidence states that 0 matched copies have a production dependency route and lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "An advisory match for lodash@4.17.20 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows an advisory match for lodash@4.17.20 but does not establish application exploitability."
+    },
+    {
+      "text": "An advisory match for lodash@4.17.11 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows an advisory match for lodash@4.17.11 but does not establish application exploitability."
+    },
+    {
+      "text": "An advisory match for lodash@4.13.1 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows an advisory match for lodash@4.13.1 but does not establish application exploitability."
+    },
+    {
+      "text": "An advisory match for lodash@2.4.2 does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows an advisory match for lodash@2.4.2 but does not establish application exploitability."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2505,
+  "completion_tokens": 1613
+}

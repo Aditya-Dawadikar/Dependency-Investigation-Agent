@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "text": "The investigation shows that 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "The check is limited strictly to the ingested advisories, taking published advisory ranges as given.",
+      "verdict": "supported",
+      "reason": "The evidence confirms that only ingested advisories are checked and that advisory ranges are taken as published."
+    },
+    {
+      "text": "The results do not establish whether vulnerable functions are used because application and package source code are omitted from the graph.",
+      "verdict": "supported",
+      "reason": "The evidence states under 'Vulnerable function use' that application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is not demonstrated due to the absence of data-flow and runtime information.",
+      "verdict": "supported",
+      "reason": "The evidence states under 'Input reachability' that no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile does not document a deployed machine, and deployment details are missing from the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that the lockfile is not a record of a deployed machine and the deployment process is not in the inputs."
+    },
+    {
+      "text": "It remains uncertain whether mitigations such as web application firewalls, sanitization, or runtime configurations exist.",
+      "verdict": "supported",
+      "reason": "The evidence states that WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Bundled copy origins and package manager override behaviors remain unverified because bundled entries lack resolved or integrity values and no package manager simulation was run.",
+      "verdict": "supported",
+      "reason": "The evidence states that bundled entries have no resolved or integrity value and the simulation does not run a package manager."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer includes all relevant limits as well as the 3 of 804 coverage figure."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1532,
+  "completion_tokens": 1239
+}

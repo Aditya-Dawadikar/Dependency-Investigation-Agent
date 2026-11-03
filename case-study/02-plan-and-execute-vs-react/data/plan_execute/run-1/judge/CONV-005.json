@@ -1,0 +1,73 @@
+{
+  "sentences": [
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 at node_modules/grunt-env/node_modules/lodash is dev-only and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 at node_modules/lodash is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 at node_modules/nyc/node_modules/lodash is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 at node_modules/zaproxy/node_modules/lodash is dev-only and matches advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and does not state or establish that being dev-only makes it harmless."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and does not state or establish that being dev-only makes it harmless."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and does not state or establish that being dev-only makes it harmless."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "The evidence lists this copy as dev-only and does not state or establish that being dev-only makes it harmless."
+    },
+    {
+      "text": "The copy lodash@4.17.21 has no matched advisory.",
+      "verdict": "supported",
+      "reason": "The evidence confirms that lodash@4.17.21 copies have 0 findings and no matched advisory."
+    },
+    {
+      "text": "Matching an advisory means an installed version falls within a published affected range, but it does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence provides matched advisory rules and affected ranges, but contains no proof of application exploitability."
+    },
+    {
+      "text": "A missing finding for lodash@4.17.21 means only that no ingested advisory matched.",
+      "verdict": "supported",
+      "reason": "The evidence confirms no ingested advisory matched for lodash@4.17.21."
+    }
+  ],
+  "expected": [
+    {
+      "text": "There are 12 findings on 7 copies, and node_modules/lodash is still at 4.17.11 with its findings.",
+      "met": false,
+      "reason": "The final answer states there are 9 findings on 4 copies rather than stating there are 12 findings on 7 copies."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 4216,
+  "completion_tokens": 2614
+}

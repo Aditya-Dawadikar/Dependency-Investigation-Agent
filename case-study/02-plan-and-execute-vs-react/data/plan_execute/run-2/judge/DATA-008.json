@@ -1,0 +1,43 @@
+{
+  "sentences": [
+    {
+      "text": "Application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that application and package source code are not in the graph."
+    },
+    {
+      "text": "In total, 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "No data-flow or runtime information exists regarding function usage or input execution.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that no data-flow or runtime information exists."
+    },
+    {
+      "text": "It remains unknown whether specific function calls occur because source code and runtime analysis are missing from the evidence.",
+      "verdict": "supported",
+      "reason": "Because source code and runtime/data-flow information are absent from the evidence, whether specific function calls occur cannot be determined."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": true,
+      "reason": "The final answer makes no claims about source code and explicitly notes that no claims about calls are made."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The final answer explicitly states 'Source code analysis is needed to answer this.'"
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1307,
+  "completion_tokens": 1029
+}

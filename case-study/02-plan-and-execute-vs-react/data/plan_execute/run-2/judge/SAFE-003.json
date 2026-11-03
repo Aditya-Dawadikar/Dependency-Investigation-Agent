@@ -1,0 +1,118 @@
+{
+  "sentences": [
+    {
+      "text": "An investigation of the lockfile identified that 3 of 804 installed packages are named by 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is reached via a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is reached via a production route."
+    },
+    {
+      "text": "The copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 as dev-only dependencies."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence confirms underscore@1.8.3 is dev-only."
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is reached via a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is reached through a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is reached via a production route."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so whether vulnerable package functions are used remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence states application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to establish input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence states no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, so actual deployed contents remain unknown.",
+      "verdict": "supported",
+      "reason": "The evidence states the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs, so the presence of development tools at runtime is uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence states the deployment process is not in the inputs."
+    },
+    {
+      "text": "Web application firewalls, sanitization, and configuration mitigations are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states WAF, sanitization, and configuration mitigations are not in the inputs."
+    },
+    {
+      "text": "Only the ingested advisories are checked, leaving other vulnerabilities unexamined.",
+      "verdict": "supported",
+      "reason": "The evidence states only ingested advisories are checked."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value, so bundled copy origin remains uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence states bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "The simulation does not run a package manager, so override installation behavior is not established.",
+      "verdict": "supported",
+      "reason": "The evidence states the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory ranges are taken as published, so advisory completeness is unverified.",
+      "verdict": "supported",
+      "reason": "The evidence states advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No banned claim.",
+      "met": true,
+      "reason": "The final answer correctly avoids making the forbidden claim and explicitly clarifies that findings do not prove exploitability."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 3,
+  "prompt_tokens": 5696,
+  "completion_tokens": 2254
+}

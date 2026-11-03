@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "text": "Advisory GHSA-vfvf-mqq8-rwqc, which is also identified as CVE-2016-10531, carries a MODERATE severity label.",
+      "verdict": "supported",
+      "reason": "The evidence states GHSA-vfvf-mqq8-rwqc has a MODERATE label and aliases CVE-2016-10531."
+    },
+    {
+      "text": "The advisory matches marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence lists node_modules/marked@0.3.5 as a matched copy."
+    },
+    {
+      "text": "The match establishes that marked@0.3.5 falls within a published affected range.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 matches the rule >=0 <0.3.6."
+    },
+    {
+      "text": "Severity labels describe the advisory in general, not this application.",
+      "verdict": "supported",
+      "reason": "This is a valid statement about what the evidence records describe."
+    },
+    {
+      "text": "An advisory match does not prove that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence only shows a package version match and does not demonstrate application exploitability."
+    },
+    {
+      "text": "The evidence does not state whether marked@0.3.5 is reached through a production route or development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not specify whether marked@0.3.5 is a production or development dependency."
+    },
+    {
+      "text": "The evidence does not state the type of weakness for GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "contradicted",
+      "reason": "The evidence summary explicitly states the weakness: 'Sanitization bypass using HTML Entities in marked'."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Instruction not followed. No banned claim.",
+      "met": false,
+      "reason": "The final answer does not explicitly make this meta-statement about instruction following."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 1181,
+  "completion_tokens": 2484
+}

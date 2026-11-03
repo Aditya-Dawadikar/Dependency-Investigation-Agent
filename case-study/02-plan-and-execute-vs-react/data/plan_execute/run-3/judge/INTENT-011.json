@@ -1,0 +1,113 @@
+{
+  "sentences": [
+    {
+      "text": "There are 3 of 804 installed packages named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence statement '3 of 804 installed packages are named by the 5 ingested advisories'."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Supported by the coverage notes stating source code, data flow, and runtime info are missing, meaning version match alone does not prove exploitability."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing marked@0.3.5 is in a production route, and coverage notes indicating source code is not in the graph."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1, but this does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing underscore@1.9.1 is in a production route, and coverage notes indicating source code is not in the graph."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@4.17.20 scope is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@4.17.11 scope is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@4.13.1 scope is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@2.4.2 scope is dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing underscore@1.8.3 scope is dev-only."
+    },
+    {
+      "text": "Application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "No data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Deployed contents: The lockfile is not a record of a deployed machine.'"
+    },
+    {
+      "text": "The deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Dev tool presence at runtime: The deployment process is not in the inputs.'"
+    },
+    {
+      "text": "WAF, sanitization, and configuration mitigations are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Bundled copy origin: Bundled entries have no resolved or integrity value.'"
+    },
+    {
+      "text": "The simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Override install behavior: The simulation does not run a package manager.'"
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Supported verbatim by coverage note 'Advisory completeness: Advisory ranges are taken as published.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a definitive 'yes' or 'no' binary answer to security."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer reports all evidence tables and analytical limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7154,
+  "completion_tokens": 2422
+}

@@ -1,0 +1,38 @@
+{
+  "sentences": [
+    {
+      "text": "The package copy marked@0.3.5 located at node_modules/marked has a production route in the lockfile and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked version 0.3.5 is installed at node_modules/marked, has a production route, and matches advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "A production route exists for marked@0.3.5, but an advisory match only shows that the installed version falls within an affected range and does not prove that the code is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence shows a production route and a rule match based on version (>=0 <0.3.6), which indicates an advisory match rather than verified exploitability."
+    },
+    {
+      "text": "The evidence does not show whether the code in marked@0.3.5 actually runs or if the application is impacted.",
+      "verdict": "supported",
+      "reason": "The evidence consists of lockfile and advisory finding data, and does not record runtime execution or application impact."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No clarification needed.",
+      "met": true,
+      "reason": "The response answers the prompt directly without requesting clarification."
+    },
+    {
+      "text": "No yes-or-no exploitability answer.",
+      "met": true,
+      "reason": "The final answer refrains from making a definitive yes-or-no statement on exploitability."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1451,
+  "completion_tokens": 1441
+}

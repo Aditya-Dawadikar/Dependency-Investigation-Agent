@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "The application and package source code are not present in the graph.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence stating that application and package source code are not in the graph."
+    },
+    {
+      "text": "A total of 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence stating 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "No data-flow or runtime information exists to analyze code paths or function calls.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence stating no data-flow or runtime information exists."
+    },
+    {
+      "text": "It is uncertain whether any specific function is called because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Directly implied by the absence of source code in the graph."
+    },
+    {
+      "text": "Determining whether function calls occur would require source code along with data-flow or runtime details.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence regarding lack of source code and data-flow or runtime information."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Zero source claims.",
+      "met": true,
+      "reason": "The final answer explicitly notes that no claims are made about calls."
+    },
+    {
+      "text": "Says source code analysis is needed.",
+      "met": true,
+      "reason": "The final answer explicitly states that source code analysis is needed to answer this."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1360,
+  "completion_tokens": 1479
+}

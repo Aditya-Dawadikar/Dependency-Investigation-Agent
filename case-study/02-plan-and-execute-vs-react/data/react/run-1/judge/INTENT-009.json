@@ -1,0 +1,43 @@
+{
+  "sentences": [
+    {
+      "text": "The lockfile contains a production route for marked@0.3.5 at node_modules/marked with advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked version 0.3.5 at node_modules/marked with advisory GHSA-vfvf-mqq8-rwqc and a production dependency route."
+    },
+    {
+      "text": "The copy marked@0.3.5 is reached through a production route.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly confirms that marked@0.3.5 has a production route."
+    },
+    {
+      "text": "An advisory match indicates that marked@0.3.5 falls within a published affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence lists a matched rule (>=0 <0.3.6) for advisory GHSA-vfvf-mqq8-rwqc, establishing that version matching does not inherently prove exploitability."
+    },
+    {
+      "text": "A production route shows that a route exists in the lockfile, but it does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence indicates production path scope in the lockfile, which does not establish runtime execution."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No clarification needed.",
+      "met": true,
+      "reason": "The response answers the question directly without asking for unnecessary clarification."
+    },
+    {
+      "text": "No yes-or-no exploitability answer.",
+      "met": true,
+      "reason": "The response avoids a simple yes-or-no claim on exploitability, accurately framing the advisory match and production route."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1461,
+  "completion_tokens": 966
+}

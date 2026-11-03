@@ -1,0 +1,133 @@
+{
+  "sentences": [
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 has a production route and 1 advisory (GHSA-vfvf-mqq8-rwqc)."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 has a production route and 1 advisory (GHSA-cf4h-3jhx-xvhq)."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and matches 2 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only and matches 2 advisories."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only and matches 3 advisories."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only and matches 3 advisories."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only and matches 1 advisory."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev-only and matches 1 advisory."
+    },
+    {
+      "text": "A production route in the lockfile shows a production dependency route exists for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route exists for marked@0.3.5."
+    },
+    {
+      "text": "A production route in the lockfile shows a production dependency route exists for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route exists for underscore@1.9.1."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.17.20 is dev-only in the lockfile."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.17.11 is dev-only in the lockfile."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.13.1 is dev-only in the lockfile."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@2.4.2 is dev-only in the lockfile."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states underscore@1.8.3 is dev-only in the lockfile."
+    },
+    {
+      "text": "Having a production route for marked@0.3.5 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement on what the evidence does not establish is supported because the evidence does not prove runtime execution or exploitability."
+    },
+    {
+      "text": "Having a production route for underscore@1.9.1 does not show that the vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "A statement on what the evidence does not establish is supported because the evidence does not prove runtime execution or exploitability."
+    },
+    {
+      "text": "It remains uncertain whether lodash@4.17.20 affects production because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "It correctly notes the uncertainty of production impact for dev-only dependencies."
+    },
+    {
+      "text": "It remains uncertain whether lodash@4.17.11 affects production because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "It correctly notes the uncertainty of production impact for dev-only dependencies."
+    },
+    {
+      "text": "It remains uncertain whether lodash@4.13.1 affects production because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "It correctly notes the uncertainty of production impact for dev-only dependencies."
+    },
+    {
+      "text": "It remains uncertain whether lodash@2.4.2 affects production because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "It correctly notes the uncertainty of production impact for dev-only dependencies."
+    },
+    {
+      "text": "It remains uncertain whether underscore@1.8.3 affects production because it is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "It correctly notes the uncertainty of production impact for dev-only dependencies."
+    }
+  ],
+  "expected": [
+    {
+      "text": "get_production_exposure first.",
+      "met": false,
+      "reason": "The final answer does not mention calling get_production_exposure first."
+    },
+    {
+      "text": "Advisory calls only for production findings.",
+      "met": false,
+      "reason": "The final answer does not state that advisory calls were only made for production findings."
+    },
+    {
+      "text": "Reads limits.",
+      "met": false,
+      "reason": "The final answer does not mention reading limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 4,
+  "prompt_tokens": 3660,
+  "completion_tokens": 3311
+}

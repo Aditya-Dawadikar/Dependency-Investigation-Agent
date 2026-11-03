@@ -1,0 +1,83 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly stated in the evidence under Coverage and Evidence quality."
+    },
+    {
+      "text": "One of 7 affected copies at node_modules/nyc/node_modules/lodash lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "Directly stated in the evidence under Evidence quality."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Directly stated in the evidence bullet for Bundled copy origin."
+    },
+    {
+      "text": "The investigation checks only the ingested advisories and accepts advisory ranges as published.",
+      "verdict": "supported",
+      "reason": "Directly supported by the bullets for Other vulnerabilities and Advisory completeness."
+    },
+    {
+      "text": "Vulnerable function usage remains uncertain because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Directly supported by the Vulnerable function use evidence bullet."
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Directly supported by the Input reachability evidence bullet."
+    },
+    {
+      "text": "Deployed contents remain unconfirmed because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Directly supported by the Deployed contents evidence bullet."
+    },
+    {
+      "text": "Dev tool presence at runtime is unknown because the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the Dev tool presence at runtime evidence bullet."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are uncertain because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the Mitigations evidence bullet."
+    },
+    {
+      "text": "Override install behavior is unverified because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Directly supported by the Override install behavior evidence bullet."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The answer clearly separates what is established from what remains uncertain in its sections."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The answer states that 3 of 804 installed packages are named."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The answer explicitly states that findings do not prove that the application is exploitable."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": false,
+      "reason": "The answer does not state that marked and underscore@1.9.1 are production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2162,
+  "completion_tokens": 2597
+}

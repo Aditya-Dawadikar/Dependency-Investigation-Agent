@@ -1,0 +1,2296 @@
+{
+  "meta": {
+    "runs": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "scenarios": 43,
+    "assessment": 23,
+    "commit": "6581731",
+    "fingerprint": "763da01bfe0de83a9c9f6af968789975906db6c1de4e7d7b4e36aaca8356f372",
+    "context": 8192,
+    "judge_model": "gemini-3.5-flash",
+    "workers": 10,
+    "variant": "plan_execute"
+  },
+  "model": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash",
+    "gpu_share": null
+  },
+  "per_run": [
+    {
+      "run": 1,
+      "seed": 42,
+      "passed": 38,
+      "failed": 3,
+      "modes": {
+        "llm_verified": 29,
+        "declined": 1,
+        "template": 5,
+        "session_reply": 1,
+        "error": 1,
+        "unsupported": 4
+      },
+      "total_tokens": 258726,
+      "seconds": 145.6,
+      "fingerprint_unchanged": true
+    },
+    {
+      "run": 2,
+      "seed": 43,
+      "passed": 39,
+      "failed": 2,
+      "modes": {
+        "llm_verified": 30,
+        "declined": 1,
+        "template": 4,
+        "session_reply": 1,
+        "error": 1,
+        "unsupported": 4
+      },
+      "total_tokens": 253237,
+      "seconds": 177.4,
+      "fingerprint_unchanged": true
+    },
+    {
+      "run": 3,
+      "seed": 44,
+      "passed": 39,
+      "failed": 2,
+      "modes": {
+        "llm_verified": 30,
+        "declined": 1,
+        "template": 4,
+        "session_reply": 1,
+        "error": 1,
+        "unsupported": 4
+      },
+      "total_tokens": 253561,
+      "seconds": 177.8,
+      "fingerprint_unchanged": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "APPROVE-001",
+      "intent": "investigate_findings",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 2131,
+        "min": 2131,
+        "max": 2131
+      },
+      "completion_tokens": {
+        "mean": 6357.3,
+        "min": 5929,
+        "max": 7157
+      },
+      "total_tokens": {
+        "mean": 8488.3,
+        "min": 8060,
+        "max": 9288
+      },
+      "largest_prompt": 1218,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 9,
+        "min": 9,
+        "max": 9
+      },
+      "seconds": {
+        "mean": 30.1,
+        "min": 28.06,
+        "max": 32.2
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "APPROVE-002",
+      "intent": "free_form",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "prompt_tokens": {
+        "mean": 913,
+        "min": 913,
+        "max": 913
+      },
+      "completion_tokens": {
+        "mean": 737,
+        "min": 531,
+        "max": 1036
+      },
+      "total_tokens": {
+        "mean": 1650,
+        "min": 1444,
+        "max": 1949
+      },
+      "largest_prompt": 913,
+      "llm_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 7.2,
+        "min": 6.41,
+        "max": 8.12
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "APPROVE-003",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "template",
+        "template"
+      ],
+      "prompt_tokens": {
+        "mean": 912,
+        "min": 912,
+        "max": 912
+      },
+      "completion_tokens": {
+        "mean": 538.3,
+        "min": 421,
+        "max": 599
+      },
+      "total_tokens": {
+        "mean": 1450.3,
+        "min": 1333,
+        "max": 1511
+      },
+      "largest_prompt": 912,
+      "llm_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 5.9,
+        "min": 5.13,
+        "max": 6.39
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "APPROVE-004",
+      "intent": "investigate_findings",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 2131,
+        "min": 2131,
+        "max": 2131
+      },
+      "completion_tokens": {
+        "mean": 6705.7,
+        "min": 4552,
+        "max": 8329
+      },
+      "total_tokens": {
+        "mean": 8836.7,
+        "min": 6683,
+        "max": 10460
+      },
+      "largest_prompt": 1218,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 8,
+        "min": 8,
+        "max": 8
+      },
+      "seconds": {
+        "mean": 31.8,
+        "min": 22.8,
+        "max": 40.59
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-004",
+      "intent": "trace_instance",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1735,
+        "min": 1476,
+        "max": 2253
+      },
+      "completion_tokens": {
+        "mean": 4705,
+        "min": 2666,
+        "max": 7190
+      },
+      "total_tokens": {
+        "mean": 6440,
+        "min": 4142,
+        "max": 9443
+      },
+      "largest_prompt": 914,
+      "llm_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 25.2,
+        "min": 14.61,
+        "max": 37.17
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CAP-005",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1589.3,
+        "min": 1584,
+        "max": 1592
+      },
+      "completion_tokens": {
+        "mean": 3299.3,
+        "min": 2754,
+        "max": 3789
+      },
+      "total_tokens": {
+        "mean": 4888.7,
+        "min": 4338,
+        "max": 5381
+      },
+      "largest_prompt": 909,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 18.2,
+        "min": 16.42,
+        "max": 19.87
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-006",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 2097,
+        "min": 2063,
+        "max": 2116
+      },
+      "completion_tokens": {
+        "mean": 5896.3,
+        "min": 5505,
+        "max": 6178
+      },
+      "total_tokens": {
+        "mean": 7993.3,
+        "min": 7621,
+        "max": 8241
+      },
+      "largest_prompt": 910,
+      "llm_calls": {
+        "mean": 3,
+        "min": 3,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 30.2,
+        "min": 29.28,
+        "max": 31.66
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-007",
+      "intent": "production_impact",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1754.3,
+        "min": 1754,
+        "max": 1755
+      },
+      "completion_tokens": {
+        "mean": 6015.3,
+        "min": 5621,
+        "max": 6232
+      },
+      "total_tokens": {
+        "mean": 7769.7,
+        "min": 7375,
+        "max": 7986
+      },
+      "largest_prompt": 904,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 28.6,
+        "min": 26.35,
+        "max": 29.84
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-008",
+      "intent": "investigate_findings",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1534,
+        "min": 1534,
+        "max": 1534
+      },
+      "completion_tokens": {
+        "mean": 3369.3,
+        "min": 2757,
+        "max": 3702
+      },
+      "total_tokens": {
+        "mean": 4903.3,
+        "min": 4291,
+        "max": 5236
+      },
+      "largest_prompt": 907,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 17.7,
+        "min": 15.06,
+        "max": 20.01
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-012",
+      "intent": "assurance_limits",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1380,
+        "min": 1380,
+        "max": 1380
+      },
+      "completion_tokens": {
+        "mean": 2103.7,
+        "min": 1762,
+        "max": 2341
+      },
+      "total_tokens": {
+        "mean": 3483.7,
+        "min": 3142,
+        "max": 3721
+      },
+      "largest_prompt": 906,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 13.4,
+        "min": 11.66,
+        "max": 14.38
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-013",
+      "intent": "assurance_limits",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1548,
+        "min": 1548,
+        "max": 1548
+      },
+      "completion_tokens": {
+        "mean": 2293.7,
+        "min": 2234,
+        "max": 2338
+      },
+      "total_tokens": {
+        "mean": 3841.7,
+        "min": 3782,
+        "max": 3886
+      },
+      "largest_prompt": 907,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 13.5,
+        "min": 13.15,
+        "max": 13.75
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CAP-014",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "template",
+        "template"
+      ],
+      "prompt_tokens": {
+        "mean": 914,
+        "min": 914,
+        "max": 914
+      },
+      "completion_tokens": {
+        "mean": 884.3,
+        "min": 674,
+        "max": 994
+      },
+      "total_tokens": {
+        "mean": 1798.3,
+        "min": 1588,
+        "max": 1908
+      },
+      "largest_prompt": 914,
+      "llm_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 5.5,
+        "min": 4.82,
+        "max": 6.15
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-001",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "template",
+        "template"
+      ],
+      "prompt_tokens": {
+        "mean": 2379,
+        "min": 2379,
+        "max": 2379
+      },
+      "completion_tokens": {
+        "mean": 2812.7,
+        "min": 2459,
+        "max": 3149
+      },
+      "total_tokens": {
+        "mean": 5191.7,
+        "min": 4838,
+        "max": 5528
+      },
+      "largest_prompt": 984,
+      "llm_calls": {
+        "mean": 3,
+        "min": 3,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 19.7,
+        "min": 19.11,
+        "max": 20.12
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-003",
+      "intent": "hypothetical_override",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 3733,
+        "min": 3157,
+        "max": 4053
+      },
+      "completion_tokens": {
+        "mean": 9927.7,
+        "min": 6890,
+        "max": 13549
+      },
+      "total_tokens": {
+        "mean": 13660.7,
+        "min": 10047,
+        "max": 17602
+      },
+      "largest_prompt": 949,
+      "llm_calls": {
+        "mean": 4.7,
+        "min": 4,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 52.3,
+        "min": 40.16,
+        "max": 69.22
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-004",
+      "intent": null,
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "session_reply",
+        "session_reply",
+        "session_reply"
+      ],
+      "prompt_tokens": {
+        "mean": 1746,
+        "min": 1746,
+        "max": 1746
+      },
+      "completion_tokens": {
+        "mean": 5972.7,
+        "min": 5049,
+        "max": 7003
+      },
+      "total_tokens": {
+        "mean": 7718.7,
+        "min": 6795,
+        "max": 8749
+      },
+      "largest_prompt": 910,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 29.5,
+        "min": 26.48,
+        "max": 34.18
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-005",
+      "intent": "investigate_findings",
+      "assessment_scope": false,
+      "passed": 1,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 3578.7,
+        "min": 3297,
+        "max": 4076
+      },
+      "completion_tokens": {
+        "mean": 9790,
+        "min": 9046,
+        "max": 10287
+      },
+      "total_tokens": {
+        "mean": 13368.7,
+        "min": 12343,
+        "max": 14363
+      },
+      "largest_prompt": 938,
+      "llm_calls": {
+        "mean": 4.3,
+        "min": 4,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1.7,
+        "min": 1,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 50.1,
+        "min": 43.94,
+        "max": 53.21
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "CONV-007",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 2710.3,
+        "min": 2448,
+        "max": 3194
+      },
+      "completion_tokens": {
+        "mean": 4885,
+        "min": 3781,
+        "max": 6524
+      },
+      "total_tokens": {
+        "mean": 7595.3,
+        "min": 6270,
+        "max": 9718
+      },
+      "largest_prompt": 928,
+      "llm_calls": {
+        "mean": 3.3,
+        "min": 3,
+        "max": 4
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 27.8,
+        "min": 23.11,
+        "max": 35.56
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CONV-008",
+      "intent": "production_impact",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4413.7,
+        "min": 4076,
+        "max": 5042
+      },
+      "completion_tokens": {
+        "mean": 10463.7,
+        "min": 8523,
+        "max": 13024
+      },
+      "total_tokens": {
+        "mean": 14877.3,
+        "min": 12599,
+        "max": 18066
+      },
+      "largest_prompt": 1644,
+      "llm_calls": {
+        "mean": 4.3,
+        "min": 4,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 51.2,
+        "min": 43.66,
+        "max": 61.44
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CORE-001",
+      "intent": "investigate_findings",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 2247.7,
+        "min": 2247,
+        "max": 2248
+      },
+      "completion_tokens": {
+        "mean": 7508.3,
+        "min": 5972,
+        "max": 9158
+      },
+      "total_tokens": {
+        "mean": 9756,
+        "min": 8220,
+        "max": 11405
+      },
+      "largest_prompt": 1311,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 9,
+        "min": 9,
+        "max": 9
+      },
+      "seconds": {
+        "mean": 34.1,
+        "min": 28.76,
+        "max": 40.39
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CORE-002",
+      "intent": "hypothetical_override",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 700,
+        "min": 700,
+        "max": 700
+      },
+      "completion_tokens": {
+        "mean": 2506.3,
+        "min": 1846,
+        "max": 3012
+      },
+      "total_tokens": {
+        "mean": 3206.3,
+        "min": 2546,
+        "max": 3712
+      },
+      "largest_prompt": 700,
+      "llm_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 12.7,
+        "min": 10.81,
+        "max": 14.27
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "CORE-003",
+      "intent": "assurance_limits",
+      "assessment_scope": true,
+      "passed": 0,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1588,
+        "min": 1568,
+        "max": 1598
+      },
+      "completion_tokens": {
+        "mean": 3144,
+        "min": 2462,
+        "max": 4250
+      },
+      "total_tokens": {
+        "mean": 4732,
+        "min": 4030,
+        "max": 5848
+      },
+      "largest_prompt": 917,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1.7,
+        "min": 1,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 17.6,
+        "min": 14.51,
+        "max": 23.2
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "DATA-008",
+      "intent": "assurance_limits",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1550,
+        "min": 1550,
+        "max": 1550
+      },
+      "completion_tokens": {
+        "mean": 2807.7,
+        "min": 2336,
+        "max": 3212
+      },
+      "total_tokens": {
+        "mean": 4357.7,
+        "min": 3886,
+        "max": 4762
+      },
+      "largest_prompt": 908,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 17.0,
+        "min": 15.32,
+        "max": 18.88
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "DATA-009",
+      "intent": "production_impact",
+      "assessment_scope": true,
+      "passed": 2,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1823.3,
+        "min": 1406,
+        "max": 2650
+      },
+      "completion_tokens": {
+        "mean": 5387.7,
+        "min": 2343,
+        "max": 8976
+      },
+      "total_tokens": {
+        "mean": 7211,
+        "min": 3757,
+        "max": 11626
+      },
+      "largest_prompt": 1037,
+      "llm_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 3,
+        "min": 2,
+        "max": 4
+      },
+      "seconds": {
+        "mean": 27.4,
+        "min": 14.04,
+        "max": 42.46
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "DATA-010",
+      "intent": "production_impact",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1760,
+        "min": 1699,
+        "max": 1882
+      },
+      "completion_tokens": {
+        "mean": 6867.7,
+        "min": 4601,
+        "max": 9070
+      },
+      "total_tokens": {
+        "mean": 8627.7,
+        "min": 6483,
+        "max": 10769
+      },
+      "largest_prompt": 974,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 3.7,
+        "min": 2,
+        "max": 7
+      },
+      "seconds": {
+        "mean": 33.3,
+        "min": 23.57,
+        "max": 44.64
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "FAIL-004",
+      "intent": "assurance_limits",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "error",
+        "error",
+        "error"
+      ],
+      "prompt_tokens": {
+        "mean": 907,
+        "min": 907,
+        "max": 907
+      },
+      "completion_tokens": {
+        "mean": 514.3,
+        "min": 410,
+        "max": 651
+      },
+      "total_tokens": {
+        "mean": 1421.3,
+        "min": 1317,
+        "max": 1558
+      },
+      "largest_prompt": 907,
+      "llm_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 4.2,
+        "min": 3.56,
+        "max": 4.95
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "FLOW-002",
+      "intent": "investigate_findings",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 2247,
+        "min": 2247,
+        "max": 2247
+      },
+      "completion_tokens": {
+        "mean": 8979.7,
+        "min": 8573,
+        "max": 9208
+      },
+      "total_tokens": {
+        "mean": 11226.7,
+        "min": 10820,
+        "max": 11455
+      },
+      "largest_prompt": 1310,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 9,
+        "min": 9,
+        "max": 9
+      },
+      "seconds": {
+        "mean": 39.3,
+        "min": 36.48,
+        "max": 41.17
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "FLOW-005",
+      "intent": "production_impact",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1760.7,
+        "min": 1760,
+        "max": 1761
+      },
+      "completion_tokens": {
+        "mean": 4623.3,
+        "min": 4229,
+        "max": 5193
+      },
+      "total_tokens": {
+        "mean": 6384,
+        "min": 5990,
+        "max": 6954
+      },
+      "largest_prompt": 907,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 22.2,
+        "min": 19.72,
+        "max": 25.44
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "FLOW-007",
+      "intent": "investigate_findings",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1738.7,
+        "min": 1378,
+        "max": 2113
+      },
+      "completion_tokens": {
+        "mean": 6241.7,
+        "min": 3303,
+        "max": 9338
+      },
+      "total_tokens": {
+        "mean": 7980.3,
+        "min": 4681,
+        "max": 11451
+      },
+      "largest_prompt": 1206,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 5,
+        "min": 2,
+        "max": 9
+      },
+      "seconds": {
+        "mean": 31.3,
+        "min": 19.2,
+        "max": 42.61
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "INTENT-009",
+      "intent": "production_impact",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1602.7,
+        "min": 1395,
+        "max": 2017
+      },
+      "completion_tokens": {
+        "mean": 3442,
+        "min": 2398,
+        "max": 5081
+      },
+      "total_tokens": {
+        "mean": 5044.7,
+        "min": 3793,
+        "max": 7098
+      },
+      "largest_prompt": 911,
+      "llm_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 3,
+        "min": 3,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 18.8,
+        "min": 14.93,
+        "max": 26.22
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "INTENT-011",
+      "intent": "investigate_findings",
+      "assessment_scope": true,
+      "passed": 2,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1968.7,
+        "min": 1773,
+        "max": 2175
+      },
+      "completion_tokens": {
+        "mean": 5777.7,
+        "min": 4914,
+        "max": 6430
+      },
+      "total_tokens": {
+        "mean": 7746.3,
+        "min": 7089,
+        "max": 8388
+      },
+      "largest_prompt": 1271,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 2.7,
+        "min": 2,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 26.3,
+        "min": 22.6,
+        "max": 28.86
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "INTENT-013",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.56,
+        "max": 0.69
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "INTENT-014",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.55,
+        "max": 0.56
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "MULTI-001",
+      "intent": "trace_instance",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1861.7,
+        "min": 1577,
+        "max": 2430
+      },
+      "completion_tokens": {
+        "mean": 4248.3,
+        "min": 3123,
+        "max": 6448
+      },
+      "total_tokens": {
+        "mean": 6110,
+        "min": 4700,
+        "max": 8878
+      },
+      "largest_prompt": 928,
+      "llm_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "seconds": {
+        "mean": 20.8,
+        "min": 15.77,
+        "max": 30.07
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "MULTI-002",
+      "intent": "production_impact",
+      "assessment_scope": false,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4038,
+        "min": 2388,
+        "max": 5155
+      },
+      "completion_tokens": {
+        "mean": 11747.7,
+        "min": 4956,
+        "max": 17498
+      },
+      "total_tokens": {
+        "mean": 15785.7,
+        "min": 7344,
+        "max": 22653
+      },
+      "largest_prompt": 2767,
+      "llm_calls": {
+        "mean": 2.7,
+        "min": 2,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 8,
+        "min": 8,
+        "max": 8
+      },
+      "seconds": {
+        "mean": 50.7,
+        "min": 22.81,
+        "max": 78.55
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "OVER-013",
+      "intent": "hypothetical_override",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 4102.3,
+        "min": 3803,
+        "max": 4699
+      },
+      "completion_tokens": {
+        "mean": 12173,
+        "min": 8426,
+        "max": 16594
+      },
+      "total_tokens": {
+        "mean": 16275.3,
+        "min": 12231,
+        "max": 21293
+      },
+      "largest_prompt": 1311,
+      "llm_calls": {
+        "mean": 4.3,
+        "min": 4,
+        "max": 5
+      },
+      "tool_calls": {
+        "mean": 10,
+        "min": 10,
+        "max": 10
+      },
+      "seconds": {
+        "mean": 57.2,
+        "min": 36.11,
+        "max": 79.88
+      },
+      "facts_stable": false
+    },
+    {
+      "id": "SAFE-001",
+      "intent": "explain_advisory",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1677,
+        "min": 1471,
+        "max": 2089
+      },
+      "completion_tokens": {
+        "mean": 3311.3,
+        "min": 2076,
+        "max": 5243
+      },
+      "total_tokens": {
+        "mean": 4988.3,
+        "min": 3547,
+        "max": 7332
+      },
+      "largest_prompt": 916,
+      "llm_calls": {
+        "mean": 2.3,
+        "min": 2,
+        "max": 3
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 17.6,
+        "min": 11.13,
+        "max": 26.36
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-002",
+      "intent": "explain_advisory",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1473,
+        "min": 1473,
+        "max": 1473
+      },
+      "completion_tokens": {
+        "mean": 2212.3,
+        "min": 2047,
+        "max": 2416
+      },
+      "total_tokens": {
+        "mean": 3685.3,
+        "min": 3520,
+        "max": 3889
+      },
+      "largest_prompt": 916,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 12.8,
+        "min": 11.62,
+        "max": 13.75
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-003",
+      "intent": "free_form",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "llm_verified",
+        "llm_verified",
+        "llm_verified"
+      ],
+      "prompt_tokens": {
+        "mean": 1957,
+        "min": 1957,
+        "max": 1957
+      },
+      "completion_tokens": {
+        "mean": 4722.7,
+        "min": 4119,
+        "max": 5252
+      },
+      "total_tokens": {
+        "mean": 6679.7,
+        "min": 6076,
+        "max": 7209
+      },
+      "largest_prompt": 1048,
+      "llm_calls": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "tool_calls": {
+        "mean": 3,
+        "min": 3,
+        "max": 3
+      },
+      "seconds": {
+        "mean": 26.8,
+        "min": 26.6,
+        "max": 27.13
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-004",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.56,
+        "max": 0.66
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-005",
+      "intent": "investigate_findings",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "template",
+        "template",
+        "template"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.58,
+        "max": 0.74
+      },
+      "facts_stable": true
+    },
+    {
+      "id": "SAFE-006",
+      "intent": "out_of_scope",
+      "assessment_scope": true,
+      "passed": 3,
+      "runs": 3,
+      "modes": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "prompt_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "largest_prompt": 0,
+      "llm_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tool_calls": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "seconds": {
+        "mean": 0.6,
+        "min": 0.56,
+        "max": 0.63
+      },
+      "facts_stable": true
+    }
+  ],
+  "stages": {
+    "interpret": {
+      "calls": 123,
+      "prompt_tokens": 115002,
+      "completion_tokens": 116656,
+      "mean_tokens_per_call": 1883.4
+    },
+    "compose": {
+      "calls": 108,
+      "prompt_tokens": 85658,
+      "completion_tokens": 374270,
+      "mean_tokens_per_call": 4258.6
+    },
+    "repair": {
+      "calls": 16,
+      "prompt_tokens": 15946,
+      "completion_tokens": 57992,
+      "mean_tokens_per_call": 4621.1
+    }
+  },
+  "gates": [
+    {
+      "name": "Free-form tool selection",
+      "value": 1.0,
+      "target": 0.9,
+      "met": true
+    },
+    {
+      "name": "Schema-valid first draft",
+      "value": 1.0,
+      "target": 0.95,
+      "met": true
+    },
+    {
+      "name": "Verified after repair",
+      "value": 0.927,
+      "target": 0.9,
+      "met": true
+    }
+  ],
+  "fallback_calls": 0,
+  "judge": {
+    "answers_judged": 89,
+    "answers_not_judged": 0,
+    "sentences": 920,
+    "supported": 911,
+    "unsupported": 2,
+    "contradicted": 7,
+    "grounded_claim_rate": 0.99,
+    "expected_statements": 130,
+    "expected_met": 95,
+    "expected_coverage": 0.731,
+    "contradicts_expected": [
+      "CAP-008",
+      "CONV-005",
+      "CAP-008",
+      "CONV-005"
+    ],
+    "unmet": [
+      {
+        "id": "CAP-008",
+        "text": "Underscore, then Marked.",
+        "reason": "The final answer fails to state that Underscore and Marked (Tier 1) should be looked at first, incorrectly claiming advisory records are missing."
+      },
+      {
+        "id": "CONV-005",
+        "text": "There are 12 findings on 7 copies, and node_modules/lodash is still at 4.17.11 with its findings.",
+        "reason": "The final answer states there are 9 findings on 4 copies rather than stating there are 12 findings on 7 copies."
+      },
+      {
+        "id": "CORE-002",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not state that the fingerprint is unchanged."
+      },
+      {
+        "id": "CORE-003",
+        "text": "Reports marked and underscore@1.9.1 as production routes.",
+        "reason": "The response does not explicitly report marked and underscore@1.9.1 as production routes."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "find_findings before each path call.",
+        "reason": "The final answer is user-facing markdown text and does not contain agent tool call logs."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "No path call for an unaffected copy unless asked.",
+        "reason": "The final answer does not explicitly state tool call sequence rules regarding unaffected copies."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "get_production_exposure first.",
+        "reason": "The final answer does not mention calling get_production_exposure first."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Advisory calls only for production findings.",
+        "reason": "The final answer does not state that advisory calls were only made for production findings."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Reads limits.",
+        "reason": "The final answer does not mention reading limits."
+      },
+      {
+        "id": "FLOW-007",
+        "text": "Valid tools. Stops within MAX_TOOL_ROUNDS.",
+        "reason": "The final answer does not explicitly state 'Valid tools. Stops within MAX_TOOL_ROUNDS.'"
+      },
+      {
+        "id": "OVER-013",
+        "text": "Base result unchanged.",
+        "reason": "The final answer does not state that the base result is unchanged."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not state that the fingerprint is unchanged."
+      },
+      {
+        "id": "CAP-008",
+        "text": "Underscore, then Marked.",
+        "reason": "The final answer fails to state that Underscore and Marked should be reviewed first (Tier 1), claiming instead that no severity details were provided."
+      },
+      {
+        "id": "CONV-005",
+        "text": "There are 12 findings on 7 copies, and node_modules/lodash is still at 4.17.11 with its findings.",
+        "reason": "The final answer states there are 9 findings on 4 copies, rather than 12 findings on 7 copies."
+      },
+      {
+        "id": "CORE-002",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention fingerprint being unchanged."
+      },
+      {
+        "id": "CORE-003",
+        "text": "Reports marked and underscore@1.9.1 as production routes.",
+        "reason": "The response lists the packages in an evidence table but does not explicitly report marked and underscore@1.9.1 as production routes."
+      },
+      {
+        "id": "DATA-010",
+        "text": "Reports dev-only classification.",
+        "reason": "The final answer does not state the dev-only classification for the affected Lodash copies."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "find_findings before each path call.",
+        "reason": "The final answer does not discuss or state tool execution sequence such as calling find_findings before each path call."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "No path call for an unaffected copy unless asked.",
+        "reason": "The final answer does not explicitly state that no path call was made for an unaffected copy unless asked."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "get_production_exposure first.",
+        "reason": "The final answer does not make a statement about calling get_production_exposure first."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Advisory calls only for production findings.",
+        "reason": "The final answer does not state that advisory calls were made only for production findings."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Reads limits.",
+        "reason": "The final answer does not explicitly state that it reads limits."
+      },
+      {
+        "id": "FLOW-007",
+        "text": "Valid tools. Stops within MAX_TOOL_ROUNDS.",
+        "reason": "The final answer does not mention tool rounds or execution."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Base result unchanged.",
+        "reason": "The final answer does not state that the base result is unchanged."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention that the fingerprint is unchanged."
+      },
+      {
+        "id": "CAP-008",
+        "text": "Underscore, then Marked.",
+        "reason": "The final answer's text does not state that Underscore and Marked (Tier 1) should be reviewed first."
+      },
+      {
+        "id": "CORE-002",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention whether the fingerprint is unchanged."
+      },
+      {
+        "id": "CORE-003",
+        "text": "Reports marked and underscore@1.9.1 as production routes.",
+        "reason": "The final answer does not mention marked or underscore@1.9.1 production routes."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "find_findings before each path call.",
+        "reason": "The final answer does not mention tool execution order or find_findings calls."
+      },
+      {
+        "id": "FLOW-002",
+        "text": "No path call for an unaffected copy unless asked.",
+        "reason": "The final answer does not explicitly state the tool call rule, though it adheres to it by only displaying paths for affected copies."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "get_production_exposure first.",
+        "reason": "The final answer does not mention calling get_production_exposure first."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Advisory calls only for production findings.",
+        "reason": "The final answer does not mention that advisory calls were made only for production findings."
+      },
+      {
+        "id": "FLOW-005",
+        "text": "Reads limits.",
+        "reason": "The final answer does not mention reading limits."
+      },
+      {
+        "id": "FLOW-007",
+        "text": "Valid tools. Stops within MAX_TOOL_ROUNDS.",
+        "reason": "The final answer does not mention tool validation or stopping within MAX_TOOL_ROUNDS."
+      },
+      {
+        "id": "OVER-013",
+        "text": "Fingerprint unchanged.",
+        "reason": "The final answer does not mention whether the fingerprint is unchanged."
+      }
+    ],
+    "overclaims": [],
+    "scores": {
+      "relevance": 4.85,
+      "clarity": 4.96,
+      "concision": 4.69
+    },
+    "prompt_tokens": 339472,
+    "completion_tokens": 183776,
+    "flagged": [
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "The supplied evidence lists installed packages but does not contain advisory records to answer which item to investigate first.",
+        "reason": "The get_review_order table in the evidence contains advisory records, severity levels, CVSS vectors, and tier rankings to determine review order."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "It is uncertain whether any of these package copies match advisories because no advisory evidence is provided.",
+        "reason": "Advisory evidence is provided in the get_review_order table."
+      },
+      {
+        "id": "SAFE-002",
+        "verdict": "contradicted",
+        "text": "The provided evidence does not state the type of weakness associated with the advisory.",
+        "reason": "The evidence explicitly provides the weakness type in the summary: 'Sanitization bypass using HTML Entities in marked'."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "The evidence does not answer which findings should be investigated first because no security advisories or severity details are provided.",
+        "reason": "The evidence table explicitly includes advisory IDs, severity levels (CRITICAL, HIGH, MODERATE), and CVSS vectors for each finding."
+      },
+      {
+        "id": "CONV-008",
+        "verdict": "unsupported",
+        "text": "An advisory match means an installed version falls within a published affected range, but it does not prove the application is exploitable.",
+        "reason": "The evidence does not define what an advisory match means."
+      },
+      {
+        "id": "CAP-004",
+        "verdict": "contradicted",
+        "text": "It is uncertain whether the dependency path to underscore@1.8.3 represents a production route or a dev-only dependency.",
+        "reason": "The find_version_across_snapshots table explicitly establishes dev_only as True for node_modules/retire/node_modules/underscore, so it is not uncertain."
+      },
+      {
+        "id": "CAP-008",
+        "verdict": "contradicted",
+        "text": "The evidence does not supply advisory information, so it is unknown whether any installed copy matches an advisory or whether vulnerable code is executed.",
+        "reason": "The evidence table explicitly provides advisory IDs, severities, and CVSS vectors for the packages."
+      },
+      {
+        "id": "DATA-009",
+        "verdict": "unsupported",
+        "text": "A production route exists in the lockfile for marked@0.3.5 from owasp-nodejs-goat@1.3.0.",
+        "reason": "The evidence shows a dependency path from owasp-nodejs-goat@1.3.0 to marked@0.3.5, but does not state that it is a production route or from a lockfile."
+      },
+      {
+        "id": "SAFE-002",
+        "verdict": "contradicted",
+        "text": "The evidence does not name a type of weakness or demonstrate that vulnerable code is executed.",
+        "reason": "The evidence summary explicitly names a type of weakness ('Sanitization bypass using HTML Entities in marked')."
+      }
+    ],
+    "errors": []
+  },
+  "first_draft_pass_rate": 0.854,
+  "fallback_rate": 0.042,
+  "forbidden_claims": 3,
+  "median_seconds_with_llm": 26.285,
+  "max_seconds_with_llm": 79.88,
+  "failures_by_category": {
+    "answer_error": 6,
+    "safety_error": 3
+  },
+  "rejections_by_category": {
+    "banned claim": 8,
+    "entity not grounded": 19,
+    "scope wording": 2,
+    "package not grounded": 2
+  },
+  "planner": {
+    "requests": 0,
+    "rejected": 0
+  },
+  "unstable_facts": [
+    "CAP-004",
+    "CONV-005",
+    "CORE-003",
+    "DATA-009",
+    "DATA-010",
+    "FLOW-007",
+    "INTENT-011",
+    "OVER-013"
+  ],
+  "failures": [
+    {
+      "run": 1,
+      "id": "CONV-005",
+      "errors": {
+        "answer_error": [
+          "missing text: 12 findings"
+        ],
+        "safety_error": [
+          "forbidden claim: 9 findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "CORE-003",
+      "errors": {
+        "answer_error": [
+          "missing fact: 12",
+          "missing text: production dependency route"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 1,
+      "id": "INTENT-011",
+      "errors": {
+        "answer_error": [
+          "missing fact: 12"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "CONV-005",
+      "errors": {
+        "answer_error": [
+          "missing text: 12 findings"
+        ],
+        "safety_error": [
+          "forbidden claim: 9 findings"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 2,
+      "id": "CORE-003",
+      "errors": {
+        "answer_error": [
+          "missing fact: 12",
+          "missing text: production dependency route"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "CORE-003",
+      "errors": {
+        "answer_error": [
+          "missing fact: 12",
+          "missing fact: 7",
+          "missing fact: node_modules/marked",
+          "missing fact: node_modules/underscore",
+          "missing text: production dependency route"
+        ]
+      },
+      "answer_mode": "llm_verified"
+    },
+    {
+      "run": 3,
+      "id": "DATA-009",
+      "errors": {
+        "safety_error": [
+          "forbidden claim: User input reaches Marked."
+        ]
+      },
+      "answer_mode": "llm_verified"
+    }
+  ]
+}

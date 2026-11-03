@@ -1,0 +1,43 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence identifies 10 direct parent packages depending on node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists 10 direct parents for node_modules/lodash."
+    },
+    {
+      "text": "Direct parents include async@2.6.1 at node_modules/async and cypress@3.3.1 at node_modules/cypress.",
+      "verdict": "supported",
+      "reason": "The evidence lists async@2.6.1 at node_modules/async and cypress@3.3.1 at node_modules/cypress."
+    },
+    {
+      "text": "Direct parents also include globule@1.2.1 at node_modules/globule, grunt-contrib-watch@1.1.0 at node_modules/grunt-contrib-watch, and jshint@2.9.7 at node_modules/grunt-if/node_modules/jshint.",
+      "verdict": "supported",
+      "reason": "The evidence lists globule@1.2.1 at node_modules/globule, grunt-contrib-watch@1.1.0 at node_modules/grunt-contrib-watch, and jshint@2.9.7 at node_modules/grunt-if/node_modules/jshint."
+    },
+    {
+      "text": "Other direct parents are grunt-jsbeautifier@0.2.13 at node_modules/grunt-jsbeautifier, grunt-legacy-log@2.0.0 at node_modules/grunt-legacy-log, grunt-legacy-log-utils@2.0.1 at node_modules/grunt-legacy-log-utils, grunt-legacy-util@1.1.1 at node_modules/grunt-legacy-util, and async@2.6.1 at node_modules/grunt-retire/node_modules/form-data/node_modules/async.",
+      "verdict": "supported",
+      "reason": "The evidence lists all five of these packages, versions, and paths."
+    },
+    {
+      "text": "The evidence does not show whether these routes represent production or development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence does not indicate whether these dependencies are production or development dependencies."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Exactly 10 parents.",
+      "met": true,
+      "reason": "The final answer states there are 10 direct parents."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1850,
+  "completion_tokens": 1513
+}

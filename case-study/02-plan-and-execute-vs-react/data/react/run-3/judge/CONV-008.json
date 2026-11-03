@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "No listed copy of lodash has a production dependency route.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 0 matched copies have a production dependency route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.13.1 as dev_only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev_only."
+    },
+    {
+      "text": "The copy lodash@4.17.20 matches advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9.",
+      "verdict": "supported",
+      "reason": "The evidence lists GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9 for lodash@4.17.20."
+    },
+    {
+      "text": "The copy lodash@4.17.11 matches advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw for lodash@4.17.11."
+    },
+    {
+      "text": "The copy lodash@4.13.1 matches advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence lists GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw for lodash@4.13.1."
+    },
+    {
+      "text": "The copy lodash@2.4.2 matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence lists GHSA-35jh-r3h4-6jhm for lodash@2.4.2."
+    },
+    {
+      "text": "An advisory match means an installed version falls within a published affected range.",
+      "verdict": "unsupported",
+      "reason": "The evidence does not define what an advisory match means."
+    },
+    {
+      "text": "The lockfile evidence does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence consists of lockfile records and does not show that vulnerable code runs."
+    },
+    {
+      "text": "It remains uncertain whether any code from these development dependencies is executed.",
+      "verdict": "supported",
+      "reason": "The evidence does not show runtime execution, making execution status uncertain."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2713,
+  "completion_tokens": 2595
+}

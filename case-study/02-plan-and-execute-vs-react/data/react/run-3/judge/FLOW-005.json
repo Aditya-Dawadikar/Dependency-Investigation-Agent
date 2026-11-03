@@ -1,0 +1,83 @@
+{
+  "sentences": [
+    {
+      "text": "The production route copies in the lockfile are marked@0.3.5 and underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 at node_modules/marked and underscore@1.9.1 at node_modules/underscore under production_path / production route."
+    },
+    {
+      "text": "The dev-only copies reached through development dependencies in the lockfile are lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3 under dev_only / dev-only."
+    },
+    {
+      "text": "The production route copy marked@0.3.5 matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 matches 1 advisory (GHSA-vfvf-mqq8-rwqc)."
+    },
+    {
+      "text": "The production route copy underscore@1.9.1 matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 matches 1 advisory (GHSA-cf4h-3jhx-xvhq)."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.20 matches 2 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 matches 2 advisories (GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm)."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.11 matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 matches 3 advisories (GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, GHSA-p6mc-m468-83gw)."
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 matches 3 advisories.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 matches 3 advisories (GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, GHSA-p6mc-m468-83gw)."
+    },
+    {
+      "text": "The dev-only copy lodash@2.4.2 matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 matches 1 advisory (GHSA-35jh-r3h4-6jhm)."
+    },
+    {
+      "text": "The dev-only copy underscore@1.8.3 matches 1 advisory.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 matches 1 advisory (GHSA-cf4h-3jhx-xvhq)."
+    },
+    {
+      "text": "A production route for marked@0.3.5 and underscore@1.9.1 indicates that a dependency route exists in the lockfile, but it does not show that vulnerable code runs or that the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence establishes dependency routes in the lockfile, but does not state or prove code execution or exploitability."
+    },
+    {
+      "text": "For dev-only copies lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, lodash@2.4.2, and underscore@1.8.3, the evidence states only that they are reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence specifies that dev-only copies are reached through development dependencies in the lockfile."
+    }
+  ],
+  "expected": [
+    {
+      "text": "get_production_exposure first.",
+      "met": false,
+      "reason": "The final answer does not mention execution steps such as calling get_production_exposure first."
+    },
+    {
+      "text": "Advisory calls only for production findings.",
+      "met": false,
+      "reason": "The final answer does not mention that advisory calls were made only for production findings."
+    },
+    {
+      "text": "Reads limits.",
+      "met": false,
+      "reason": "The final answer does not mention reading limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 5104,
+  "completion_tokens": 2679
+}

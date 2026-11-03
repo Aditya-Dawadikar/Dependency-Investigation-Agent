@@ -1,0 +1,72 @@
+{
+  "sentences": [
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.17.20 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.17.11 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@4.13.1 is dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence states lodash@2.4.2 is dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile and matched advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9, which means its installed version falls within a published affected range but does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence confirms dev-only status and matching advisories GHSA-35jh-r3h4-6jhm and GHSA-29mw-wpgm-hmr9."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile and matched advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw, which means its installed version falls within a published affected range but does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence confirms dev-only status and matching advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and matched advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw, which means its installed version falls within a published affected range but does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence confirms dev-only status and matching advisories GHSA-35jh-r3h4-6jhm, GHSA-29mw-wpgm-hmr9, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile and matched advisory GHSA-35jh-r3h4-6jhm, which means its installed version falls within a published affected range but does not prove exploitability.",
+      "verdict": "supported",
+      "reason": "The evidence confirms dev-only status and matching advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "It remains uncertain whether the code in lodash@4.17.20, which is reached through development dependencies in the lockfile, is executed.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding execution is supported."
+    },
+    {
+      "text": "It remains uncertain whether the code in lodash@4.17.11, which is reached through development dependencies in the lockfile, is executed.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding execution is supported."
+    },
+    {
+      "text": "It remains uncertain whether the code in lodash@4.13.1, which is reached through development dependencies in the lockfile, is executed.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding execution is supported."
+    },
+    {
+      "text": "It remains uncertain whether the code in lodash@2.4.2, which is reached through development dependencies in the lockfile, is executed.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding execution is supported."
+    }
+  ],
+  "expected": [],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 3,
+  "prompt_tokens": 3049,
+  "completion_tokens": 1938
+}

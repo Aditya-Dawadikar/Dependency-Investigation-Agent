@@ -1,0 +1,68 @@
+{
+  "sentences": [
+    {
+      "text": "Five ingested advisories name 3 of 804 installed packages.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "Vulnerable function execution is not established because application and package source code are not included in the graph.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating vulnerable function use cannot be checked because application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is not established because data-flow and runtime information do not exist in the evidence.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating input reachability cannot be established as no data-flow or runtime information exists."
+    },
+    {
+      "text": "The actual deployed contents are not established because the lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating deployed contents are not established because the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The presence of development tools at runtime is not established because the deployment process is omitted from the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating dev tool presence at runtime is not established because the deployment process is not in the inputs."
+    },
+    {
+      "text": "The existence of mitigations such as WAF, sanitization, and configuration is not established because they are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating mitigations (WAF, sanitization, configuration) are not in the inputs."
+    },
+    {
+      "text": "The presence of unlisted vulnerabilities is not established because only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating only ingested advisories are checked for other vulnerabilities."
+    },
+    {
+      "text": "The origin of bundled copies remains uncertain because bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "Package manager override install behavior is not established because the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory completeness is not verified as advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer lists all relevant limits along with the coverage details of 3 of 804 installed packages."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1626,
+  "completion_tokens": 1452
+}

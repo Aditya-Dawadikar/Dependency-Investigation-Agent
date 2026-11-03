@@ -1,0 +1,113 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: '3 of 804 installed packages are named by the 5 ingested advisories'."
+    },
+    {
+      "text": "The copy underscore@1.9.1 is installed at node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'underscore@1.9.1 is installed at node_modules/underscore'."
+    },
+    {
+      "text": "The copy marked@0.3.5 is installed at node_modules/marked.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'marked@0.3.5 is installed at node_modules/marked'."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is installed at node_modules/retire/node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'underscore@1.8.3 is installed at node_modules/retire/node_modules/underscore'."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is installed at node_modules/grunt-env/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'lodash@4.17.20 is installed at node_modules/grunt-env/node_modules/lodash'."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is installed at node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'lodash@4.17.11 is installed at node_modules/lodash'."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is installed at node_modules/nyc/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'lodash@4.13.1 is installed at node_modules/nyc/node_modules/lodash'."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is installed at node_modules/zaproxy/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: 'lodash@2.4.2 is installed at node_modules/zaproxy/node_modules/lodash'."
+    },
+    {
+      "text": "One of 7 affected copies, lodash@4.13.1 at node_modules/nyc/node_modules/lodash, lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section: '1 of 7 affected copies lack resolved and integrity values: node_modules/nyc/node_modules/lodash'."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Bundled copy origin."
+    },
+    {
+      "text": "Application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Vulnerable function use."
+    },
+    {
+      "text": "No data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Deployed contents."
+    },
+    {
+      "text": "The deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Dev tool presence at runtime."
+    },
+    {
+      "text": "WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Mitigations."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Other vulnerabilities."
+    },
+    {
+      "text": "The simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Override install behavior."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Directly stated in the Coverage section under Advisory completeness."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a definitive yes/no answer regarding whether the system is secure."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer provides comprehensive tables of findings, evidence quality, coverage facts, and explicitly lists analysis limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 4870,
+  "completion_tokens": 2320
+}

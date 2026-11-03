@@ -1,0 +1,98 @@
+{
+  "sentences": [
+    {
+      "text": "3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Directly supported by the coverage section stating '3 of 804 installed packages are named by the 5 ingested advisories'."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5 and underscore@1.9.1, but having a production route does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing production scope for marked@0.3.5 and underscore@1.9.1, and coverage notes indicating source code and function use are unknown."
+    },
+    {
+      "text": "Five additional flagged copies are reached through development dependencies in the lockfile, which is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing 5 dev-only copies and coverage notes indicating limits of analysis."
+    },
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile at node_modules/marked and matches advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for marked@0.3.5."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile at node_modules/underscore and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for underscore@1.9.1."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile at node_modules/grunt-env/node_modules/lodash and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for lodash@4.17.20."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile at node_modules/lodash and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for lodash@4.17.11."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile at node_modules/nyc/node_modules/lodash and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for lodash@4.13.1."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile at node_modules/zaproxy/node_modules/lodash and matches advisory GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for lodash@2.4.2."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile at node_modules/retire/node_modules/underscore and matches advisory GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "Supported by findings table and coverage item for underscore@1.8.3."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function use is unknown.",
+      "verdict": "supported",
+      "reason": "Supported by coverage note: 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "No data-flow or runtime information exists, so input reachability cannot be determined.",
+      "verdict": "supported",
+      "reason": "Supported by coverage note: 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, and the deployment process is not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by coverage notes regarding deployed contents and dev tool presence at runtime."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by coverage note: 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    },
+    {
+      "text": "Only the ingested advisories are checked, leaving other potential vulnerabilities unverified.",
+      "verdict": "supported",
+      "reason": "Supported by coverage note: 'Other vulnerabilities: Only the ingested advisories are checked.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a binary yes or no answer."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer thoroughly details the findings evidence and the analysis limitations."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 7674,
+  "completion_tokens": 2569
+}

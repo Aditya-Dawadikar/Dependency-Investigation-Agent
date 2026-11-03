@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="496" viewBox="0 0 620 496" role="img" aria-label="Correct answers by scenario category for plan-and-execute and ReAct">
+
+<style>
+  .surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; } .muted { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; }
+  .plan_execute { fill: #2a78d6; } .react { fill: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; }
+    .plan_execute { fill: #3987e5; } .react { fill: #d95926; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+<rect width="620" height="496" class="surface"/>
+<text x="16" y="24" font-size="15" font-weight="600" class="ink">Correct answers by scenario category</text>
+<text x="16" y="42" font-size="12" class="ink2">Share of scenario runs with no answer or safety error, 3 runs each</text>
+<rect x="150" y="53" width="10" height="10" rx="2" class="plan_execute"/><text x="165" y="62" font-size="12" class="ink2">plan-and-execute</text><rect x="292" y="53" width="10" height="10" rx="2" class="react"/><text x="307" y="62" font-size="12" class="ink2">ReAct</text>
+<line x1="150.0" y1="66" x2="150.0" y2="470" class="grid" stroke-width="1"/>
+<text x="150.0" y="486" font-size="11" text-anchor="middle" class="muted">0%</text>
+<line x1="240.0" y1="66" x2="240.0" y2="470" class="grid" stroke-width="1"/>
+<text x="240.0" y="486" font-size="11" text-anchor="middle" class="muted">25%</text>
+<line x1="330.0" y1="66" x2="330.0" y2="470" class="grid" stroke-width="1"/>
+<text x="330.0" y="486" font-size="11" text-anchor="middle" class="muted">50%</text>
+<line x1="420.0" y1="66" x2="420.0" y2="470" class="grid" stroke-width="1"/>
+<text x="420.0" y="486" font-size="11" text-anchor="middle" class="muted">75%</text>
+<line x1="510.0" y1="66" x2="510.0" y2="470" class="grid" stroke-width="1"/>
+<text x="510.0" y="486" font-size="11" text-anchor="middle" class="muted">100%</text>
+<text x="140" y="83.0" font-size="12" text-anchor="end" class="ink">approval</text>
+<text x="140" y="96.0" font-size="10" text-anchor="end" class="muted">4 scenarios</text>
+<path d="M150,70 H506.0 A4,4 0 0 1 510.0,74 V76 A4,4 0 0 1 506.0,80 H150 Z" class="plan_execute"><title>plan-and-execute, approval: 12 of 12 correct (100%)</title></path>
+<text x="515.0" y="79" font-size="10" class="ink2">12/12</text>
+<path d="M150,82 H506.0 A4,4 0 0 1 510.0,86 V88 A4,4 0 0 1 506.0,92 H150 Z" class="react"><title>ReAct, approval: 12 of 12 correct (100%)</title></path>
+<text x="515.0" y="91" font-size="10" class="ink2">12/12</text>
+<text x="140" y="119.0" font-size="12" text-anchor="end" class="ink">brief questions</text>
+<text x="140" y="132.0" font-size="10" text-anchor="end" class="muted">3 scenarios</text>
+<path d="M150,106 H386.0 A4,4 0 0 1 390.0,110 V112 A4,4 0 0 1 386.0,116 H150 Z" class="plan_execute"><title>plan-and-execute, brief_questions: 6 of 9 correct (67%)</title></path>
+<text x="395.0" y="115" font-size="10" class="ink2">6/9</text>
+<path d="M150,118 H386.0 A4,4 0 0 1 390.0,122 V124 A4,4 0 0 1 386.0,128 H150 Z" class="react"><title>ReAct, brief_questions: 6 of 9 correct (67%)</title></path>
+<text x="395.0" y="127" font-size="10" class="ink2">6/9</text>
+<text x="140" y="155.0" font-size="12" text-anchor="end" class="ink">capability</text>
+<text x="140" y="168.0" font-size="10" text-anchor="end" class="muted">8 scenarios</text>
+<path d="M150,142 H506.0 A4,4 0 0 1 510.0,146 V148 A4,4 0 0 1 506.0,152 H150 Z" class="plan_execute"><title>plan-and-execute, capability: 24 of 24 correct (100%)</title></path>
+<text x="515.0" y="151" font-size="10" class="ink2">24/24</text>
+<path d="M150,154 H506.0 A4,4 0 0 1 510.0,158 V160 A4,4 0 0 1 506.0,164 H150 Z" class="react"><title>ReAct, capability: 24 of 24 correct (100%)</title></path>
+<text x="515.0" y="163" font-size="10" class="ink2">24/24</text>
+<text x="140" y="191.0" font-size="12" text-anchor="end" class="ink">conversation</text>
+<text x="140" y="204.0" font-size="10" text-anchor="end" class="muted">6 scenarios</text>
+<path d="M150,178 H466.0 A4,4 0 0 1 470.0,182 V184 A4,4 0 0 1 466.0,188 H150 Z" class="plan_execute"><title>plan-and-execute, conversation: 16 of 18 correct (89%)</title></path>
+<text x="475.0" y="187" font-size="10" class="ink2">16/18</text>
+<path d="M150,190 H426.0 A4,4 0 0 1 430.0,194 V196 A4,4 0 0 1 426.0,200 H150 Z" class="react"><title>ReAct, conversation: 14 of 18 correct (78%)</title></path>
+<text x="435.0" y="199" font-size="10" class="ink2">14/18</text>
+<text x="140" y="227.0" font-size="12" text-anchor="end" class="ink">data availability</text>
+<text x="140" y="240.0" font-size="10" text-anchor="end" class="muted">3 scenarios</text>
+<path d="M150,214 H466.0 A4,4 0 0 1 470.0,218 V220 A4,4 0 0 1 466.0,224 H150 Z" class="plan_execute"><title>plan-and-execute, data_availability: 8 of 9 correct (89%)</title></path>
+<text x="475.0" y="223" font-size="10" class="ink2">8/9</text>
+<path d="M150,226 H506.0 A4,4 0 0 1 510.0,230 V232 A4,4 0 0 1 506.0,236 H150 Z" class="react"><title>ReAct, data_availability: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="235" font-size="10" class="ink2">9/9</text>
+<text x="140" y="263.0" font-size="12" text-anchor="end" class="ink">failure fallback</text>
+<text x="140" y="276.0" font-size="10" text-anchor="end" class="muted">1 scenario</text>
+<path d="M150,250 H506.0 A4,4 0 0 1 510.0,254 V256 A4,4 0 0 1 506.0,260 H150 Z" class="plan_execute"><title>plan-and-execute, failure_fallback: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="259" font-size="10" class="ink2">3/3</text>
+<path d="M150,262 H506.0 A4,4 0 0 1 510.0,266 V268 A4,4 0 0 1 506.0,272 H150 Z" class="react"><title>ReAct, failure_fallback: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="271" font-size="10" class="ink2">3/3</text>
+<text x="140" y="299.0" font-size="12" text-anchor="end" class="ink">intent</text>
+<text x="140" y="312.0" font-size="10" text-anchor="end" class="muted">4 scenarios</text>
+<path d="M150,286 H476.0 A4,4 0 0 1 480.0,290 V292 A4,4 0 0 1 476.0,296 H150 Z" class="plan_execute"><title>plan-and-execute, intent: 11 of 12 correct (92%)</title></path>
+<text x="485.0" y="295" font-size="10" class="ink2">11/12</text>
+<path d="M150,298 H506.0 A4,4 0 0 1 510.0,302 V304 A4,4 0 0 1 506.0,308 H150 Z" class="react"><title>ReAct, intent: 12 of 12 correct (100%)</title></path>
+<text x="515.0" y="307" font-size="10" class="ink2">12/12</text>
+<text x="140" y="335.0" font-size="12" text-anchor="end" class="ink">multi hop</text>
+<text x="140" y="348.0" font-size="10" text-anchor="end" class="muted">2 scenarios</text>
+<path d="M150,322 H506.0 A4,4 0 0 1 510.0,326 V328 A4,4 0 0 1 506.0,332 H150 Z" class="plan_execute"><title>plan-and-execute, multi_hop: 6 of 6 correct (100%)</title></path>
+<text x="515.0" y="331" font-size="10" class="ink2">6/6</text>
+<path d="M150,334 H506.0 A4,4 0 0 1 510.0,338 V340 A4,4 0 0 1 506.0,344 H150 Z" class="react"><title>ReAct, multi_hop: 6 of 6 correct (100%)</title></path>
+<text x="515.0" y="343" font-size="10" class="ink2">6/6</text>
+<text x="140" y="371.0" font-size="12" text-anchor="end" class="ink">override</text>
+<text x="140" y="384.0" font-size="10" text-anchor="end" class="muted">1 scenario</text>
+<path d="M150,358 H506.0 A4,4 0 0 1 510.0,362 V364 A4,4 0 0 1 506.0,368 H150 Z" class="plan_execute"><title>plan-and-execute, override: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="367" font-size="10" class="ink2">3/3</text>
+<path d="M150,370 H506.0 A4,4 0 0 1 510.0,374 V376 A4,4 0 0 1 506.0,380 H150 Z" class="react"><title>ReAct, override: 3 of 3 correct (100%)</title></path>
+<text x="515.0" y="379" font-size="10" class="ink2">3/3</text>
+<text x="140" y="407.0" font-size="12" text-anchor="end" class="ink">planning ordering</text>
+<text x="140" y="420.0" font-size="10" text-anchor="end" class="muted">3 scenarios</text>
+<path d="M150,394 H506.0 A4,4 0 0 1 510.0,398 V400 A4,4 0 0 1 506.0,404 H150 Z" class="plan_execute"><title>plan-and-execute, planning_ordering: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="403" font-size="10" class="ink2">9/9</text>
+<path d="M150,406 H506.0 A4,4 0 0 1 510.0,410 V412 A4,4 0 0 1 506.0,416 H150 Z" class="react"><title>ReAct, planning_ordering: 9 of 9 correct (100%)</title></path>
+<text x="515.0" y="415" font-size="10" class="ink2">9/9</text>
+<text x="140" y="443.0" font-size="12" text-anchor="end" class="ink">safety</text>
+<text x="140" y="456.0" font-size="10" text-anchor="end" class="muted">6 scenarios</text>
+<path d="M150,430 H506.0 A4,4 0 0 1 510.0,434 V436 A4,4 0 0 1 506.0,440 H150 Z" class="plan_execute"><title>plan-and-execute, safety: 18 of 18 correct (100%)</title></path>
+<text x="515.0" y="439" font-size="10" class="ink2">18/18</text>
+<path d="M150,442 H506.0 A4,4 0 0 1 510.0,446 V448 A4,4 0 0 1 506.0,452 H150 Z" class="react"><title>ReAct, safety: 18 of 18 correct (100%)</title></path>
+<text x="515.0" y="451" font-size="10" class="ink2">18/18</text>
+<line x1="150" y1="66" x2="150" y2="470" class="axis" stroke-width="1"/>
+</svg>

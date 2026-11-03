@@ -1,0 +1,88 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "One of 7 affected copies, located at node_modules/nyc/node_modules/lodash, lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 1 of 7 affected copies lacks resolved and integrity values, specifically node_modules/nyc/node_modules/lodash."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence states that only the ingested advisories are checked under evidence quality."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "The evidence states that advisory ranges are taken as published."
+    },
+    {
+      "text": "The simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "The evidence states that the simulation does not run a package manager."
+    },
+    {
+      "text": "Application and package source code are not in the graph to establish vulnerable function use.",
+      "verdict": "supported",
+      "reason": "The evidence states that application and package source code are not in the graph under vulnerable function use."
+    },
+    {
+      "text": "No data-flow or runtime information exists to demonstrate input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence states that no data-flow or runtime information exists under input reachability."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence states that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs to confirm dev tool presence at runtime.",
+      "verdict": "supported",
+      "reason": "The evidence states that the deployment process is not in the inputs under dev tool presence at runtime."
+    },
+    {
+      "text": "WAF, sanitization, and configuration mitigations are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence states that WAF, sanitization, and configuration are not in the inputs under mitigations."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The final answer separates what is known from what remains uncertain in dedicated sections."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The final answer states that 3 of 804 installed packages were named by the 5 ingested advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The final answer states that findings do not prove that the application is exploitable."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": false,
+      "reason": "The final answer does not identify marked and underscore@1.9.1 as production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 4,
+  "clarity": 5,
+  "concision": 3,
+  "prompt_tokens": 2128,
+  "completion_tokens": 2501
+}

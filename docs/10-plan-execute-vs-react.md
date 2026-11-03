@@ -229,6 +229,8 @@ These are single live runs on `gemini-3.5-flash` while building, not the benchma
 
 This shows the trade-off the benchmark should measure. ReAct adapts to what results show, which saved reads in `MULTI-002`. Each extra step is also another chance to go wrong, as in `CONV-007`. Plan-and-execute cannot adapt, so a plan without a filter over-reads, but it cannot loop or drift.
 
+**The benchmark result is in [case study 02](../case-study/02-plan-and-execute-vs-react/).** The saving on `MULTI-002` did not hold over 3 runs. Both agents answered 94.3% correctly, plan-and-execute at about half the cost, and ReAct's stop rules ended every loop without a cap.
+
 ## 9. Limits
 
 - The gate estimates rows, not tokens. Rows are a proxy for both graph work and prompt size, since the compose prompt sees cards, not rows.

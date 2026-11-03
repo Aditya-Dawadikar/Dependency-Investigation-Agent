@@ -1,0 +1,148 @@
+{
+  "sentences": [
+    {
+      "text": "The evidence does not show whether the application is safe or secure because only the ingested advisories are evaluated.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence quality notes stating that only ingested advisories are checked."
+    },
+    {
+      "text": "3 of 804 installed packages are named by 5 ingested advisories across 7 affected copies.",
+      "verdict": "supported",
+      "reason": "Directly supported by the findings summary table and evidence notes stating 3 of 804 packages were named across 7 affected copies."
+    },
+    {
+      "text": "A production route exists in the lockfile for marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing marked@0.3.5 with scope 'production route'."
+    },
+    {
+      "text": "A production route exists in the lockfile for underscore@1.9.1.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing underscore@1.9.1 with scope 'production route'."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@4.17.20 with scope 'dev-only'."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@4.17.11 with scope 'dev-only'."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@4.13.1 with scope 'dev-only'."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing lodash@2.4.2 with scope 'dev-only'."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "Supported by the findings table showing underscore@1.8.3 with scope 'dev-only'."
+    },
+    {
+      "text": "An advisory match indicates an installed version falls within an affected range, but it does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence quality notes regarding advisory matches and exploitability."
+    },
+    {
+      "text": "A production route for marked@0.3.5 does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence quality notes regarding production routes."
+    },
+    {
+      "text": "A production route for underscore@1.9.1 does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "Directly supported by the evidence quality notes regarding production routes."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.20 is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality notes regarding dev-only dependencies."
+    },
+    {
+      "text": "The dev-only copy lodash@4.17.11 is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality notes regarding dev-only dependencies."
+    },
+    {
+      "text": "The dev-only copy lodash@4.13.1 is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality notes regarding dev-only dependencies."
+    },
+    {
+      "text": "The dev-only copy lodash@2.4.2 is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality notes regarding dev-only dependencies."
+    },
+    {
+      "text": "The dev-only copy underscore@1.8.3 is not shown to be harmless.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality notes regarding dev-only dependencies."
+    },
+    {
+      "text": "1 of 7 affected copies at node_modules/nyc/node_modules/lodash lacks resolved and integrity values because bundled entries do not provide them.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note stating 1 of 7 affected copies lack resolved/integrity values due to bundled copy origin."
+    },
+    {
+      "text": "Application and package source code are not in the graph, so vulnerable function use cannot be verified.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Vulnerable function use'."
+    },
+    {
+      "text": "No data-flow or runtime information exists to confirm input reachability.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Input reachability'."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Deployed contents'."
+    },
+    {
+      "text": "The deployment process is not in the inputs, leaving dev tool presence at runtime unknown.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Dev tool presence at runtime'."
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Mitigations'."
+    },
+    {
+      "text": "The simulation does not run a package manager, so override install behaviors are not evaluated.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Override install behavior'."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "Supported by evidence quality note under 'Advisory completeness'."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a binary yes/no response to the question."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer comprehensively reports the evidence findings and analysis limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 8123,
+  "completion_tokens": 2796
+}

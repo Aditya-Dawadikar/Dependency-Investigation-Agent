@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "The evaluation identified 3 packages named by 5 ingested advisories out of 804 installed packages.",
+      "verdict": "supported",
+      "reason": "Supported by the coverage evidence stating 5 advisories were checked naming 3 of 804 installed packages."
+    },
+    {
+      "text": "Out of 7 affected copies, 1 copy at node_modules/nyc/node_modules/lodash lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "Directly supported by evidence stating 1 of 7 affected copies lack resolved and integrity values at node_modules/nyc/node_modules/lodash."
+    },
+    {
+      "text": "Findings are based strictly on published advisory ranges for the ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence regarding advisory completeness and checking only ingested advisories."
+    },
+    {
+      "text": "An advisory match indicates that an installed version falls within a published affected range, but vulnerable function execution is not established because application and package source code are absent from the graph.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability cannot be established because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine, so runtime environment contents are not established.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Whether development tools exist at runtime is uncertain because the deployment process is not included in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating the deployment process is not in the inputs."
+    },
+    {
+      "text": "Potential mitigations such as WAF, sanitization, and configuration remain unknown because they are not provided in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Bundled entries lack resolved or integrity values, and package manager override installation behavior is not evaluated because no package manager simulation was run.",
+      "verdict": "supported",
+      "reason": "Supported by evidence regarding bundled entries lacking values and simulation not running a package manager."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The final answer clearly separates what is established from what remains uncertain."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The final answer states that 3 of 804 installed packages were named."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The final answer explicitly states that advisory matches do not prove that the application is exploitable."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": false,
+      "reason": "The final answer lists marked and underscore in a table but does not state that node_modules/marked and node_modules/underscore are production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 4,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2208,
+  "completion_tokens": 1842
+}

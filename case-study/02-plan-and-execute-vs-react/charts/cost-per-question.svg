@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="666" height="178" viewBox="0 0 666 178" role="img" aria-label="Cost per question for plan-and-execute and ReAct">
+
+<style>
+  .surface { fill: #fcfcfb; } .ink { fill: #0b0b0b; } .ink2 { fill: #52514e; } .muted { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; }
+  .plan_execute { fill: #2a78d6; } .react { fill: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #1a1a19; } .ink { fill: #f0efec; } .ink2 { fill: #c3c2b7; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; }
+    .plan_execute { fill: #3987e5; } .react { fill: #d95926; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+<rect width="666" height="178" class="surface"/>
+<text x="16" y="24" font-size="15" font-weight="600" class="ink">Cost per question</text>
+<text x="16" y="42" font-size="12" class="ink2">Means, and median seconds with 10 workers. Rows read are rows the graph returned. Each panel has its own scale.</text>
+<rect x="16" y="53" width="10" height="10" rx="2" class="plan_execute"/><text x="31" y="62" font-size="12" class="ink2">plan-and-execute</text><rect x="158" y="53" width="10" height="10" rx="2" class="react"/><text x="173" y="62" font-size="12" class="ink2">ReAct</text>
+<text x="16" y="96" font-size="12" font-weight="600" class="ink">Model calls</text>
+<path d="M16,106 H55.8 A4,4 0 0 1 59.8,110 V122 A4,4 0 0 1 55.8,126 H16 Z" class="plan_execute"><title>plan-and-execute: 2.01 model calls</title></path>
+<text x="64.8" y="120" font-size="11" class="ink2">2.01</text>
+<path d="M16,132 H108.0 A4,4 0 0 1 112.0,136 V148 A4,4 0 0 1 108.0,152 H16 Z" class="react"><title>ReAct: 4.41 model calls</title></path>
+<text x="117.0" y="146" font-size="11" class="ink2">4.41</text>
+<line x1="16" y1="102" x2="16" y2="158" class="axis" stroke-width="1"/>
+<text x="176" y="96" font-size="12" font-weight="600" class="ink">Tokens</text>
+<path d="M176,106 H227.3 A4,4 0 0 1 231.3,110 V122 A4,4 0 0 1 227.3,126 H176 Z" class="plan_execute"><title>plan-and-execute: 6,224 tokens</title></path>
+<text x="236.3" y="120" font-size="11" class="ink2">6,224</text>
+<path d="M176,132 H268.0 A4,4 0 0 1 272.0,136 V148 A4,4 0 0 1 268.0,152 H176 Z" class="react"><title>ReAct: 10,812 tokens</title></path>
+<text x="277.0" y="146" font-size="11" class="ink2">10,812</text>
+<line x1="176" y1="102" x2="176" y2="158" class="axis" stroke-width="1"/>
+<text x="336" y="96" font-size="12" font-weight="600" class="ink">Median seconds</text>
+<path d="M336,106 H389.8 A4,4 0 0 1 393.8,110 V122 A4,4 0 0 1 389.8,126 H336 Z" class="plan_execute"><title>plan-and-execute: 20.0 median seconds</title></path>
+<text x="398.8" y="120" font-size="11" class="ink2">20.0</text>
+<path d="M336,132 H428.0 A4,4 0 0 1 432.0,136 V148 A4,4 0 0 1 428.0,152 H336 Z" class="react"><title>ReAct: 33.2 median seconds</title></path>
+<text x="437.0" y="146" font-size="11" class="ink2">33.2</text>
+<line x1="336" y1="102" x2="336" y2="158" class="axis" stroke-width="1"/>
+<text x="496" y="96" font-size="12" font-weight="600" class="ink">Rows read</text>
+<path d="M496,106 H571.5 A4,4 0 0 1 575.5,110 V122 A4,4 0 0 1 571.5,126 H496 Z" class="plan_execute"><title>plan-and-execute: 15.2 rows read</title></path>
+<text x="580.5" y="120" font-size="11" class="ink2">15.2</text>
+<path d="M496,132 H588.0 A4,4 0 0 1 592.0,136 V148 A4,4 0 0 1 588.0,152 H496 Z" class="react"><title>ReAct: 18.3 rows read</title></path>
+<text x="597.0" y="146" font-size="11" class="ink2">18.3</text>
+<line x1="496" y1="102" x2="496" y2="158" class="axis" stroke-width="1"/>
+</svg>

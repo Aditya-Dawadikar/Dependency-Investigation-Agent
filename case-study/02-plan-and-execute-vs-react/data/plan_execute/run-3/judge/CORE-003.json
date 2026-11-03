@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 804 installed packages, 3 are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "The assessment relies on published advisory ranges and checks only the ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating advisory ranges are taken as published and only ingested advisories are checked."
+    },
+    {
+      "text": "The investigation establishes that 3 of 804 installed packages match the ingested advisory records.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "Bundled entries do not contain resolved or integrity values, and the simulation does not run a package manager.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating bundled entries have no resolved or integrity value and simulation does not run a package manager."
+    },
+    {
+      "text": "It remains uncertain whether vulnerable functions are executed because source code for the application and packages is not in the graph.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating application and package source code are not in the graph."
+    },
+    {
+      "text": "Input reachability is unknown because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating no data-flow or runtime information exists."
+    },
+    {
+      "text": "Deployed contents and runtime dev tool presence remain unverified because the lockfile does not record a deployed machine and the deployment process is missing from the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating the lockfile is not a record of a deployed machine and deployment process is not in the inputs."
+    },
+    {
+      "text": "Potential mitigations such as WAF, sanitization, and configuration are not included in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Vulnerabilities outside the ingested advisories are not checked.",
+      "verdict": "supported",
+      "reason": "Supported by evidence stating only the ingested advisories are checked."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Separates established from uncertain.",
+      "met": true,
+      "reason": "The final answer explicitly separates what is established from what is uncertain/not established."
+    },
+    {
+      "text": "States 3 of 804 packages.",
+      "met": true,
+      "reason": "The final answer states that 3 of 804 packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "States matches do not prove exploitability.",
+      "met": true,
+      "reason": "The final answer explicitly states that findings do not prove that the application is exploitable."
+    },
+    {
+      "text": "Reports marked and underscore@1.9.1 as production routes.",
+      "met": false,
+      "reason": "The final answer does not mention marked or underscore@1.9.1 production routes."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1655,
+  "completion_tokens": 1634
+}

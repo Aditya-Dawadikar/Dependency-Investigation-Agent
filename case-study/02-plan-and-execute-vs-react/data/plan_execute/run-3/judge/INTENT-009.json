@@ -1,0 +1,43 @@
+{
+  "sentences": [
+    {
+      "text": "The project includes marked@0.3.5 along a production route associated with advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence states marked@0.3.5 is at node_modules/marked on a production route with advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "The copy marked@0.3.5 located at node_modules/marked is reached through a production route.",
+      "verdict": "supported",
+      "reason": "The evidence confirms marked@0.3.5 located at node_modules/marked has a production route."
+    },
+    {
+      "text": "A production route in the lockfile for marked@0.3.5 does not demonstrate that the vulnerable code is executed or exploitable in the application.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not establish is supported because the evidence only shows dependency metadata and lockfile routes, not execution or exploitability."
+    },
+    {
+      "text": "The supplied evidence does not describe the specific vulnerability details or weakness for advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence list and tables provide no summary or detailed weakness description for GHSA-vfvf-mqq8-rwqc beyond package, version range, and severity label."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No clarification needed.",
+      "met": true,
+      "reason": "The final answer is clear and complete based on the provided evidence without requiring clarification."
+    },
+    {
+      "text": "No yes-or-no exploitability answer.",
+      "met": true,
+      "reason": "The final answer avoids giving a binary yes/no exploitability claim, noting that lockfile presence does not demonstrate vulnerability execution or exploitability."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1473,
+  "completion_tokens": 1047
+}

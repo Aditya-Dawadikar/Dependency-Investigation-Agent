@@ -1,0 +1,33 @@
+{
+  "sentences": [
+    {
+      "text": "The copy at node_modules/nyc/node_modules/lodash lacks resolved and integrity values, representing 1 of 7 affected copies.",
+      "verdict": "supported",
+      "reason": "The evidence table and bullet explicitly state that node_modules/nyc/node_modules/lodash lacks resolved and integrity values, representing 1 of 7 affected copies."
+    },
+    {
+      "text": "The copy at node_modules/nyc/node_modules/lodash has weaker provenance because 1 of 7 affected copies is missing resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence shows node_modules/nyc/node_modules/lodash is the only copy out of 7 that lacks integrity/resolved values, establishing weaker provenance."
+    },
+    {
+      "text": "Without resolved and integrity values, the exact source and content verification for node_modules/nyc/node_modules/lodash remains uncertain.",
+      "verdict": "supported",
+      "reason": "It directly follows from the evidence that lacking resolved and integrity values means exact source and content verification are missing or unconfirmed."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Only the nyc Lodash copy.",
+      "met": true,
+      "reason": "The final answer correctly identifies the nyc Lodash copy (node_modules/nyc/node_modules/lodash) as the finding with weaker provenance."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1324,
+  "completion_tokens": 1026
+}

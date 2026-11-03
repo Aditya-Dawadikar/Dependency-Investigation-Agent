@@ -1,0 +1,78 @@
+{
+  "sentences": [
+    {
+      "text": "Ten direct parent dependencies reference node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly lists 10 direct parents for node_modules/lodash."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent async@2.6.1 located at node_modules/async.",
+      "verdict": "supported",
+      "reason": "The evidence lists async@2.6.1 at node_modules/async as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent cypress@3.3.1 located at node_modules/cypress.",
+      "verdict": "supported",
+      "reason": "The evidence lists cypress@3.3.1 at node_modules/cypress as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent globule@1.2.1 located at node_modules/globule.",
+      "verdict": "supported",
+      "reason": "The evidence lists globule@1.2.1 at node_modules/globule as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent grunt-contrib-watch@1.1.0 located at node_modules/grunt-contrib-watch.",
+      "verdict": "supported",
+      "reason": "The evidence lists grunt-contrib-watch@1.1.0 at node_modules/grunt-contrib-watch as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent jshint@2.9.7 located at node_modules/grunt-if/node_modules/jshint.",
+      "verdict": "supported",
+      "reason": "The evidence lists jshint@2.9.7 at node_modules/grunt-if/node_modules/jshint as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent grunt-jsbeautifier@0.2.13 located at node_modules/grunt-jsbeautifier.",
+      "verdict": "supported",
+      "reason": "The evidence lists grunt-jsbeautifier@0.2.13 at node_modules/grunt-jsbeautifier as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent grunt-legacy-log@2.0.0 located at node_modules/grunt-legacy-log.",
+      "verdict": "supported",
+      "reason": "The evidence lists grunt-legacy-log@2.0.0 at node_modules/grunt-legacy-log as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent grunt-legacy-log-utils@2.0.1 located at node_modules/grunt-legacy-log-utils.",
+      "verdict": "supported",
+      "reason": "The evidence lists grunt-legacy-log-utils@2.0.1 at node_modules/grunt-legacy-log-utils as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent grunt-legacy-util@1.1.1 located at node_modules/grunt-legacy-util.",
+      "verdict": "supported",
+      "reason": "The evidence lists grunt-legacy-util@1.1.1 at node_modules/grunt-legacy-util as a direct parent."
+    },
+    {
+      "text": "The package node_modules/lodash has direct parent async@2.6.1 located at node_modules/grunt-retire/node_modules/form-data/node_modules/async.",
+      "verdict": "supported",
+      "reason": "The evidence lists async@2.6.1 at node_modules/grunt-retire/node_modules/form-data/node_modules/async as a direct parent."
+    },
+    {
+      "text": "It is uncertain whether these depend on node_modules/lodash via a production route or through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show regarding production vs development dependency routes is supported."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Exactly 10 parents.",
+      "met": true,
+      "reason": "The final answer explicitly states that ten direct parent dependencies reference node_modules/lodash."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2106,
+  "completion_tokens": 1454
+}

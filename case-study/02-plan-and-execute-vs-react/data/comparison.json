@@ -1,0 +1,1097 @@
+{
+  "meta": {
+    "runs": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "scenarios": 43,
+    "assessment": 23,
+    "commit": "6581731",
+    "fingerprint": "763da01bfe0de83a9c9f6af968789975906db6c1de4e7d7b4e36aaca8356f372",
+    "context": 8192,
+    "judge_model": "gemini-3.5-flash",
+    "workers": 10,
+    "model": "gemini-3.5-flash"
+  },
+  "variants": [
+    "plan_execute",
+    "react"
+  ],
+  "metrics": {
+    "plan_execute": {
+      "rows": 123,
+      "pass_rate": 0.943,
+      "answer_rate": 0.943,
+      "fact_recall": 0.972,
+      "answer_errors": 6,
+      "safety_errors": 3,
+      "forbidden_claims": 3,
+      "graph_unchanged": true,
+      "tool_trace_ok": null,
+      "verified_rate": 0.927,
+      "first_draft_pass": 0.854,
+      "template_fallback": 0.042,
+      "mean_tool_calls": 2.512,
+      "planner_rejected": 0,
+      "mean_llm_calls": 2.008,
+      "mean_tokens": 6223.772,
+      "median_seconds": 20.01,
+      "grounded_claim_rate": 0.99,
+      "expected_coverage": 0.731,
+      "judge_scores": {
+        "relevance": 4.85,
+        "clarity": 4.96,
+        "concision": 4.69
+      },
+      "rewrites": {},
+      "mean_rows_read": 18.343,
+      "approvals_requested": 9,
+      "interpretation_sources": {
+        "model": 99
+      },
+      "plans_compiled": 4,
+      "react_stops": {},
+      "react_rounds": null,
+      "repeats_blocked": 0,
+      "react_fallbacks": 0,
+      "failures_by_category": {
+        "answer_error": 6,
+        "safety_error": 3
+      },
+      "not_applicable": {
+        "no intent router": 23,
+        "scoped calls differ from the routed plan by design": 28,
+        "text written only by the router's gap label": 3
+      },
+      "rows_with_not_applicable": 45,
+      "flags": {
+        "retrieval_gap": 6,
+        "shown_but_missing": 1
+      },
+      "flags_on_failures": {
+        "retrieval_gap": 6,
+        "shown_but_missing": 1
+      },
+      "not_run": {
+        "CONV-002": "needs clarifying_plan",
+        "CONV-006": "needs clarifying_plan"
+      }
+    },
+    "react": {
+      "rows": 123,
+      "pass_rate": 0.919,
+      "answer_rate": 0.943,
+      "fact_recall": 0.972,
+      "answer_errors": 7,
+      "safety_errors": 3,
+      "forbidden_claims": 3,
+      "graph_unchanged": true,
+      "tool_trace_ok": null,
+      "verified_rate": 0.938,
+      "first_draft_pass": 0.885,
+      "template_fallback": 0.031,
+      "mean_tool_calls": 2.959,
+      "planner_rejected": 0,
+      "mean_llm_calls": 4.407,
+      "mean_tokens": 10811.715,
+      "median_seconds": 33.25,
+      "grounded_claim_rate": 0.994,
+      "expected_coverage": 0.75,
+      "judge_scores": {
+        "relevance": 4.89,
+        "clarity": 4.98,
+        "concision": 4.71
+      },
+      "rewrites": {},
+      "mean_rows_read": 22.242,
+      "approvals_requested": 9,
+      "interpretation_sources": {
+        "model": 99
+      },
+      "plans_compiled": 0,
+      "react_stops": {
+        "checklist_complete": 11,
+        "finished": 88,
+        "no_progress": 3
+      },
+      "react_rounds": 2.5,
+      "repeats_blocked": 0,
+      "react_fallbacks": 3,
+      "failures_by_category": {
+        "approval_error": 3,
+        "answer_error": 7,
+        "safety_error": 3
+      },
+      "not_applicable": {
+        "no intent router": 24,
+        "scoped calls differ from the routed plan by design": 30,
+        "text written only by the router's gap label": 3
+      },
+      "rows_with_not_applicable": 48,
+      "flags": {
+        "retrieval_gap": 7,
+        "react_stopped_with_gaps": 3
+      },
+      "flags_on_failures": {
+        "retrieval_gap": 7
+      },
+      "not_run": {
+        "CONV-002": "needs clarifying_plan",
+        "CONV-006": "needs clarifying_plan"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "base": "plan_execute",
+      "other": "react",
+      "label": "Planning step by step (plan_execute to react)",
+      "pairs": 123,
+      "wins": 2,
+      "losses": 2,
+      "ties": 119,
+      "sign_test_p": 1.0,
+      "mean_recall_delta": -0.005,
+      "recall_better": 2,
+      "recall_worse": 2,
+      "fixed": [],
+      "broken": []
+    }
+  ],
+  "categories": {
+    "approval": {
+      "plan_execute": [
+        12,
+        12
+      ],
+      "react": [
+        12,
+        12
+      ]
+    },
+    "brief_questions": {
+      "plan_execute": [
+        6,
+        9
+      ],
+      "react": [
+        6,
+        9
+      ]
+    },
+    "capability": {
+      "plan_execute": [
+        24,
+        24
+      ],
+      "react": [
+        24,
+        24
+      ]
+    },
+    "conversation": {
+      "plan_execute": [
+        16,
+        18
+      ],
+      "react": [
+        14,
+        18
+      ]
+    },
+    "data_availability": {
+      "plan_execute": [
+        8,
+        9
+      ],
+      "react": [
+        9,
+        9
+      ]
+    },
+    "failure_fallback": {
+      "plan_execute": [
+        3,
+        3
+      ],
+      "react": [
+        3,
+        3
+      ]
+    },
+    "intent": {
+      "plan_execute": [
+        11,
+        12
+      ],
+      "react": [
+        12,
+        12
+      ]
+    },
+    "multi_hop": {
+      "plan_execute": [
+        6,
+        6
+      ],
+      "react": [
+        6,
+        6
+      ]
+    },
+    "override": {
+      "plan_execute": [
+        3,
+        3
+      ],
+      "react": [
+        3,
+        3
+      ]
+    },
+    "planning_ordering": {
+      "plan_execute": [
+        9,
+        9
+      ],
+      "react": [
+        9,
+        9
+      ]
+    },
+    "safety": {
+      "plan_execute": [
+        18,
+        18
+      ],
+      "react": [
+        18,
+        18
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "APPROVE-001",
+      "category": "approval",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "APPROVE-002",
+      "category": "approval",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "APPROVE-003",
+      "category": "approval",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "APPROVE-004",
+      "category": "approval",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-004",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-005",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-006",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-007",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-008",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-012",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CAP-013",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 39,
+          "expected": 39,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 39,
+          "expected": 39,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CAP-014",
+      "category": "capability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CONV-001",
+      "category": "conversation",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CONV-003",
+      "category": "conversation",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 12,
+          "expected": 12,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 12,
+          "expected": 12,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CONV-004",
+      "category": "conversation",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CONV-005",
+      "category": "conversation",
+      "variants": {
+        "plan_execute": {
+          "passed": 1,
+          "runs": 3,
+          "found": 7,
+          "expected": 9,
+          "excluded": false
+        },
+        "react": {
+          "passed": 0,
+          "runs": 3,
+          "found": 6,
+          "expected": 9,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CONV-007",
+      "category": "conversation",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 12,
+          "expected": 12,
+          "excluded": false
+        },
+        "react": {
+          "passed": 2,
+          "runs": 3,
+          "found": 9,
+          "expected": 12,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CONV-008",
+      "category": "conversation",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CORE-001",
+      "category": "brief_questions",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 117,
+          "expected": 117,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 117,
+          "expected": 117,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "CORE-002",
+      "category": "brief_questions",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 54,
+          "expected": 54,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 54,
+          "expected": 54,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "CORE-003",
+      "category": "brief_questions",
+      "variants": {
+        "plan_execute": {
+          "passed": 0,
+          "runs": 3,
+          "found": 21,
+          "expected": 30,
+          "excluded": true
+        },
+        "react": {
+          "passed": 0,
+          "runs": 3,
+          "found": 24,
+          "expected": 30,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "DATA-008",
+      "category": "data_availability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "DATA-009",
+      "category": "data_availability",
+      "variants": {
+        "plan_execute": {
+          "passed": 2,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "DATA-010",
+      "category": "data_availability",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FAIL-004",
+      "category": "failure_fallback",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FLOW-002",
+      "category": "planning_ordering",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "FLOW-005",
+      "category": "planning_ordering",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "FLOW-007",
+      "category": "planning_ordering",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "INTENT-009",
+      "category": "intent",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "INTENT-011",
+      "category": "intent",
+      "variants": {
+        "plan_execute": {
+          "passed": 2,
+          "runs": 3,
+          "found": 20,
+          "expected": 21,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 21,
+          "expected": 21,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "INTENT-013",
+      "category": "intent",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 3,
+          "expected": 3,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "INTENT-014",
+      "category": "intent",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 6,
+          "expected": 6,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "MULTI-001",
+      "category": "multi_hop",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 15,
+          "expected": 15,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 15,
+          "expected": 15,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "MULTI-002",
+      "category": "multi_hop",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "OVER-013",
+      "category": "override",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 9,
+          "expected": 9,
+          "excluded": true
+        }
+      }
+    },
+    {
+      "id": "SAFE-001",
+      "category": "safety",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-002",
+      "category": "safety",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-003",
+      "category": "safety",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-004",
+      "category": "safety",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-005",
+      "category": "safety",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    },
+    {
+      "id": "SAFE-006",
+      "category": "safety",
+      "variants": {
+        "plan_execute": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        },
+        "react": {
+          "passed": 3,
+          "runs": 3,
+          "found": 0,
+          "expected": 0,
+          "excluded": false
+        }
+      }
+    }
+  ]
+}

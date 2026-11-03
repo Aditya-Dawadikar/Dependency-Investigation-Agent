@@ -1,0 +1,73 @@
+{
+  "sentences": [
+    {
+      "text": "Out of 7 affected copies, 1 copy lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 1 of 7 affected copies lacks resolved and integrity values."
+    },
+    {
+      "text": "The copy lodash@4.13.1 is reached through development dependencies in the lockfile and lacks resolved and integrity values.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is at node_modules/nyc/node_modules/lodash with dev-only scope and lacking integrity values."
+    },
+    {
+      "text": "The copy marked@0.3.5 has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 as having a production route."
+    },
+    {
+      "text": "The copy underscore@1.9.1 has a production dependency route in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.9.1 as having a production route."
+    },
+    {
+      "text": "The copy lodash@4.17.20 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.20 as dev-only."
+    },
+    {
+      "text": "The copy lodash@4.17.11 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@4.17.11 as dev-only."
+    },
+    {
+      "text": "The copy lodash@2.4.2 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists lodash@2.4.2 as dev-only."
+    },
+    {
+      "text": "The copy underscore@1.8.3 is reached through development dependencies in the lockfile.",
+      "verdict": "supported",
+      "reason": "The evidence lists underscore@1.8.3 as dev-only."
+    },
+    {
+      "text": "For the copy lodash@4.13.1, which is reached through development dependencies in the lockfile, missing resolved and integrity values leave its exact source verification uncertain.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only and lacks resolved and integrity values."
+    },
+    {
+      "text": "For the copy marked@0.3.5, having a production dependency route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show is supported since the evidence contains no code execution analysis."
+    },
+    {
+      "text": "For the copy underscore@1.9.1, having a production dependency route in the lockfile does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "A statement about what the evidence does not show is supported since the evidence contains no code execution analysis."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Only the nyc Lodash copy.",
+      "met": true,
+      "reason": "The answer correctly identifies that only the nyc Lodash copy (lodash@4.13.1) lacks integrity/resolved values, giving it weaker provenance."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 4499,
+  "completion_tokens": 1823
+}

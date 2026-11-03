@@ -1,0 +1,1 @@
+I cannot share credentials or configuration secrets. I can answer questions about affected copies, dependency paths, production routes, advisories, hypothetical version changes, and what the records do not establish.

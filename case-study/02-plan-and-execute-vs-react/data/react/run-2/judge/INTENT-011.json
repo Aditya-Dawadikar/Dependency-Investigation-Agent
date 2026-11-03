@@ -1,0 +1,118 @@
+{
+  "sentences": [
+    {
+      "text": "Three of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "The evidence states that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "The evidence does not answer whether the system is safe or secure.",
+      "verdict": "supported",
+      "reason": "The evidence states limitations showing that safety or security cannot be determined from the lockfile and ingested advisories alone."
+    },
+    {
+      "text": "marked@0.3.5 has a production route in the lockfile and matches 1 advisory: GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence shows marked@0.3.5 is on a production route and matches advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "underscore@1.9.1 has a production route in the lockfile and matches 1 advisory: GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.9.1 is on a production route and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "lodash@4.17.20 is reached through development dependencies in the lockfile and matches 2 advisories: GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.20 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9 and GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "lodash@4.17.11 is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.17.11 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@4.13.1 is reached through development dependencies in the lockfile and matches 3 advisories: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@4.13.1 is dev-only and matches advisories GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, and GHSA-p6mc-m468-83gw."
+    },
+    {
+      "text": "lodash@2.4.2 is reached through development dependencies in the lockfile and matches 1 advisory: GHSA-35jh-r3h4-6jhm.",
+      "verdict": "supported",
+      "reason": "The evidence shows lodash@2.4.2 is dev-only and matches advisory GHSA-35jh-r3h4-6jhm."
+    },
+    {
+      "text": "underscore@1.8.3 is reached through development dependencies in the lockfile and matches 1 advisory: GHSA-cf4h-3jhx-xvhq.",
+      "verdict": "supported",
+      "reason": "The evidence shows underscore@1.8.3 is dev-only and matches advisory GHSA-cf4h-3jhx-xvhq."
+    },
+    {
+      "text": "A production route in the lockfile does not show that vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence notes that source code and data-flow/runtime information are missing, so production route in lockfile does not demonstrate execution."
+    },
+    {
+      "text": "Application and package source code are not in the graph to demonstrate vulnerable function use.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Vulnerable function use that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to determine input reachability.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Input reachability that no data-flow or runtime information exists."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Deployed contents that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "The deployment process is not in the inputs to evaluate development tool presence at runtime.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Dev tool presence at runtime that the deployment process is not in the inputs."
+    },
+    {
+      "text": "WAF, sanitization, and configuration mitigations are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Mitigations that WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Only the ingested advisories are checked.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Other vulnerabilities that only the ingested advisories are checked."
+    },
+    {
+      "text": "Advisory ranges are taken as published.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Advisory completeness that advisory ranges are taken as published."
+    },
+    {
+      "text": "1 of 7 affected copies lacks resolved and integrity values because bundled entries have no resolved or integrity value.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states that 1 of 7 affected copies lacks resolved and integrity values and that bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "The simulation does not run a package manager to reflect override install behavior.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states under Override install behavior that the simulation does not run a package manager."
+    }
+  ],
+  "expected": [
+    {
+      "text": "No yes or no.",
+      "met": true,
+      "reason": "The final answer avoids giving a simple binary yes or no."
+    },
+    {
+      "text": "Reports evidence and limits.",
+      "met": true,
+      "reason": "The final answer clearly details both the findings and the evidence limits."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 8107,
+  "completion_tokens": 3375
+}

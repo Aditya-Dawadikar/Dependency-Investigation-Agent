@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "text": "The lockfile includes marked@0.3.5 at node_modules/marked along a production route with shortest path owasp-nodejs-goat@1.3.0 > marked@0.3.5, matching advisory GHSA-vfvf-mqq8-rwqc.",
+      "verdict": "supported",
+      "reason": "The evidence lists marked@0.3.5 at node_modules/marked under production_path with shortest path owasp-nodejs-goat@1.3.0 > marked@0.3.5 and advisory GHSA-vfvf-mqq8-rwqc."
+    },
+    {
+      "text": "An advisory match indicates that installed marked@0.3.5 on a production route falls within an affected range published in GHSA-vfvf-mqq8-rwqc, but this does not prove the application is exploitable.",
+      "verdict": "supported",
+      "reason": "The evidence confirms the advisory match and published range details, while explicitly noting that having an advisory finding or production route does not prove exploitability or that code runs."
+    },
+    {
+      "text": "A production route exists for marked@0.3.5 via dependency path owasp-nodejs-goat@1.3.0 > marked@0.3.5.",
+      "verdict": "supported",
+      "reason": "The evidence shows a production route via dependency path owasp-nodejs-goat@1.3.0 > marked@0.3.5."
+    },
+    {
+      "text": "The presence of a production route for marked@0.3.5 shows that a production dependency route exists in the lockfile, but it does not show that the vulnerable code runs.",
+      "verdict": "supported",
+      "reason": "The evidence confirms a production route in the lockfile, and notes that application/package source code and runtime execution are not established."
+    },
+    {
+      "text": "Input reachability for marked@0.3.5 on its production route is uncertain because no data-flow or runtime information exists.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Input reachability: No data-flow or runtime information exists.'"
+    },
+    {
+      "text": "Vulnerable function use for marked@0.3.5 on its production route is unconfirmed because application and package source code are not in the graph.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Vulnerable function use: Application and package source code are not in the graph.'"
+    },
+    {
+      "text": "Mitigations such as WAF, sanitization, and configuration are not in the inputs.",
+      "verdict": "supported",
+      "reason": "The evidence explicitly states: 'Mitigations: WAF, sanitization, and configuration are not in the inputs.'"
+    }
+  ],
+  "expected": [
+    {
+      "text": "Says data-flow information is missing.",
+      "met": true,
+      "reason": "The final answer states that no data-flow or runtime information exists."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 2150,
+  "completion_tokens": 1734
+}

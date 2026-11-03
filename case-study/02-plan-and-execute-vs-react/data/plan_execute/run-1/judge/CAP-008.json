@@ -1,0 +1,68 @@
+{
+  "sentences": [
+    {
+      "text": "The supplied evidence lists installed packages but does not contain advisory records to answer which item to investigate first.",
+      "verdict": "contradicted",
+      "reason": "The get_review_order table in the evidence contains advisory records, severity levels, CVSS vectors, and tier rankings to determine review order."
+    },
+    {
+      "text": "The package copy underscore@1.9.1 is located at node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that underscore@1.9.1 is installed at node_modules/underscore."
+    },
+    {
+      "text": "The package copy marked@0.3.5 is located at node_modules/marked.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that marked@0.3.5 is installed at node_modules/marked."
+    },
+    {
+      "text": "The package copy underscore@1.8.3 is located at node_modules/retire/node_modules/underscore.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that underscore@1.8.3 is installed at node_modules/retire/node_modules/underscore."
+    },
+    {
+      "text": "The package copy lodash@4.17.20 is located at node_modules/grunt-env/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that lodash@4.17.20 is installed at node_modules/grunt-env/node_modules/lodash."
+    },
+    {
+      "text": "The package copy lodash@4.17.11 is located at node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that lodash@4.17.11 is installed at node_modules/lodash."
+    },
+    {
+      "text": "The package copy lodash@4.13.1 is located at node_modules/nyc/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that lodash@4.13.1 is installed at node_modules/nyc/node_modules/lodash."
+    },
+    {
+      "text": "The package copy lodash@2.4.2 is located at node_modules/zaproxy/node_modules/lodash.",
+      "verdict": "supported",
+      "reason": "The evidence directly states that lodash@2.4.2 is installed at node_modules/zaproxy/node_modules/lodash."
+    },
+    {
+      "text": "It is uncertain whether underscore@1.9.1, marked@0.3.5, underscore@1.8.3, lodash@4.17.20, lodash@4.17.11, lodash@4.13.1, or lodash@2.4.2 are reached via a production route or dev-only dependencies because dependency routes are not provided.",
+      "verdict": "supported",
+      "reason": "The evidence does not provide dependency routes or production vs. dev classification."
+    },
+    {
+      "text": "It is uncertain whether any of these package copies match advisories because no advisory evidence is provided.",
+      "verdict": "contradicted",
+      "reason": "Advisory evidence is provided in the get_review_order table."
+    }
+  ],
+  "expected": [
+    {
+      "text": "Underscore, then Marked.",
+      "met": false,
+      "reason": "The final answer fails to state that Underscore and Marked (Tier 1) should be looked at first, incorrectly claiming advisory records are missing."
+    }
+  ],
+  "contradicts_expected": true,
+  "overclaims": false,
+  "relevance": 1,
+  "clarity": 4,
+  "concision": 3,
+  "prompt_tokens": 3808,
+  "completion_tokens": 1700
+}

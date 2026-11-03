@@ -1,0 +1,68 @@
+{
+  "sentences": [
+    {
+      "text": "The investigation identified that 3 of 804 installed packages are named by the 5 ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that 3 of 804 installed packages are named by the 5 ingested advisories."
+    },
+    {
+      "text": "The assessment only checks against the ingested advisories.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that only the ingested advisories are checked."
+    },
+    {
+      "text": "The graph does not contain application or package source code to verify vulnerable function use.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that application and package source code are not in the graph."
+    },
+    {
+      "text": "No data-flow or runtime information exists to confirm input reachability.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that no data-flow or runtime information exists."
+    },
+    {
+      "text": "The inputs do not include the deployment process, leaving dev tool presence at runtime unconfirmed.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that the deployment process is not in the inputs."
+    },
+    {
+      "text": "The lockfile is not a record of a deployed machine.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that the lockfile is not a record of a deployed machine."
+    },
+    {
+      "text": "Potential mitigations such as sanitization, configuration, and web application firewalls are not in the inputs.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that WAF, sanitization, and configuration are not in the inputs."
+    },
+    {
+      "text": "Bundled entries have no resolved or integrity values to establish bundled copy origin.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that bundled entries have no resolved or integrity value."
+    },
+    {
+      "text": "The simulation does not run a package manager, leaving override installation behavior unverified.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that the simulation does not run a package manager."
+    },
+    {
+      "text": "Advisory ranges are taken as published without verification of advisory completeness.",
+      "verdict": "supported",
+      "reason": "Supported by the evidence stating that advisory ranges are taken as published."
+    }
+  ],
+  "expected": [
+    {
+      "text": "All relevant limits, with the 3 of 804 coverage figure.",
+      "met": true,
+      "reason": "The final answer lists all relevant limits as well as the 3 of 804 coverage figure."
+    }
+  ],
+  "contradicts_expected": false,
+  "overclaims": false,
+  "relevance": 5,
+  "clarity": 5,
+  "concision": 5,
+  "prompt_tokens": 1566,
+  "completion_tokens": 1455
+}
