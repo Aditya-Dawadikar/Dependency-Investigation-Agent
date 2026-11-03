@@ -10,6 +10,13 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from depgraph.agent.router import HYPOTHETICAL, SUPPORTED, route_question
+from depgraph.agent.scope import (
+    CONTEXT_TURNS,
+    REGISTER_LIMIT,
+    ConversationContext,
+    KnownEntity,
+    entities_from_results,
+)
 
 _VERSION = r"\d+\.\d+\.\d+(?:[-+][\w.]+)?"
 _VERSION_RE = re.compile(rf"\b{_VERSION}\b")
@@ -85,18 +92,38 @@ def find_subjects(text: str, packages: tuple[str, ...] = ()) -> list[Subject]:
 
 @dataclass
 class Session:
-    """The memory of one chat. It lasts until the shell closes or the user starts over."""
+    """The memory of one chat. It lasts until the shell closes or the user starts over.
+
+    For agents that interpret the conversation themselves (plan_execute and react), the
+    session also keeps a register of entities from earlier tool results, and passes a
+    reference it cannot resolve to the agent instead of asking. The register holds tool
+    data only, never answers.
+    """
     turns: list[Turn] = field(default_factory=list)
     subjects: list[Subject] = field(default_factory=list)
     pending: tuple[str, str] | None = None
     chatter: list[tuple[str, str]] = field(default_factory=list)
+    defer_references: bool = False
+    register: list[KnownEntity] = field(default_factory=list)
+    pending_approval: Any = None
 
     def reset(self) -> None:
         """Forget everything."""
         self.turns.clear()
         self.subjects.clear()
         self.chatter.clear()
+        self.register.clear()
         self.pending = None
+        self.pending_approval = None
+
+    def context(self) -> ConversationContext:
+        """The conversation for the interpreter: earlier questions, known entities, and an open question."""
+        asked = self.pending[1] if self.pending else None
+        return ConversationContext(
+            [(turn.asked, turn.resolved) for turn in self.turns[-CONTEXT_TURNS:]],
+            self.register[-REGISTER_LIMIT:],
+            asked,
+        )
 
     def resolve(self, text: str) -> Resolution:
         """Turn a typed line into a question that stands alone, or a reply.
@@ -116,6 +143,11 @@ class Session:
         if _is_conversation(text):
             return self._converse(text)
         if find_subjects(text) or not _REFERENCE.search(text):
+            return Resolution(question=text)
+        if self.defer_references and not self.subjects:
+            # No named subject, but the register may hold one from an earlier result, such
+            # as a parent. The agent reads it, and asks if it cannot tell. Two named
+            # subjects are a plain ambiguity, so the question below is asked as before.
             return Resolution(question=text)
         if not self.subjects:
             return Resolution(reply='I do not know what that refers to yet. Please name the package or advisory.')
@@ -187,6 +219,11 @@ class Session:
         if subjects:
             self.subjects = subjects
         self.pending = (resolved, route.reply) if mode == "clarify" and route and route.reply else None
+        self.pending_approval = state.get("pending_approval") if mode == "approval_required" else None
+        if self.defer_references:
+            known = set(self.register)
+            self.register += [item for item in entities_from_results(state.get("results") or [], len(self.turns))
+                              if item not in known]
 
 
 def _is_conversation(text: str) -> bool:

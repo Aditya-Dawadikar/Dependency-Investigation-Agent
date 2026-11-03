@@ -22,6 +22,8 @@ Commands:
   /help      Show this help
   /history   List this session's questions
   /trace     Turn tool call details on or off
+  /approve   Run a large read the agent asked about (also "yes" or "approve")
+  /decline   Skip it (also "no")
   /new       Start over and forget this session
   /exit      Leave (also /quit, or Ctrl+D)
 
@@ -32,6 +34,10 @@ Ctrl+C cancels a running question."""
 
 _HELLO = re.compile(r"^\s*(hi|hello|hey|yo|good (morning|afternoon|evening))\b", re.IGNORECASE)
 _THANKS = re.compile(r"\b(thanks|thank you|thx|cheers)\b", re.IGNORECASE)
+_APPROVE = re.compile(
+    r"^\s*(/approve|approved?|yes|y|yep|ok(ay)?|sure|go ahead|proceed|do it|run it)\b", re.IGNORECASE
+)
+_DECLINE = re.compile(r"^\s*(/decline|declined?|no|n|nope|cancel|stop|skip|don'?t)\b", re.IGNORECASE)
 _FOLLOWUP_FAILED = (
     "I could not write a checked reply to that, so the last answer stands. "
     "Try asking a specific question about the records."
@@ -82,13 +88,17 @@ class Chat:
         self._agent = agent
         self._output = output
         self._theme = theme
-        self._session = Session()
+        self._scoped = bool(getattr(agent, "scoped", False))
+        self._session = Session(defer_references=bool(getattr(agent, "interprets_context", False)))
         self._trace = False
 
     def handle(self, line: str) -> bool:
         """Handle one line. Returns False when the shell should close."""
         text = line.strip()
         if not text:
+            return True
+        if text.lower() in ("/approve", "/decline"):
+            self._turn(text)
             return True
         if text.startswith("/"):
             return self._command(text.lower())
@@ -116,6 +126,21 @@ class Chat:
 
     def _turn(self, text: str) -> None:
         """Run one turn. An error ends the turn and keeps the session open."""
+        pending = self._session.pending_approval
+        if pending is not None:
+            if _APPROVE.match(text):
+                self._output(self._theme.note(f"(Approved: {pending.question})"))
+                self._ask(text, pending.question, pending.followup, approval=pending)
+                return
+            if _DECLINE.match(text):
+                state = self._agent.decline(pending)
+                self._session.record(text, pending.question, state)
+                self._output(f"\n{state['answer']}")
+                return
+            self._session.pending_approval = None
+        if text.lower() in ("/approve", "/decline"):
+            self._output("Nothing is waiting for approval.")
+            return
         resolution = self._session.resolve(text)
         if resolution.reply:
             self._output(f"\n{resolution.reply}")
@@ -127,18 +152,26 @@ class Chat:
             self._output(self._theme.note(f"(Taking that as: {resolution.question})"))
         if resolution.followup:
             self._output(self._theme.note(f"(Following up on: {resolution.question})"))
+        self._ask(text, resolution.question, resolution.followup)
+
+    def _ask(self, text: str, question: str, followup: str | None, approval: Any = None) -> None:
+        """Send one question to the agent and show the answer."""
         self._output(self._theme.note("Working..."))
         started = time.monotonic()
+        extra: dict[str, Any] = {}
+        if self._scoped:
+            extra = {"context": self._session.context(), "approval": approval}
         try:
-            state = self._agent.ask(resolution.question, followup=resolution.followup)
+            state = self._agent.ask(question, followup=followup, **extra)
         except KeyboardInterrupt:
             self._output("Cancelled.")
             return
         except Exception as error:
             self._output(self._theme.error(f"That question failed, and the session is still open: {error}"))
             return
-        self._session.record(text, resolution.question, state)
-        reply = _followup_reply(state) if resolution.followup else state["answer"]
+        self._session.record(text, question, state)
+        asking = state.get("answer_mode") == "approval_required"
+        reply = _followup_reply(state) if followup and not asking else state["answer"]
         self._output(f"\n{self._theme.answer(reply)}")
         if self._trace:
             self._output(f"\n{self._theme.note(format_trace(state))}")
