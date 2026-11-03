@@ -128,6 +128,18 @@ We built six versions of the agent, each meant to fix what the one before it got
 
 **Where it stands:** we recommend `plan_execute` as the default. `routed` stays the default until the interpreter's scope rule is fixed (open question 1 below). Run any version with `--agent`, for example `uv run depgraph ask q2 --agent v1`. `v2` and `v3` need a Gemini key. Without one, `plan_execute` and `react` interpret the question with rules and run a compiled plan.
 
+## Assumptions
+
+1. **Repository scanning is out of scope.** In production, the agent would sit behind a "scan repository" API that finds a project's package files and builds its knowledge graph. For this assessment we skipped that step. Setup builds the graph directly from the seven fixed input files with `depgraph ingest all`. The mechanism that turns package and advisory JSON files into the graph is complete: ingestion, version matching, and storage, with each lockfile kept as its own snapshot. Only the step that discovers files in a repository is missing.
+2. **The data is lab-made.** The golden dataset was written and checked by hand. It does not reflect real conversations. In production, it should grow continuously from real failures: each wrong or refused answer becomes a new scenario.
+3. **Observability is basic.** Each question is logged to `runs/trace.jsonl`, `--debug` writes every stage to `runs/debug/`, and evaluations keep the full event log of each scenario. There are no dashboards, metrics service, or alerts.
+4. **Experiment tracking was not part of the assessment.** Instead, each stage of the agent's evolution became a [case study](case-study/README.md), with its run data and a script that recomputes every figure. Only the data of completed case studies is kept in the repository. Other runs stay in `runs/`, which git ignores.
+5. **How the work was divided.** Aditya's knowledge of security advisories and dependency management is limited, so Claude handled building the knowledge graph: parsing the lockfile, matching versions against advisory ranges, and the graph model. Aditya made the decisions on the agent and its evaluation, and Claude implemented them. These included:
+   - how to design the golden dataset,
+   - which metrics to use,
+   - which questions the agent must be able to answer,
+   - which agent designs to compare.
+
 ## Design choices, limitations, and AI tools
 
 - **Facts come from code** Version matching, dependency paths, counts, and the what-if simulation are deterministic. The model cannot write Cypher or change the graph, and every sentence it writes must cite evidence that the verifier checks.
