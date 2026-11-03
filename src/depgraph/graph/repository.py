@@ -42,13 +42,18 @@ RETURN i.name AS package, i.version AS version, i.install_path AS install_path, 
        i.source_pointer AS evidence
 """
 
-_FIND_FINDINGS = """
+_FINDINGS_MATCH = """
 MATCH (i:Instance {snapshot_id: $snapshot})-[:HAS_FINDING]->(f:Finding {status: 'active'})
 MATCH (f)-[:OF_ADVISORY]->(a:Advisory)-[:DERIVED_FROM]->(doc:SourceDocument)
 MATCH (f)-[:MATCHED_RANGE]->(r:AffectedRange)
 WHERE ($package IS NULL OR i.name = $package)
+  AND ($packages IS NULL OR i.name IN $packages)
   AND ($advisory IS NULL OR a.id = $advisory OR $advisory IN a.aliases)
   AND ($install_path IS NULL OR i.install_path = $install_path)
+  AND ($install_paths IS NULL OR i.install_path IN $install_paths)
+"""
+
+_FIND_FINDINGS = _FINDINGS_MATCH + """
 RETURN i.name AS package, i.version AS version, i.install_path AS install_path, i.dev AS dev_only,
        i.source_pointer AS version_pointer, a.id AS advisory, a.aliases AS aliases,
        a.severity_label AS severity, r.id AS range_id, f.rule_text AS matched_rule, r.events_json AS events,
@@ -85,9 +90,13 @@ RETURN child.name AS dependency, child.version AS resolved_version,
 ORDER BY dependency, install_path
 """
 
+# Optional scope on affected copies. Null filters keep every copy, so unscoped calls are unchanged.
+_SCOPE = "($packages IS NULL OR i.name IN $packages) AND ($install_paths IS NULL OR i.install_path IN $install_paths)"
+
 _PRODUCTION_EXPOSURE = f"""
 MATCH (root:Instance {{snapshot_id: $snapshot, is_root: true}})
 MATCH (i:Instance {{snapshot_id: $snapshot}})-[:HAS_FINDING]->(f:Finding {{status: 'active'}})-[:OF_ADVISORY]->(a:Advisory)
+WHERE {_SCOPE}
 WITH root, i, collect(a.id + ' (' + a.severity_label + ')') AS advisories
 OPTIONAL MATCH route = shortestPath((root)-[:DEPENDS_ON*]->(i))
 WHERE all(e IN relationships(route) WHERE {_PRODUCTION_EDGE})
@@ -98,8 +107,9 @@ RETURN CASE WHEN route IS NULL THEN 'dev_only' ELSE 'production_path' END AS exp
 ORDER BY exposure DESC, package, install_path
 """
 
-_REVIEW_ORDER = """
-MATCH (i:Instance {snapshot_id: $snapshot})-[:HAS_FINDING]->(f:Finding {status: 'active'})-[:OF_ADVISORY]->(a:Advisory)
+_REVIEW_ORDER = f"""
+MATCH (i:Instance {{snapshot_id: $snapshot}})-[:HAS_FINDING]->(f:Finding {{status: 'active'}})-[:OF_ADVISORY]->(a:Advisory)
+WHERE {_SCOPE}
 WITH i, a,
      CASE a.severity_label
          WHEN 'CRITICAL' THEN 4 WHEN 'HIGH' THEN 3 WHEN 'MODERATE' THEN 2 WHEN 'LOW' THEN 1 ELSE 0
@@ -151,8 +161,9 @@ RETURN parent.install_path AS parent, e.kinds[index] AS kind,
 ORDER BY parent, kind
 """
 
-_EVIDENCE_QUALITY = """
-MATCH (i:Instance {snapshot_id: $snapshot})-[:HAS_FINDING]->(f:Finding {status: 'active'})
+_EVIDENCE_QUALITY = f"""
+MATCH (i:Instance {{snapshot_id: $snapshot}})-[:HAS_FINDING]->(f:Finding {{status: 'active'}})
+WHERE {_SCOPE}
 WITH i, count(f) AS findings
 RETURN i.name AS package, i.version AS version, i.install_path AS install_path, findings,
        i.in_bundle AS bundled, i.resolved IS NOT NULL AS has_resolved_url,
@@ -185,6 +196,48 @@ RETURN app.name AS application, s.id AS snapshot, s.label AS label,
        i.install_path AS install_path, i.dev AS dev_only, i.source_pointer AS evidence
 ORDER BY application, snapshot, install_path
 """
+
+
+# Row counts, for estimating a scan before running it. Each mirrors the query it estimates.
+_COUNT_QUERIES = {
+    "find_findings": _FINDINGS_MATCH + "RETURN count(*) AS rows",
+    "get_production_exposure": f"""
+MATCH (i:Instance {{snapshot_id: $snapshot}})-[:HAS_FINDING]->(:Finding {{status: 'active'}})
+WHERE {_SCOPE}
+RETURN count(DISTINCT i) AS rows
+""",
+    "get_evidence_quality": f"""
+MATCH (i:Instance {{snapshot_id: $snapshot}})-[:HAS_FINDING]->(:Finding {{status: 'active'}})
+WHERE {_SCOPE}
+RETURN count(DISTINCT i) AS rows
+""",
+    "get_review_order": f"""
+MATCH (i:Instance {{snapshot_id: $snapshot}})-[:HAS_FINDING]->(:Finding {{status: 'active'}})-[:OF_ADVISORY]->(:Advisory)
+WHERE {_SCOPE}
+RETURN count(*) AS rows
+""",
+    "get_dependency_paths": f"""
+MATCH p = (:Instance {{snapshot_id: $snapshot, is_root: true}})-[:DEPENDS_ON*1..{MAX_PATH_HOPS}]->
+          (:Instance {{snapshot_id: $snapshot, install_path: $install_path}})
+WHERE {_SIMPLE_PATH}
+  AND (NOT $production_only OR all(e IN relationships(p) WHERE {_PRODUCTION_EDGE}))
+RETURN count(p) AS rows
+""",
+    "get_direct_parents": """
+MATCH (:Instance {snapshot_id: $snapshot})-[:DEPENDS_ON]->(:Instance {snapshot_id: $snapshot, install_path: $install_path})
+RETURN count(*) AS rows
+""",
+    "get_direct_dependencies": """
+MATCH (:Instance {snapshot_id: $snapshot, install_path: $install_path})-[:DEPENDS_ON]->(:Instance)
+RETURN count(*) AS rows
+""",
+    "list_instances": """
+MATCH (i:Instance {snapshot_id: $snapshot})
+WHERE i.name IN $names AND NOT i.is_root
+RETURN count(i) AS rows
+""",
+}
+COUNTED_TOOLS = frozenset(_COUNT_QUERIES)
 
 
 class GraphReader(Protocol):
@@ -220,14 +273,20 @@ class GraphRepository:
         package: str | None = None,
         advisory: str | None = None,
         install_path: str | None = None,
+        packages: Sequence[str] | None = None,
+        install_paths: Sequence[str] | None = None,
     ) -> list[Row]:
         """List active findings with rule and source details.
 
-        Each filter is optional. An advisory can be given by ID or alias.
+        Each filter is optional. An advisory can be given by ID or alias. packages and
+        install_paths keep findings for any of the listed names or copies.
         """
         return self._reader.read(
             _FIND_FINDINGS,
-            {"snapshot": snapshot, "package": package, "advisory": advisory, "install_path": install_path},
+            {
+                "snapshot": snapshot, "package": package, "advisory": advisory, "install_path": install_path,
+                "packages": _listed(packages), "install_paths": _listed(install_paths),
+            },
         )
 
     def get_dependency_paths(self, snapshot: str, install_path: str, production_only: bool = False) -> list[Row]:
@@ -248,13 +307,17 @@ class GraphRepository:
         """List the copies that a package resolves to directly."""
         return self._reader.read(_DIRECT_DEPENDENCIES, {"snapshot": snapshot, "install_path": install_path})
 
-    def get_production_exposure(self, snapshot: str) -> list[Row]:
-        """Classify each affected copy by whether a production route reaches it."""
-        return self._reader.read(_PRODUCTION_EXPOSURE, {"snapshot": snapshot})
+    def get_production_exposure(
+        self, snapshot: str, packages: Sequence[str] | None = None, install_paths: Sequence[str] | None = None
+    ) -> list[Row]:
+        """Classify each affected copy by whether a production route reaches it, optionally in a scope."""
+        return self._reader.read(_PRODUCTION_EXPOSURE, _scoped(snapshot, packages, install_paths))
 
-    def get_review_order(self, snapshot: str) -> list[Row]:
-        """List findings by production tier, then advisory severity."""
-        return self._reader.read(_REVIEW_ORDER, {"snapshot": snapshot})
+    def get_review_order(
+        self, snapshot: str, packages: Sequence[str] | None = None, install_paths: Sequence[str] | None = None
+    ) -> list[Row]:
+        """List findings by production tier, then advisory severity, optionally in a scope."""
+        return self._reader.read(_REVIEW_ORDER, _scoped(snapshot, packages, install_paths))
 
     def get_advisory(self, snapshot: str, advisory: str) -> Row | None:
         """Return an advisory by ID or alias with its ranges and matched copies, or None."""
@@ -273,9 +336,26 @@ class GraphRepository:
         """List each declared range on the edges into a copy."""
         return self._reader.read(_DECLARED_RANGES, {"snapshot": snapshot, "install_path": install_path})
 
-    def get_evidence_quality(self, snapshot: str) -> list[Row]:
-        """List affected copies with their provenance details."""
-        return self._reader.read(_EVIDENCE_QUALITY, {"snapshot": snapshot})
+    def get_evidence_quality(
+        self, snapshot: str, packages: Sequence[str] | None = None, install_paths: Sequence[str] | None = None
+    ) -> list[Row]:
+        """List affected copies with their provenance details, optionally in a scope."""
+        return self._reader.read(_EVIDENCE_QUALITY, _scoped(snapshot, packages, install_paths))
+
+    def count_rows(self, tool: str, snapshot: str, **arguments: Any) -> int:
+        """Count the rows a tool would return, without reading them.
+
+        Raises:
+            KeyError: If the tool has no count query. See COUNTED_TOOLS.
+        """
+        parameters: dict[str, Any] = {
+            "snapshot": snapshot, "package": None, "advisory": None, "install_path": None, "packages": None,
+            "install_paths": None, "production_only": False, "names": [],
+        }
+        for key, value in arguments.items():
+            parameters[key] = _listed(value) if key in ("packages", "install_paths") else value
+        rows = self._reader.read(_COUNT_QUERIES[tool], parameters)
+        return int(rows[0]["rows"]) if rows else 0
 
     def get_coverage(self, snapshot: str) -> Row | None:
         """Return inventory and advisory coverage counts for a snapshot, or None."""
@@ -288,3 +368,12 @@ class GraphRepository:
     @staticmethod
     def _first(rows: list[Row]) -> Row | None:
         return rows[0] if rows else None
+
+
+def _listed(values: Sequence[str] | None) -> list[str] | None:
+    """Pass a filter list to Cypher. None and an empty list both mean no filter."""
+    return list(values) if values else None
+
+
+def _scoped(snapshot: str, packages: Sequence[str] | None, install_paths: Sequence[str] | None) -> dict[str, Any]:
+    return {"snapshot": snapshot, "packages": _listed(packages), "install_paths": _listed(install_paths)}

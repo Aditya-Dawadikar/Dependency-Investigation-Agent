@@ -7,7 +7,7 @@ from typing import Any
 
 import nodesemver
 
-from depgraph.graph.repository import GraphRepository
+from depgraph.graph.repository import COUNTED_TOOLS, GraphRepository
 from depgraph.matching.osv import in_range
 from depgraph.tools.schemas import (
     Evidence,
@@ -66,6 +66,16 @@ def build_evidence(
     )
 
 
+def _scope_arguments(packages: Sequence[str] | None, install_paths: Sequence[str] | None) -> dict[str, Any]:
+    """Record scope filters only when set, so unscoped results keep their original arguments."""
+    arguments: dict[str, Any] = {}
+    if packages:
+        arguments["packages"] = list(packages)
+    if install_paths:
+        arguments["install_paths"] = list(install_paths)
+    return arguments
+
+
 def _unique(evidence: Sequence[Evidence]) -> list[Evidence]:
     """Remove repeated evidence and keep the original order."""
     return list({item.id: item for item in evidence}.values())
@@ -107,15 +117,19 @@ class InvestigationTools:
         package: str | None = None,
         advisory: str | None = None,
         install_path: str | None = None,
+        packages: Sequence[str] | None = None,
+        install_paths: Sequence[str] | None = None,
     ) -> ToolResult:
         """List active findings, with evidence from the lockfile and the advisory.
 
         A finding means a version is in a published range. It does not prove exploitability.
+        packages and install_paths scope the list to several names or copies at once.
         """
         source = self._snapshot(snapshot)
-        rows = self._repository.find_findings(snapshot, package, advisory, install_path)
+        rows = self._repository.find_findings(snapshot, package, advisory, install_path, packages, install_paths)
         evidence = [item for row in rows for item in self._finding_evidence(source, row)]
-        arguments = {"package": package, "advisory": advisory, "install_path": install_path}
+        arguments = {"package": package, "advisory": advisory, "install_path": install_path,
+                     **_scope_arguments(packages, install_paths)}
         return self._result("find_findings", arguments, source, rows, evidence)
 
     def get_dependency_paths(
@@ -170,28 +184,34 @@ class InvestigationTools:
         """List the copies that a package resolves to directly."""
         return self._edges("get_direct_dependencies", snapshot, install_path, self._repository.get_direct_dependencies)
 
-    def get_production_exposure(self, snapshot: str) -> ToolResult:
+    def get_production_exposure(
+        self, snapshot: str, packages: Sequence[str] | None = None, install_paths: Sequence[str] | None = None
+    ) -> ToolResult:
         """Separate affected copies with a production route from dev-only copies.
 
         A production route is a dependency record. It does not show that vulnerable code runs.
-        The result warns if traversal and the lockfile dev flag disagree.
+        The result warns if traversal and the lockfile dev flag disagree. packages and
+        install_paths limit it to those affected copies.
         """
         source = self._snapshot(snapshot)
-        rows = self._repository.get_production_exposure(snapshot)
+        rows = self._repository.get_production_exposure(snapshot, packages, install_paths)
         evidence = [self._version_evidence(source, row) for row in rows]
         warnings = [
             f"{row['install_path']}: graph traversal and the lockfile dev flag disagree."
             for row in rows
             if (row["exposure"] == "dev_only") != row["lockfile_dev_flag"]
         ]
-        return self._result("get_production_exposure", {}, source, rows, evidence, warnings)
+        arguments = _scope_arguments(packages, install_paths)
+        return self._result("get_production_exposure", arguments, source, rows, evidence, warnings)
 
-    def get_review_order(self, snapshot: str) -> ToolResult:
+    def get_review_order(
+        self, snapshot: str, packages: Sequence[str] | None = None, install_paths: Sequence[str] | None = None
+    ) -> ToolResult:
         """Suggest a review order. This is not a risk score."""
         source = self._snapshot(snapshot)
-        rows = self._repository.get_review_order(snapshot)
+        rows = self._repository.get_review_order(snapshot, packages, install_paths)
         evidence = [self._version_evidence(source, row) for row in rows]
-        return self._result("get_review_order", {}, source, rows, evidence)
+        return self._result("get_review_order", _scope_arguments(packages, install_paths), source, rows, evidence)
 
     def get_advisory(self, snapshot: str, advisory: str) -> ToolResult:
         """Return an advisory by ID or alias with its matched copies.
@@ -314,12 +334,25 @@ class InvestigationTools:
         evidence += self._override_evidence(source, base, data, evidence)
         return self._result("simulate_override", {"overrides": dict(overrides)}, source, data, evidence, warnings)
 
-    def get_evidence_quality(self, snapshot: str) -> ToolResult:
+    def get_evidence_quality(
+        self, snapshot: str, packages: Sequence[str] | None = None, install_paths: Sequence[str] | None = None
+    ) -> ToolResult:
         """Show which affected copies lack independent origin details."""
         source = self._snapshot(snapshot)
-        rows = self._repository.get_evidence_quality(snapshot)
+        rows = self._repository.get_evidence_quality(snapshot, packages, install_paths)
         evidence = [self._version_evidence(source, row) for row in rows]
-        return self._result("get_evidence_quality", {}, source, rows, evidence)
+        return self._result("get_evidence_quality", _scope_arguments(packages, install_paths), source, rows, evidence)
+
+    def count_rows(self, snapshot: str, tool: str, **arguments: Any) -> int | None:
+        """Count the rows a tool call would return, without reading them.
+
+        Returns:
+            The count, or None if the tool has no count query. Such tools return one
+            object of bounded size, such as an advisory or the coverage summary.
+        """
+        if tool not in COUNTED_TOOLS:
+            return None
+        return self._repository.count_rows(tool, snapshot, **arguments)
 
     def get_coverage_limits(self, snapshot: str) -> ToolResult:
         """Return coverage counts and what the data cannot establish."""
