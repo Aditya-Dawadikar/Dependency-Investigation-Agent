@@ -64,6 +64,10 @@ def _parser() -> argparse.ArgumentParser:
     ask.add_argument("--trace", action="store_true")
     ask.add_argument("--agent", choices=VARIANTS, help="Agent version. Defaults to AGENT_VARIANT, or routed")
     ask.add_argument(
+        "--approve", action="store_true",
+        help="plan_execute and react: approve a read over the scan budget instead of stopping to ask",
+    )
+    ask.add_argument(
         "--debug", action="store_true",
         help="Write every stage to a file in runs/debug/ as it runs: model prompts and replies, tool calls and data",
     )
@@ -135,7 +139,12 @@ def _ask(service: GraphService, settings: Settings, args: argparse.Namespace) ->
     settings = replace(
         settings, agent_variant=args.agent or settings.agent_variant, debug=args.debug or settings.debug
     )
-    state = _agent(service, settings).ask(BRIEF_QUESTIONS.get(args.question.lower(), args.question), overrides or None)
+    agent = _agent(service, settings)
+    state = agent.ask(BRIEF_QUESTIONS.get(args.question.lower(), args.question), overrides or None)
+    if args.approve and state.get("answer_mode") == "approval_required":
+        pending = state["pending_approval"]
+        print(f"(Approved by --approve: {pending.rows} rows in {pending.calls} calls)\n")
+        state = agent.ask(pending.question, pending.overrides, approval=pending)
     print(state["answer"])
     if state.get("debug_log"):
         print(f"\nDebug log written to {state['debug_log']}")

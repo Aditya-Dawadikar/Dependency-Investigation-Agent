@@ -149,28 +149,53 @@ def _quality_cards(results: Sequence[ToolResult]) -> list[tuple[str, str, str, l
     return cards
 
 
-def _other_cards(results: Sequence[ToolResult]) -> list[tuple[str, str, str, list[str]]]:
+def _relation_cards(results: Sequence[ToolResult]) -> list[tuple[str, str, str, list[str]]]:
+    """Name each copy's direct parents and direct dependencies, so a model can cite who they are."""
+    cards = []
+    for result in _by_tool(results, "get_direct_parents"):
+        target = result.arguments["install_path"]
+        names = [f"{row['parent']}@{row['version']} at {row['install_path']}" if row["install_path"]
+                 else f"the application root, {row['parent']}@{row['version']}" for row in result.data]
+        claim = f"Direct parents of {target} ({len(names)}): {', '.join(names) or 'none'}"
+        cards.append((f"parents:{target}", claim, claim, _ids(result.evidence)))
+    for result in _by_tool(results, "get_direct_dependencies"):
+        target = result.arguments["install_path"]
+        names = [f"{row['dependency']}@{row['resolved_version']} at {row['install_path']}"
+                 for row in result.data[:MAX_GENERIC_CARDS]]
+        more = len(result.data) - len(names)
+        claim = (f"{target} depends directly on {len(result.data)} copies: {', '.join(names) or 'none'}"
+                 + (f", and {more} more" if more > 0 else ""))
+        cards.append((f"dependencies:{target}", claim, claim, _ids(result.evidence)))
+    return cards
+
+
+def _other_cards(results: Sequence[ToolResult], relations: bool = False) -> list[tuple[str, str, str, list[str]]]:
     """Keep plain evidence for tools with no dedicated card."""
     covered = {
         "find_findings", "get_production_exposure", "list_instances", "get_dependency_paths",
         "get_direct_parents", "get_advisory", "simulate_override", "get_coverage_limits", "get_evidence_quality",
     }
+    if relations:
+        covered.add("get_direct_dependencies")
     items = [item for result in results if result.tool not in covered for item in result.evidence]
     return [(f"other:{item.id}", item.claim, item.claim, [item.id]) for item in items[:MAX_GENERIC_CARDS]]
 
 
-def build_cards(results: Sequence[ToolResult]) -> tuple[list[Card], list[Evidence]]:
+def build_cards(results: Sequence[ToolResult], relations: bool = False) -> tuple[list[Card], list[Evidence]]:
     """Build labelled cards and the derived evidence that backs them.
 
-    Labels follow result order, so the same run gives the same labels.
+    Labels follow result order, so the same run gives the same labels. relations adds cards
+    that name each copy's direct parents and dependencies. The scoped agents use them,
+    because their multi-hop answers turn on those names; the other versions are unchanged.
     """
     rows = [
         *_simulation_cards(results),
         *_copy_cards(results),
+        *(_relation_cards(results) if relations else []),
         *_advisory_cards(results),
         *_quality_cards(results),
         *_coverage_cards(results),
-        *_other_cards(results),
+        *_other_cards(results, relations),
     ]
     cards = []
     for index, (key, claim, brief, sources) in enumerate(rows, start=1):

@@ -29,11 +29,19 @@ class ToolRunner:
         self.calls: list[dict[str, Any]] = []
         self.failures: list[str] = []
 
-    def call(self, tool: str, **arguments: Any) -> ToolResult | None:
-        """Run a tool once. A failure is recorded and returns None, not an empty result."""
+    def key_of(self, tool: str, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
+        """Return the arguments with the snapshot added, and the key that identifies the call."""
         if tool not in SNAPSHOT_FREE_TOOLS:
             arguments = {"snapshot": self._snapshot, **arguments}
-        key = json.dumps([tool, arguments], sort_keys=True, default=str)
+        return arguments, json.dumps([tool, arguments], sort_keys=True, default=str)
+
+    def has_run(self, tool: str, **arguments: Any) -> bool:
+        """Return True if an identical call already succeeded."""
+        return self.key_of(tool, arguments)[1] in self._by_call
+
+    def call(self, tool: str, **arguments: Any) -> ToolResult | None:
+        """Run a tool once. A failure is recorded and returns None, not an empty result."""
+        arguments, key = self.key_of(tool, arguments)
         if key in self._by_call:
             self._log.add("tool_call", "execute", tool=tool, arguments=arguments, status="reused")
             return self.store[self._by_call[key]]

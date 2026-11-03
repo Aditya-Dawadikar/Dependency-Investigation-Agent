@@ -17,7 +17,9 @@ Intent = Literal[
     "free_form",
     "out_of_scope",
 ]
-AnswerMode = Literal["llm_verified", "template", "error", "unsupported", "clarify"]
+# approval_required: the scoped agents stopped before a read over budget, and ask first.
+# declined: the user said no, so nothing was read.
+AnswerMode = Literal["llm_verified", "template", "error", "unsupported", "clarify", "approval_required", "declined"]
 
 
 class Sentence(BaseModel):
@@ -86,6 +88,15 @@ class AgentState(TypedDict, total=False):
 
     route: Route
     plan_question: str
+
+    # The scoped agents, plan_execute and react.
+    context: Any
+    approval: Any
+    interpretation: Any
+    interpretation_source: str
+    plan_steps: list[Any]
+    compose_question: str
+    pending_approval: Any
     results: list[ToolResult]
     failures: list[str]
     route_source: Literal["rule", "llm"]

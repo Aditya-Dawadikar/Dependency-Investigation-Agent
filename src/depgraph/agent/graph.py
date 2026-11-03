@@ -15,11 +15,14 @@ from depgraph.agent.cards import build_cards
 from depgraph.agent.context import build_compose_context, build_converse_context, build_repair_context
 from depgraph.agent.debug import DebugLog, debug_path
 from depgraph.agent.events import RunLog, invoke_logged, usage_of
+from depgraph.agent.executor import gaps, merge_results, run_plan
+from depgraph.agent.gate import DECLINED, ApprovalRequired, GatedRunner, PendingApproval, ScanGate
 from depgraph.agent.intent import route_with_llm
 from depgraph.agent.llm import parse_draft
 from depgraph.agent.models import AgentState, ExplanationDraft, Issue, Route
 from depgraph.agent.planner import plan_with_llm
-from depgraph.agent.plans import run_plan
+from depgraph.agent.plans import run_plan as run_fixed_plan
+from depgraph.agent.react import react
 from depgraph.agent.render import (
     render_answer,
     render_evidence,
@@ -29,7 +32,20 @@ from depgraph.agent.render import (
 )
 from depgraph.agent.results import ToolRunner
 from depgraph.agent.router import SUPPORTED, guard_question, route_question
-from depgraph.agent.variants import graph_rag_retrieve, rewrite_query
+from depgraph.agent.scope import (
+    ConversationContext,
+    PlanSpec,
+    Refusal,
+    answered_by,
+    check_interpretation,
+    check_steps,
+    compile_steps,
+    compose_question,
+    describe_interpretation,
+    interpret_with_model,
+    interpret_with_rules,
+)
+from depgraph.agent.variants import SCOPED_VARIANTS, graph_rag_retrieve, rewrite_query
 from depgraph.agent.verify import banned_claims, verify_draft
 from depgraph.config import Settings
 from depgraph.tools.investigation import InvestigationTools
@@ -79,22 +95,40 @@ class Agent:
         self._trace_path = trace_path
         self._graph = self._build()
 
+    @property
+    def scoped(self) -> bool:
+        """True for plan_execute and react, which take the conversation context and approvals."""
+        return self._settings.agent_variant in SCOPED_VARIANTS
+
+    @property
+    def interprets_context(self) -> bool:
+        """True if a model interprets the conversation, so the chat may pass on references it cannot resolve."""
+        return self.scoped and self._llm is not None
+
     def ask(
-        self, question: str, overrides: dict[str, str] | None = None, followup: str | None = None
+        self,
+        question: str,
+        overrides: dict[str, str] | None = None,
+        followup: str | None = None,
+        context: ConversationContext | None = None,
+        approval: PendingApproval | None = None,
     ) -> AgentState:
         """Answer one question and return the final state.
 
         A followup is shown to the model with the fresh evidence, and its reply is verified as usual.
+        The scoped agents also read the conversation context. An approval resumes a question
+        that stopped at the gate, with the same interpretation and no budget.
         """
         started = time.monotonic()
         debug = DebugLog(debug_path(question, self._settings.agent_variant)) if self._settings.debug else None
         log = RunLog(echo=debug)
         try:
-            log.add("question", "start", question=question, overrides=overrides, agent_variant=self._settings.agent_variant)
+            log.add("question", "start", question=question, overrides=overrides, agent_variant=self._settings.agent_variant,
+                    approved=approval is not None)
             state = self._graph.invoke(
                 {
                     "question": question, "overrides": overrides, "followup": followup, "warnings": [],
-                    "results": [], "failures": [], "log": log,
+                    "results": [], "failures": [], "log": log, "context": context, "approval": approval,
                 }
             )
             if debug is not None:
@@ -105,6 +139,15 @@ class Agent:
                 debug.close()
         self._write_trace(state, time.monotonic() - started)
         return state
+
+    def decline(self, pending: PendingApproval) -> AgentState:
+        """Record that the user declined a large read. Nothing is retrieved."""
+        log = RunLog()
+        log.add("question", "start", question=pending.question, agent_variant=self._settings.agent_variant)
+        log.add("decision", "gate", decision="declined", rows=pending.rows, calls=pending.calls)
+        log.add("answer", "finalize", answer_mode="declined")
+        return {"question": pending.question, "answer": DECLINED, "answer_mode": "declined", "log": log,
+                "results": [], "warnings": [], "route": Route("free_form")}
 
     def converse(self, text: str, recent: list[tuple[str, str]]) -> str | None:
         """Reply to small talk. Returns None without a model, on failure, or if a reply states facts."""
@@ -125,6 +168,9 @@ class Agent:
             "llm_plan": self._llm_plan,
             "retrieve": self._retrieve,
             "rewrite": self._rewrite,
+            "interpret": self._interpret,
+            "execute": self._execute,
+            "react": self._react,
             "unsupported": self._unsupported,
             "render_facts": self._render_facts,
             "compose": self._compose,
@@ -146,6 +192,10 @@ class Agent:
         graph.add_edge("llm_plan", "render_facts")
         graph.add_edge("retrieve", "render_facts")
         graph.add_edge("rewrite", "llm_plan")
+        graph.add_conditional_edges("interpret", self._after_interpret)
+        for name in ("execute", "react"):
+            # A question stopped at the gate already has its answer: the approval request.
+            graph.add_conditional_edges(name, lambda state: "finalize" if state.get("answer") else "render_facts")
         graph.add_edge("unsupported", "finalize")
         graph.add_conditional_edges("render_facts", self._after_facts)
         graph.add_conditional_edges("compose", lambda state: "verify" if state.get("draft") else "template_explain")
@@ -166,10 +216,14 @@ class Agent:
             }
         wanted = self._settings.default_snapshot
         snapshot = next((row for row in rows if row["id"] == wanted), rows[-1])
-        return {
-            "snapshot_id": snapshot["id"],
-            "runner": ToolRunner(self._tools, snapshot["id"], state["log"]),
-        }
+        runner = ToolRunner(self._tools, snapshot["id"], state["log"])
+        if self._settings.agent_variant in SCOPED_VARIANTS:
+            gate = ScanGate(
+                self._tools, snapshot["id"], self._settings.scan_budget_rows, self._settings.scan_max_calls,
+                approved=state.get("approval") is not None, log=state["log"],
+            )
+            runner = GatedRunner(self._tools, snapshot["id"], state["log"], gate)
+        return {"snapshot_id": snapshot["id"], "runner": runner}
 
     def _route(self, state: AgentState) -> dict[str, Any]:
         """Route with the model when one is set and INTENT_ROUTER is llm, otherwise with rules.
@@ -201,6 +255,8 @@ class Agent:
         if route.plan:
             return "fixed_plan"
         variant = self._settings.agent_variant
+        if variant in SCOPED_VARIANTS:
+            return "interpret"
         if variant == "v1":
             return "retrieve"
         if not self._llm:
@@ -220,10 +276,109 @@ class Agent:
             text = f"{text}\n\nOriginal question, as asked: {state['question']}"
         return {"plan_question": text, "warnings": [*state["warnings"], *notes]}
 
+    def _interpret(self, state: AgentState) -> dict[str, Any]:
+        """Scoped agents: turn the question and the conversation into a checked interpretation.
+
+        The model's interpretation is used if every identifier in it is grounded. Otherwise,
+        or without a model, the rule router supplies one. An approval reuses the stored one.
+        """
+        log, question = state["log"], state["question"]
+        context = state.get("context") or ConversationContext()
+        plan = self._settings.agent_variant == "plan_execute"
+        warnings = list(state["warnings"])
+        pending = state.get("approval")
+        # An approved question keeps the interpretation, and the source, it stopped with.
+        interpretation, source = (pending.interpretation, pending.source) if pending else (None, "rules")
+        if interpretation is None and self._llm is not None:
+            found = interpret_with_model(self._llm, question, context, log, plan, state.get("overrides"))
+            source = "rules_after_failure"
+            if found is not None:
+                found, problems, notes = check_interpretation(found, question, context, self._tools, state["snapshot_id"])
+                if problems:
+                    log.add("decision", "interpret", decision="interpretation_rejected", problems=problems)
+                    source = "rules_after_rejection"
+                else:
+                    interpretation, source = found, "model"
+                    warnings += notes
+        if interpretation is None:
+            ruled = interpret_with_rules(question, self._tools, state["snapshot_id"], state.get("overrides"))
+            if isinstance(ruled, Refusal):
+                log.add("decision", "interpret", decision="refused", source="rules")
+                return {"route": Route("out_of_scope", reply=ruled.reply), "interpretation_source": "rules"}
+            interpretation = ruled
+        steps = []
+        if not interpretation.clarify:
+            steps = list(interpretation.steps) if isinstance(interpretation, PlanSpec) else []
+            problems = check_steps(steps, interpretation.sub_questions) if steps else ["no plan from the model"]
+            if problems:
+                if plan and source == "model":
+                    log.add("decision", "interpret", decision="plan_compiled", problems=problems)
+                steps = compile_steps(interpretation)
+            interpretation = interpretation.model_copy(update={"sub_questions": answered_by(interpretation, steps)})
+        log.add("decision", "interpret", decision="interpretation", source=source,
+                interpretation=describe_interpretation(interpretation),
+                steps=[step.model_dump(exclude_defaults=True) for step in steps])
+        rules = route_question(interpretation.standalone_question)
+        route = Route(
+            interpretation.intent, packages=tuple(interpretation.packages),
+            install_path=interpretation.install_paths[0] if interpretation.install_paths else None,
+            overrides={item.install_path: item.version for item in interpretation.overrides},
+            reply=interpretation.clarify, gap=rules.gap if rules.intent == interpretation.intent else None,
+        )
+        return {
+            "interpretation": interpretation, "plan_steps": steps, "interpretation_source": source, "route": route,
+            "compose_question": compose_question(interpretation), "warnings": warnings,
+        }
+
+    def _after_interpret(self, state: AgentState) -> str:
+        if state["route"].reply or state["route"].intent == "out_of_scope":
+            return "unsupported"
+        return "execute" if self._settings.agent_variant == "plan_execute" else "react"
+
+    def _approval(self, state: AgentState, error: ApprovalRequired) -> dict[str, Any]:
+        """Stop at the gate: the answer asks the user to approve the read or narrow the question."""
+        pending = PendingApproval(
+            state["question"], state["interpretation"], state.get("overrides"), state.get("followup"),
+            error.rows, error.calls, error.parts, state.get("interpretation_source") or "rules",
+        )
+        state["log"].add("decision", "gate", decision="approval_required", rows=error.rows, calls=error.calls,
+                         parts=error.parts)
+        return {"answer": error.message(), "answer_mode": "approval_required", "pending_approval": pending}
+
+    def _scoped_results(self, state: AgentState, warnings: list[str]) -> dict[str, Any]:
+        runner = state["runner"]
+        return {"results": merge_results(runner.results()), "failures": runner.failures,
+                "warnings": list(dict.fromkeys(warnings))}
+
+    def _execute(self, state: AgentState) -> dict[str, Any]:
+        """Plan-and-execute: run the checked plan with no model, level by level."""
+        try:
+            outcomes = run_plan(state["runner"], state["plan_steps"], state["log"])
+        except ApprovalRequired as error:
+            return self._approval(state, error)
+        found = gaps(state["interpretation"].sub_questions, outcomes)
+        return self._scoped_results(state, [*state["warnings"], *found])
+
+    def _react(self, state: AgentState) -> dict[str, Any]:
+        """ReAct: the model picks each call from the results so far. Without a model, the compiled plan runs."""
+        warnings = list(state["warnings"])
+        try:
+            if self._llm is None:
+                outcomes = run_plan(state["runner"], state["plan_steps"], state["log"])
+                warnings += gaps(state["interpretation"].sub_questions, outcomes)
+            else:
+                warnings += react(
+                    self._llm, state["runner"], state["interpretation"], self._settings.react_max_rounds,
+                    self._settings.react_max_calls, state["log"],
+                )
+        except ApprovalRequired as error:
+            return self._approval(state, error)
+        return self._scoped_results(state, warnings)
+
     def _fixed_plan(self, state: AgentState) -> dict[str, Any]:
         """Run a rule plan. A clarifying question replaces the facts."""
         runner = state["runner"]
-        question = run_plan(runner, state["route"])
+        question = run_fixed_plan(runner, state["route"])
         if question:
             state["log"].add("decision", "fixed_plan", decision="clarify", reply=question)
             return {"route": _with_reply(state["route"], question)}
@@ -254,7 +409,7 @@ class Agent:
 
     def _render_facts(self, state: AgentState) -> dict[str, Any]:
         results = state["results"]
-        cards, _ = build_cards(results)
+        cards, _ = build_cards(results, relations=self._settings.agent_variant in SCOPED_VARIANTS)
         state["log"].add(
             "cards", "render_facts", count=len(cards),
             cards=[{"label": card.label, "key": card.key, "claim": card.evidence.claim} for card in cards],
@@ -300,7 +455,7 @@ class Agent:
 
     def _compose(self, state: AgentState) -> dict[str, Any]:
         messages, report = build_compose_context(
-            state["question"],
+            state.get("compose_question") or state["question"],
             state["route"].intent,
             state["cards"],
             state["results"],
@@ -405,6 +560,7 @@ class Agent:
             "snapshot_id": state.get("snapshot_id"),
             "intent": route.intent if route else None,
             "route_source": state.get("route_source"),
+            "interpretation_source": state.get("interpretation_source"),
             "tool_calls": runner.calls if runner else [],
             "llm_calls": state.get("llm_calls", 0),
             "prompt_tokens": state.get("prompt_tokens"),

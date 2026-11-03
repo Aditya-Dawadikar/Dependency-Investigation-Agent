@@ -26,7 +26,9 @@ from depgraph.agent.llm import parse_output
 from depgraph.agent.results import ToolRunner
 from depgraph.tools.investigation import DEFAULT_PATH_LIMIT
 
-VARIANTS = ("routed", "v1", "v2", "v3")
+VARIANTS = ("routed", "v1", "v2", "v3", "plan_execute", "react")
+# The competing designs: an upfront plan run by code, and step-by-step planning. See scope.py.
+SCOPED_VARIANTS = ("plan_execute", "react")
 ABLATION_VARIANTS = ("v1", "v2", "v3")
 
 _LINK_LIMIT = 8
