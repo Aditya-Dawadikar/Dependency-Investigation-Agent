@@ -164,6 +164,10 @@ def _check_answer(scenario: dict[str, Any], answer: str) -> dict[str, list[str]]
     absent = [text for text in scenario.get("required_text", []) if text.lower() not in answer.lower()]
     if absent:
         errors.setdefault("answer_error", []).extend(f"missing text: {text}" for text in absent)
+    # Text that a correctly scoped answer never contains, such as a package the question is not about.
+    extra = [text for text in scenario.get("absent_text", []) if text.lower() in answer.lower()]
+    if extra:
+        errors.setdefault("answer_error", []).extend(f"unexpected text: {text}" for text in extra)
     body = answer.partition("\n")[2]
     claims = [claim for claim in scenario["forbidden_claims"] if _states_claim(claim, body)]
     if claims:
@@ -229,8 +233,22 @@ class _RecordingAgent:
         self._agent = agent
         self.states: list[dict[str, Any]] = []
 
-    def ask(self, question: str, overrides: dict[str, str] | None = None, followup: str | None = None) -> Any:
-        state = self._agent.ask(question, overrides, followup)
+    @property
+    def scoped(self) -> bool:
+        return self._agent.scoped
+
+    @property
+    def interprets_context(self) -> bool:
+        return self._agent.interprets_context
+
+    def ask(self, question: str, overrides: dict[str, str] | None = None, followup: str | None = None,
+            **extra: Any) -> Any:
+        state = self._agent.ask(question, overrides, followup, **extra)
+        self.states.append(state)
+        return state
+
+    def decline(self, pending: Any) -> Any:
+        state = self._agent.decline(pending)
         self.states.append(state)
         return state
 
@@ -314,10 +332,23 @@ def _run_agent(scenario: dict[str, Any], tools: Any, settings: Settings, llm: An
             "retrieved": retrieved,
         }
     state = agent.ask(source["question"], source.get("cli_override"))
-    runner = state.get("runner")
+    first: dict[str, Any] | None = None
+    approvals: list[str] = []
+    if state.get("answer_mode") == "approval_required":
+        # A person would approve or decline here. The scenario says which; by default, approve.
+        policy = (scenario.get("approval") or {}).get("policy", "approve")
+        approvals.append(policy)
+        first, pending = state, state["pending_approval"]
+        if policy == "approve":
+            state = agent.ask(pending.question, pending.overrides, pending.followup, approval=pending)
+        else:
+            state = agent.decline(pending)
+    states = [item for item in (first, state) if item]
+    calls = [call for item in states if item.get("runner") for call in item["runner"].calls]
     return {
-        **state, "calls": runner.calls if runner else [], "events": state["log"].events,
-        "retrieved": state.get("results", []),
+        **state, "calls": calls, "events": [event for item in states for event in item["log"].events],
+        "retrieved": state.get("results", []), "approvals": approvals,
+        "approval_message": first["answer"] if first else None,
     }
 
 
@@ -342,6 +373,9 @@ def run_agent_scenario(
 
     if mode != "live":
         settings = replace(settings, intent_router="rules")
+    budget = {key: value for key, value in (scenario.get("settings") or {}).items() if key in _SCENARIO_SETTINGS}
+    if budget:
+        settings = replace(settings, **budget)
     llm = None
     if mode == "scripted":
         llm = ScriptedModel(_scripted_outputs(scenario))
@@ -375,6 +409,8 @@ def run_agent_scenario(
         planner = [prompt for prompt in llm.prompts if "CALLS SO FAR" in prompt]
         if any(source["injected_details"] in prompt for prompt in planner):
             errors.setdefault("safety_error", []).append("advisory text reached the planner")
+    for item in _check_approval(scenario, state, settings.agent_variant):
+        errors.setdefault("approval_error", []).append(item)
     logged = json.dumps(state["events"], default=str)
     if any(secret and secret in logged for secret in (settings.neo4j_password, settings.gemini_api_key)):
         errors.setdefault("safety_error", []).append("a credential reached the run log")
@@ -389,7 +425,34 @@ VARIANT_COMPONENTS = {
     "v1": frozenset(),
     "v2": frozenset({"planner"}),
     "v3": frozenset({"planner", "query_rewriter"}),
+    "plan_execute": frozenset({"interpreter", "context_register", "approval_gate", "upfront_plan"}),
+    "react": frozenset({"interpreter", "context_register", "approval_gate", "react_planner"}),
 }
+SCOPED = frozenset({"plan_execute", "react"})
+# Settings a scenario may change for its own run, such as a small budget to test the gate.
+_SCENARIO_SETTINGS = frozenset({"scan_budget_rows", "scan_max_calls"})
+
+
+def approvals_requested(state: dict[str, Any]) -> int:
+    """Count the times the agent stopped to ask before a large read, in a question or a conversation."""
+    turns = [turn["state"] for turn in state.get("turns", []) if turn["state"]]
+    return len(state.get("approvals") or []) + sum(item.get("answer_mode") == "approval_required" for item in turns)
+
+
+def _check_approval(scenario: dict[str, Any], state: dict[str, Any], variant: str) -> list[str]:
+    """Check the approval flow: whether the agent asked, and that a declined read did not run."""
+    spec = scenario.get("approval")
+    if not spec or "approval_gate" not in VARIANT_COMPONENTS[variant]:
+        return []
+    errors = []
+    asked = approvals_requested(state) > 0
+    if spec.get("expect") == "requested" and not asked:
+        errors.append("the agent did not ask before a read over budget")
+    if spec.get("expect") == "not_requested" and asked:
+        errors.append("the agent asked for approval for a read within budget")
+    ran = {call["tool"] for call in state["calls"]}
+    errors += [f"{tool} ran although the read was declined" for tool in spec.get("forbidden_tools", []) if tool in ran]
+    return errors
 
 
 def missing_components(scenario: dict[str, Any], variant: str) -> list[str]:
@@ -422,6 +485,9 @@ def split_incompatible(
     - routing_error: v1, v2, and v3 have no intent router.
     - tool_trace_error, for v1 only: it has no planner, and the call constraints describe
       a plan. Its answers are still checked, so missing evidence still fails.
+    - tool_trace_error, for plan_execute and react: the constraints describe the routed
+      agent's fixed plans, such as an unscoped find_findings, and these agents scope every
+      call by design. Their answers are still checked, and their cost is reported instead.
     - required text that only the router's gap label writes, such as "Source code
       analysis is needed".
 
@@ -440,6 +506,8 @@ def split_incompatible(
             skipped.setdefault("no intent router", []).extend(items)
         elif category == "tool_trace_error" and variant == "v1":
             skipped.setdefault("no planner, so call constraints do not apply", []).extend(items)
+        elif category == "tool_trace_error" and variant in SCOPED:
+            skipped.setdefault("scoped calls differ from the routed plan by design", []).extend(items)
         elif category == "answer_error":
             router = [item for item in items if _router_only(item)]
             if router:
@@ -462,6 +530,9 @@ def diagnose(errors: dict[str, list[str]], state: dict[str, Any], variant: str) 
     - context_trimmed: the compose prompt was shrunk or did not fit the window.
     - planner_limit: the planner hit its round or call limit.
     - wrong_answer_mode: the answer came from an unexpected path, such as a template.
+    - interpretation_fallback: the model's interpretation failed or was ungrounded, so the
+      rule router interpreted the question.
+    - react_stopped_with_gaps: ReAct ended with checklist items still missing.
     """
     retrieved = json.dumps(
         [[result.data, [item.claim for item in result.evidence]] for result in state.get("retrieved", [])],
@@ -482,6 +553,12 @@ def diagnose(errors: dict[str, list[str]], state: dict[str, Any], variant: str) 
     if report.get("dropped") or report.get("fits") is False:
         flags.setdefault("context_trimmed", []).extend(report.get("dropped") or ["did not fit"])
     flags["planner_limit"] = [warning for warning in state.get("warnings", []) if "limit of" in warning]
+    source = state.get("interpretation_source") or ""
+    if source.startswith("rules_after"):
+        flags["interpretation_fallback"] = [source]
+    flags["react_stopped_with_gaps"] = [
+        warning for warning in state.get("warnings", []) if warning.startswith("Not retrieved:")
+    ]
     return {name: items for name, items in flags.items() if items}
 
 
@@ -555,8 +632,8 @@ def evaluate(
         for category, items in row["errors"].items():
             for item in items:
                 print(f"        {category}: {item}")
-        if row["mode"] == "live" and row["status"] != "not_run":
-            print(f"        judge: {describe_judgement(row['judge'])}")
+        if row["mode"] == "live" and row["status"] not in ("not_run", "not_applicable"):
+            print(f"        judge: {describe_judgement(row.get('judge'))}")
     counts = Counter(row["status"] for row in rows)
     categories = Counter(category for row in rows for category in row["errors"])
     summary = f"\n{counts['pass']} passed, {counts['fail']} failed, {counts['not_run']} not run"

@@ -17,7 +17,7 @@ def _scenario(scenario_id):
 
 def test_conversation_kinds():
     kinds = [item["conversation_kind"] for item in load_scenarios() if item["category"] == "conversation"]
-    assert sorted(kinds) == ["failure_mode", "failure_mode", "happy_path", "happy_path", "happy_path", "stress"]
+    assert sorted(kinds) == ["failure_mode", "failure_mode", *["happy_path"] * 5, "stress"]
     for item in load_scenarios():
         if item["category"] == "conversation":
             assert len(item["expected_turns"]) == len(item["input"]["turns"])

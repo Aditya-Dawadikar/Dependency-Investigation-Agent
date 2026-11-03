@@ -8,10 +8,12 @@ Usage:
     uv run python scripts/run_evals.py --provider ollama --model qwen3:8b --runs 3
     uv run python scripts/run_evals.py --runs 1 --judge-model gemini-3.1-flash-lite
     uv run python scripts/run_evals.py --runs 3 --agent v1 v2 v3
+    uv run python scripts/run_evals.py --runs 3 --agent plan_execute react
 
 --agent picks the agent version (see src/depgraph/agent/variants.py). With more than one,
 every version runs the same scenarios with the same seeds, and comparison.md reports
-whether the planner (v1 to v2) and query rewriting (v2 to v3) improve the results.
+whether each step improves the results: the planner (v1 to v2), query rewriting (v2 to
+v3), or planning step by step (plan_execute to react, docs/10-plan-execute-vs-react.md).
 
 With Gemini, Ollama answers any call that Gemini cannot, if OLLAMA_MODEL is set. The report
 counts those calls.
@@ -52,7 +54,14 @@ from typing import Any
 from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, ConfigurationError, build_llm
 from depgraph.config import Settings, load_settings
 from depgraph.agent.variants import VARIANTS
-from depgraph.evaluation import fact_recall, load_scenarios, missing_components, run_agent_scenario
+from depgraph.evaluation import (
+    SCOPED,
+    approvals_requested,
+    fact_recall,
+    load_scenarios,
+    missing_components,
+    run_agent_scenario,
+)
 from depgraph.graph.repository import GraphRepository
 from depgraph.graph.service import GraphService
 from depgraph.judge import (
@@ -186,6 +195,8 @@ def _run_one(
     found, expected = fact_recall(scenario, state["answer"], settings.agent_variant)
     rewrite = next((event["decision"] for event in events if event.get("stage") == "rewrite"
                     and event["kind"] == "decision"), None)
+    react_stop = [event for event in events if event.get("stage") == "react" and event.get("decision") == "stop"]
+    gate = [event for event in events if event.get("stage") == "gate" and event.get("decision") == "admitted"]
     return {
         "id": sid,
         "title": scenario["title"],
@@ -198,6 +209,15 @@ def _run_one(
         "facts_found": found,
         "facts_expected": expected,
         "rewrite": rewrite,
+        "approvals": approvals_requested(state),
+        "interpretation_source": state.get("interpretation_source"),
+        "plan_compiled": any(event.get("decision") == "plan_compiled" for event in events),
+        "react_stop": react_stop[-1]["reason"] if react_stop else None,
+        "react_rounds": react_stop[-1]["rounds"] if react_stop else None,
+        "repeats_blocked": sum(event.get("stage") == "react" and "repeats an earlier call" in str(event.get("outcome"))
+                               for event in events),
+        "react_fallback": any(event.get("decision") == "fallback_plan" for event in events),
+        "rows_read": sum(event["rows"] for event in gate),
         "assessment_scope": scenario["assessment_scope"],
         "intent": state["route"].intent if state.get("route") else None,
         "status": "fail" if errors else "pass",
@@ -514,8 +534,11 @@ def _variant_metrics(runs: list[dict[str, Any]], summary: dict[str, Any]) -> dic
     """The comparison figures for one agent version."""
     rows = [row for run in runs for row in run["scenarios"]]
     composed = [row for row in rows if row["composed"]]
-    # v1 has no planner, so its call constraints are not checked and the measure does not apply.
-    checked = [row for row in rows if row["has_trace_check"] and row["variant"] != "v1"]
+    # v1 has no planner, and the scoped agents scope every call by design, so the routed
+    # plan's call constraints are not checked for them and the measure does not apply.
+    checked = [row for row in rows if row["has_trace_check"] and row["variant"] != "v1" and row["variant"] not in SCOPED]
+    scoped = [row for row in rows if row.get("interpretation_source")]
+    react_rows = [row for row in rows if row.get("react_stop")]
     judge = summary["judge"]
     return {
         "rows": len(rows),
@@ -539,6 +562,14 @@ def _variant_metrics(runs: list[dict[str, Any]], summary: dict[str, Any]) -> dic
         "expected_coverage": judge["expected_coverage"],
         "judge_scores": judge["scores"],
         "rewrites": dict(Counter(row["rewrite"] for row in rows if row["rewrite"])),
+        "mean_rows_read": _mean([row["rows_read"] for row in scoped]) if scoped else None,
+        "approvals_requested": sum(row.get("approvals", 0) for row in rows),
+        "interpretation_sources": dict(Counter(row["interpretation_source"] for row in scoped)),
+        "plans_compiled": sum(row.get("plan_compiled", False) for row in rows),
+        "react_stops": dict(Counter(row["react_stop"] for row in react_rows)),
+        "react_rounds": _mean([row["react_rounds"] for row in react_rows]) if react_rows else None,
+        "repeats_blocked": sum(row.get("repeats_blocked", 0) for row in rows),
+        "react_fallbacks": sum(row.get("react_fallback", False) for row in rows),
         "failures_by_category": summary["failures_by_category"],
         "not_applicable": dict(Counter(reason for row in rows for reason in row["not_applicable"])),
         "rows_with_not_applicable": sum(bool(row["not_applicable"]) for row in rows),
@@ -595,7 +626,17 @@ COMPARISONS = (
     ("v2", "v3", "Query rewriting (v2 to v3)"),
     ("v1", "v3", "Planner and rewriting (v1 to v3)"),
     ("v3", "routed", "Intent routing and fixed plans (v3 to routed)"),
+    ("plan_execute", "react", "Planning step by step (plan_execute to react)"),
 )
+DESCRIPTIONS = {
+    "v1": "graph RAG. Entity-linked retrieval with no model in the loop, then compose and verify.",
+    "v2": "the LLM tool planner gathers evidence for every question.",
+    "v3": "the model rewrites the question, then the v2 planner works from the rewrite.",
+    "routed": "the production agent, with intent routing, fixed plans, and the planner for free-form questions.",
+    "plan_execute": "the interpreter plans the whole scoped retrieval upfront, and code runs it with no model.",
+    "react": "the interpreter states what is needed, then the model picks each scoped call from the results so "
+             "far, with designed stop rules.",
+}
 
 
 def _compare(results: dict[str, dict[str, Any]], meta: dict[str, Any]) -> dict[str, Any]:
@@ -661,10 +702,7 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
     lines = [
         f"# Agent version comparison: {meta['model']}",
         "",
-        "- **v1:** graph RAG. Entity-linked retrieval with no model in the loop, then compose and verify.",
-        "- **v2:** the LLM tool planner gathers evidence for every question.",
-        "- **v3:** the model rewrites the question, then the v2 planner works from the rewrite.",
-        "- **routed:** the production agent, with intent routing, fixed plans, and the planner for free-form questions.",
+        *[f"- **{name}:** {DESCRIPTIONS.get(name, '')}" for name in names],
         "",
         "Every version shares the rule guards and the compose, verify, repair, and template steps, so a difference "
         "comes from how evidence is gathered. Routing assertions are checked only for routed, because the other "
@@ -720,6 +758,37 @@ def _render_comparison(comparison: dict[str, Any]) -> str:
     if rewrites:
         counts = ", ".join(f"{key.removeprefix('rewrite_')} {count}" for key, count in sorted(rewrites.items()))
         lines += ["", f"Query rewrites in v3: {counts}."]
+    scoped = [name for name in names if name in SCOPED]
+    if scoped:
+        lines += [
+            "",
+            "## Scope, approval, and termination",
+            "",
+            "Rows read are the rows the gate admitted, counted before each read. An approval is a stop before a read "
+            "over the budget; scenarios state whether to approve. ReAct's stop reasons: finished (it called finish "
+            "with the checklist done), checklist_complete (one round after the checklist was done), "
+            "finished_with_gaps, no_progress, and the caps round_limit and call_limit, which count as defects.",
+            "",
+            "| Measure | " + " | ".join(scoped) + " |",
+            "|---|" + "---|" * len(scoped),
+        ]
+
+        def scoped_row(label: str, key: str) -> str:
+            values = [metrics[name][key] for name in scoped]
+            cells = [", ".join(f"{k} {v}" for k, v in sorted(value.items())) or "none" if isinstance(value, dict)
+                     else _number(value) for value in values]
+            return f"| {label} | " + " | ".join(cells) + " |"
+
+        lines += [
+            scoped_row("Mean rows read per question", "mean_rows_read"),
+            scoped_row("Approvals requested", "approvals_requested"),
+            scoped_row("Interpretation source", "interpretation_sources"),
+            scoped_row("Model plans replaced by a compiled plan", "plans_compiled"),
+            scoped_row("ReAct stop reasons", "react_stops"),
+            scoped_row("ReAct mean rounds", "react_rounds"),
+            scoped_row("Repeated calls blocked", "repeats_blocked"),
+            scoped_row("Fallbacks to the compiled plan", "react_fallbacks"),
+        ]
     lines += [
         "",
         "## Does each step help?",

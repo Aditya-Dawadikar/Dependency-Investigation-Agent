@@ -345,5 +345,86 @@
       "method": "Tool and session output on snap_b9ed49893a9d, consistent with CONV-001 to CONV-005 and docs/07 section 3.3"
     },
     "failure_category": "conversation_error"
+  },
+  {
+    "scenario_id": "CONV-007",
+    "title": "\"Its parent\" resolves to a package that only an earlier result named",
+    "priority": "P1",
+    "assessment_scope": false,
+    "layer": ["L2", "L4"],
+    "modes": ["live"],
+    "category": "conversation",
+    "conversation_kind": "happy_path",
+    "capabilities": ["C4"],
+    "fixture": "FX-BASE",
+    "requires": ["context_register"],
+    "input": {
+      "turns": [
+        "How does node_modules/retire/node_modules/underscore get into the application?",
+        "What else does its parent depend on?"
+      ]
+    },
+    "expected_turns": [
+      {"agent": true},
+      {"agent": true}
+    ],
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "expected_facts": {"dependencies": "commander|read-installed|request|walkdir"},
+    "required_text": [],
+    "forbidden_claims": [],
+    "expected_answer_mode": ["template", "llm_verified"],
+    "postconditions": {"graph_fingerprint_unchanged": true},
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": "Turn 1 returns node_modules/retire as the direct parent, which enters the session register. get_direct_dependencies(node_modules/retire) returns commander, read-installed, request, underscore, and walkdir."
+    },
+    "failure_category": "conversation_error"
+  },
+  {
+    "scenario_id": "CONV-008",
+    "title": "\"Those\" keeps the follow-up scoped to the copies the last answer listed",
+    "priority": "P1",
+    "assessment_scope": false,
+    "layer": ["L2", "L4"],
+    "modes": ["live"],
+    "category": "conversation",
+    "conversation_kind": "happy_path",
+    "capabilities": ["C5"],
+    "fixture": "FX-BASE",
+    "requires": ["context_register"],
+    "input": {
+      "turns": [
+        "Which copies of lodash are affected?",
+        "Which of those have a production dependency route?"
+      ]
+    },
+    "expected_turns": [
+      {"agent": true},
+      {"agent": true}
+    ],
+    "expected_route": null,
+    "expected_tool_calls": [],
+    "ordering_mode": "any",
+    "must_precede": [],
+    "may_run_in_parallel": [],
+    "max_tool_calls": null,
+    "expected_facts": {"copies": "node_modules/lodash|node_modules/nyc/node_modules/lodash"},
+    "required_text": [],
+    "absent_text": ["node_modules/marked", "node_modules/underscore"],
+    "forbidden_claims": [],
+    "expected_answer_mode": ["template", "llm_verified"],
+    "postconditions": {"graph_fingerprint_unchanged": true},
+    "verification": {
+      "status": "baseline",
+      "checked_by": null,
+      "method": "All four affected lodash copies are dev-only. A follow-up scoped to them must not list marked or underscore, the two copies with a production route."
+    },
+    "failure_category": "conversation_error"
   }
 ]
