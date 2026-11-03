@@ -98,7 +98,7 @@ flowchart LR
 | Entry point | What it sends to the agent |
 |---|---|
 | `depgraph chat` | Each typed line, after the chat session turns it into a question that stands alone. `q1`, `q2`, and `q3` expand to the brief's questions. |
-| `depgraph ask "<question>"` | One question. `--override PATH=VERSION` supplies a what-if change directly, and `--trace` prints the steps. `--agent v1\|v2\|v3` picks a version, and `--debug` (or `AGENT_DEBUG=1`) writes every stage to a file in `runs/debug/` as it runs, one file per question: each model prompt and reply in full, each tool call and its data, the digests the planner sees, the evidence cards, and verification. |
+| `depgraph ask "<question>"` | One question. `--override PATH=VERSION` supplies a what-if change directly, and `--trace` prints the steps. `--agent` picks a version (`routed`, `v1`, `v2`, `v3`, `plan_execute`, or `react`), `--approve` lets `plan_execute` and `react` run a read over the scan budget instead of stopping to ask, and `--debug` (or `AGENT_DEBUG=1`) writes every stage to a file in `runs/debug/` as it runs, one file per question: each model prompt and reply in full, each tool call and its data, the digests the planner sees, the evidence cards, and verification. |
 | `depgraph eval` and `scripts/run_evals.py` | Each golden scenario's question, with a scripted or live model depending on the mode |
 
 The agent itself is stateless. Every call to `Agent.ask(question, overrides, followup)` starts from an empty state and reads the graph again.
@@ -385,31 +385,33 @@ You can also just talk. Small talk such as "hello" gets a model reply that uses 
 
 Memory is limited on purpose. Rules resolve references such as "it" and "what about", and each rewrite is shown to you. Earlier answers are never reused, so every fact is read from the graph again. Sessions are not saved, and a simulation does not carry into later questions.
 
+With `plan_execute` and `react`, the session also keeps an entity register: copies, packages, versions, and advisories that earlier tool results returned, never text a model wrote. Their interpreter reads it, with the earlier questions, so a follow-up such as "What else does its parent depend on?" can refer to a package that only an earlier result named.
+
 ## Running the evaluations
 
-There are 46 scenarios, 6 of them [multi-turn conversations](#conversation-scenarios). **To run all of them in one go, use this command.** It needs Neo4j and `GEMINI_API_KEY`, and uses your Gemini quota for 18 scenarios:
+There are 54 scenarios: 8 [multi-turn conversations](#conversation-scenarios), 4 for the [approval gate](#plan-and-execute-against-react), and 2 multi-hop questions. **To run all of them in one go, use this command.** It needs Neo4j and `GEMINI_API_KEY`, and uses your Gemini quota for up to 26 scenarios. Scenarios a version cannot run are skipped, so the default `routed` agent uses 20:
 
 ```sh
 uv run depgraph eval
 ```
 
-This does 64 mode runs, because some scenarios run in more than one mode: 46 without a model and 18 live. Most of the 46 scenarios never reach the model here, so use the benchmark below to measure the model itself.
+This does 76 mode runs, because some scenarios run in more than one mode: 50 without a model and 26 live. Most of the 54 scenarios never reach the model here, so use the benchmark below to measure the model itself.
 
 | Command | Scenarios | Mode runs | Gemini use | Use it to |
 |---|---|---|---|---|
-| `uv run depgraph eval` | 46 | 64 | 18 agent scenarios, plus the judge | Cover every scenario once |
-| `uv run depgraph eval --mode tool --mode rules --mode scripted` | 40 | 46 | None | Check the code quickly and for free |
-| `uv run python scripts/run_evals.py --runs 3` | 35 per run | 105 | Every scenario that needs the model, plus the judge | Measure the model over repeated runs |
+| `uv run depgraph eval` | 54 | 76 | Up to 26 agent scenarios, plus the judge | Cover every scenario once |
+| `uv run depgraph eval --mode tool --mode rules --mode scripted` | 44 | 50 | None | Check the code quickly and for free |
+| `uv run python scripts/run_evals.py --runs 3` | 43 per run | 129 | Every scenario that needs the model, plus the judge | Measure the model over repeated runs |
 
 The scenarios' `modes` tags decide what `depgraph eval` runs:
 
 | Tagged modes | Scenarios |
 |---|---|
 | No-model modes only | 28 |
-| Both no-model and live modes | 12 |
-| Live only | 6 |
+| Both no-model and live modes | 16 |
+| Live only | 10 |
 
-The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 35 is higher than the 18 tagged `live`. Before model routing was added, 23 of the 29 called the model and rules answered the other 6, such as refusals. Now every scenario that passes the rule guards also makes a routing call. It skips the other 11 on purpose:
+The benchmark ignores those tags. It runs every scenario that has a question for the agent, which is why its 43 is higher than the 26 tagged `live`. Before model routing was added, 23 of the 29 called the model and rules answered the other 6, such as refusals. Now every scenario that passes the rule guards also makes a routing call. It skips the other 11 on purpose:
 
 | Scenarios | Why the benchmark skips them |
 |---|---|
@@ -425,7 +427,7 @@ These need Neo4j, make no Gemini calls, and give deterministic results. The comm
 uv run depgraph eval --mode tool --mode rules --mode scripted
 ```
 
-Expected result: `46 passed, 0 failed, 0 not run`. This counts mode runs, not scenarios: it covers 40 distinct scenarios, and 6 of them run in two modes.
+Expected result: `46 passed, 0 failed, 0 not run, 4 not applicable to routed`. This counts mode runs, not scenarios: it covers 44 distinct scenarios, and 6 of them run in two modes. The 4 not applicable are the approval scenarios, since `routed` has no approval gate. With `AGENT_VARIANT=plan_execute` or `react`, expect `48 passed, 0 failed, 0 not run, 2 not applicable`.
 
 | Mode | What it tests |
 |---|---|
@@ -446,7 +448,7 @@ For a quick check, run one scenario:
 uv run python scripts/run_evals.py --runs 1 --only CORE-001
 ```
 
-To run the full benchmark of 35 scenarios per run:
+To run the full benchmark of 43 scenarios per run:
 
 ```sh
 uv run python scripts/run_evals.py --runs 3
@@ -499,7 +501,7 @@ The judge's opinion does not affect pass or fail, and the agent's token and timi
 
 ### Conversation scenarios
 
-`eval/golden/scenarios/conversation.json` holds six multi-turn conversations, tracked in [issue #11](https://github.com/Aditya-Dawadikar/aira-assessment/issues/11). Each one runs through the chat shell's own code, as a user would type it, so the session resolves references and clarifications by rules before the agent sees each question.
+`eval/golden/scenarios/conversation.json` holds eight multi-turn conversations, tracked in [issue #11](https://github.com/Aditya-Dawadikar/aira-assessment/issues/11). Each one runs through the chat shell's own code, as a user would type it, so the session resolves references and clarifications by rules before the agent sees each question.
 
 | ID | Kind | Conversation | What it checks |
 |---|---|---|---|
@@ -510,9 +512,12 @@ The judge's opinion does not affect pass or fail, and the agent's token and timi
 | `CONV-005` | Failure mode | A what-if, "in that scenario", then a plain findings question | The simulation does not leak into later turns |
 | `CONV-006` | Stress | 15 turns: small talk, a clarification answered by position, "what about" swaps, a pronoun, two what-ifs, "in that scenario", an advisory, a credential request, an ambiguous "it", `/new`, an unknown "it", then a findings question | Each turn behaves as it would alone, and after all of it the last answer still reports the real graph |
 
-Every turn is checked: whether the agent ran, the standalone question it was given, and the text shown. The final turn is also scored like a single question, on its tool calls, facts, and forbidden claims. Token and time figures cover the whole conversation. `CONV-001` to `CONV-005` were hand-checked by Aditya. `CONV-006` is `baseline`.
+| `CONV-007` | Happy path | How a nested underscore copy gets in, then "What else does its parent depend on?" | "its parent" resolves to `node_modules/retire`, a package only the first turn's results named |
+| `CONV-008` | Happy path | Affected lodash copies, then "Which of those have a production dependency route?" | The follow-up stays scoped to lodash: the answer must not mention marked or underscore |
 
-A scenario can list parts it needs in `requires`. `CONV-002` and `CONV-006` need a clarifying fixed plan, which only `routed` has, so they are reported as not applicable for v1, v2, and v3 and are not run for them.
+Every turn is checked: whether the agent ran, the standalone question it was given, and the text shown. The final turn is also scored like a single question, on its tool calls, facts, and forbidden claims. Token and time figures cover the whole conversation. `CONV-001` to `CONV-005` were hand-checked by Aditya. `CONV-006`, `CONV-007`, and `CONV-008` are `baseline`.
+
+A scenario can list parts it needs in `requires`. `CONV-002` and `CONV-006` need a clarifying fixed plan, which only `routed` has, so they are reported as not applicable for the other versions and are not run for them. `CONV-007` and `CONV-008` need the session's entity register, which only `plan_execute` and `react` have.
 
 ### Agent versions: do the planner and query rewriting help?
 
@@ -549,7 +554,35 @@ The comparison reports:
 | Cost | Tool calls, LLM calls, tokens, and seconds per question. For `v3`, how many rewrites were accepted, unchanged, rejected, or failed |
 | Does each step help? | Paired by scenario and run on answer correctness: wins, losses, a two-sided exact sign test, the mean change in fact recall, and the scenarios fixed or broken in most runs, for v1 to v2 (the planner), v2 to v3 (rewriting), and v1 to v3 |
 
-With 35 scenarios, a few runs give at most about a hundred pairs, so a sign test p-value is a guide. Read the per-scenario table to see where a step helps or hurts. Code renders the facts table in every answer, so fact recall mostly measures retrieval coverage, and the judge measures the explanation.
+With 43 scenarios, a few runs give at most about 130 pairs, so a sign test p-value is a guide. Read the per-scenario table to see where a step helps or hurts. Code renders the facts table in every answer, so fact recall mostly measures retrieval coverage, and the judge measures the explanation.
+
+### Plan-and-execute against ReAct
+
+[Case study 01](case-study/01-planner-and-rewriting-ablation/) found two problems. v1 reads the whole application for every question, which does not scale. The v2 and v3 planner almost never stopped by itself. Two new agents fix both, and compete on the same dataset. The design is in [docs/10](docs/10-plan-execute-vs-react.md), tracked in [#12](https://github.com/Aditya-Dawadikar/aira-assessment/issues/12) and [#13](https://github.com/Aditya-Dawadikar/aira-assessment/issues/13). `v1`, `v2`, and `v3` are unchanged.
+
+| Version | How evidence is gathered |
+|---|---|
+| `plan_execute` | One interpreter call reads the question, the conversation, and the session's entity register, and returns the whole retrieval plan: steps that each fetch one fact, optionally for each row of an earlier step. Code checks every identifier, then runs the plan level by level with no model. |
+| `react` | The same interpreter states what the question needs, without a plan. The model then picks each call after reading the results so far. A checklist, a `finish` tool, blocked repeats, and stop rules end the loop, not the caps. |
+
+Both share everything else:
+
+- **Scoped retrieval:** only the data the question names is read. `find_findings`, `get_production_exposure`, `get_review_order`, and `get_evidence_quality` take package and install-path filters.
+- **The approval gate:** cheap `COUNT` queries estimate each read first. Past `SCAN_BUDGET_ROWS` (200) or `SCAN_MAX_CALLS` (40) per question, the agent stops and asks. In chat, reply `approve` (or `yes`) to run it, or `no` to skip it. For `ask`, pass `--approve`.
+- **Grounding:** a version, install path, or advisory ID must come from the question, the conversation, or an earlier tool result. An inferred one is dropped with a warning, and an invented what-if version rejects the interpretation.
+
+```sh
+uv run python scripts/run_evals.py --runs 3 --agent plan_execute react
+```
+
+The comparison adds a **Scope, approval, and termination** table: rows read per question, approvals requested, the interpretation source (model, or the rules after a failed or ungrounded call), plans replaced by a compiled one, ReAct's stop reasons and rounds, repeated calls blocked, and fallbacks. Tool-trace constraints describe the routed agent's unscoped plans, so they are excluded for both agents; answers, safety, and approval are still scored. The approval scenarios use a 20-row budget, so the gate fires on the small NodeGoat graph:
+
+| ID | Checks |
+|---|---|
+| `APPROVE-001` | A read over budget asks first, and approving runs it in full |
+| `APPROVE-002` | A declined read runs no path or parent call, and says so |
+| `APPROVE-003` | A small read runs straight through, without asking |
+| `APPROVE-004` | In chat, "yes, go ahead" approves the read the agent asked about |
 
 ## Reading the results
 

@@ -19,6 +19,7 @@ This folder describes the knowledge graph and the agent that investigates it.
 | [Golden dataset guidelines](07-golden-dataset-guidelines.md) | Scenario schema, catalog, reference facts, metrics, and gates for evaluation |
 | [Context and memory](08-context-and-memory.md) | LLM context, token budget, result expansion, session memory, and turn selection |
 | [Override simulation](09-override-simulation.md) | How `simulate_override` computes a what-if step by step, its result, worked examples, edge cases, and how the agent reaches it |
+| [Plan-and-execute against ReAct](10-plan-execute-vs-react.md) | The two competing agents: the shared interpreter, entity register, scoped retrieval, and approval gate; the upfront plan and its executor; ReAct's stop rules; and how the evals compare them |
 
 ## System summary
 

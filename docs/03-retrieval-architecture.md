@@ -268,6 +268,8 @@ An evidence check can open the file, confirm its hash, resolve the pointer, and 
 
 `scope` is `all`, `production`, or `dev_only`. `get_coverage_limits` can look unusual as a tool, but it makes Q3's limits data the agent retrieves and cites, rather than something the model has to remember.
 
+**Implemented scope filters.** `find_findings`, `get_production_exposure`, `get_review_order`, and `get_evidence_quality` take optional `packages` and `install_paths` lists, which keep only those affected copies. A null filter keeps every row, so an unscoped call returns what it always did. Each scan-type tool also has a `COUNT` query (`InvestigationTools.count_rows`), which the approval gate uses to size a read before running it. See [docs/10](10-plan-execute-vs-react.md).
+
 ## Key queries
 
 ### Find instances
