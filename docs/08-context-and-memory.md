@@ -2,7 +2,7 @@
 
 This document defines what the LLM sees on each call, how large results are opened step by step, and how a session remembers earlier turns without resending them.
 
-> **Status: Stage 1 is built, and Stage 2 is partly built.** Cards, the budget, in-memory results, `expand`, and the context report are in `src/depgraph/agent`. `depgraph chat` has an in-memory session: rules in `agent/memory.py` rewrite follow-ups so that each turn stands alone. For small talk, the model sees recent small talk, no evidence, and no tools, and code discards a reply that states facts. A follow-up such as "why?" reruns the last question, so the model gets fresh evidence and the verifier checks its reply. SQLite persistence, `--session`, handles across turns, user-stated facts, named scenarios, turn ranking, and the `insufficient` response from `compose` are still design. Results last for one run. Token budgets are starting values. It replaces the [context package](04-generation-architecture.md#context-package) and the `messages` field in the [agent state](04-generation-architecture.md#state).
+> **Status: Stage 1 is built, and Stage 2 is partly built.** Cards, the budget, in-memory results, `expand`, and the context report are in `src/depgraph/agent`. `depgraph chat` has an in-memory session: rules in `agent/memory.py` rewrite follow-ups so that each turn stands alone. For small talk, the model sees recent small talk, no evidence, and no tools, and code discards a reply that states facts. A follow-up such as "why?" reruns the last question, so the model gets fresh evidence and the verifier checks its reply. For `plan_execute` and `react`, the session also keeps an entity register built from tool results, and their interpreter reads it with the earlier questions: see [interpreter context](#interpreter-context-for-the-scoped-agents). SQLite persistence, `--session`, handles across turns, user-stated facts, named scenarios, turn ranking, and the `insufficient` response from `compose` are still design. Results last for one run. Token budgets are starting values. It replaces the [context package](04-generation-architecture.md#context-package) and the `messages` field in the [agent state](04-generation-architecture.md#state).
 
 ## Design rules
 
@@ -14,6 +14,8 @@ This document defines what the LLM sees on each call, how large results are open
 
 ## Architecture
 
+This is the target design. What is built today is an in-memory session with no SQLite stores, results that last for one run, and, for the scoped agents, the register described [below](#interpreter-context-for-the-scoped-agents).
+
 ```mermaid
 flowchart TD
     U[User question]
@@ -21,7 +23,7 @@ flowchart TD
     T[Investigation tools]
     X[expand]
     B[Context builder]
-    L[Local LLM]
+    L[LLM: Gemini, Ollama fallback]
     V[Verifier]
     F[Finalize]
     A[Answer]
@@ -239,6 +241,37 @@ A hypothetical override is saved as a named scenario, separate from real finding
 
 Statements such as "We deploy without dev dependencies" are stored as `user_stated`. They can inform an answer as an assumption, but they cannot be cited as evidence.
 
+## Interpreter context for the scoped agents
+
+**Built.** `plan_execute` and `react` do not rely on the rule rewrite alone. Their interpreter, one structured model call in `agent/scope.py`, reads the question in its conversation:
+
+```mermaid
+flowchart LR
+    subgraph Session["Chat session, memory.py"]
+        Q[Earlier questions:<br/>as asked and as resolved]
+        R[Entity register:<br/>from tool results only]
+        P[Pending clarification<br/>or approval]
+    end
+    T[Tool results of each turn] -->|entities_from_results| R
+    Q -->|last 6| I[Interpreter]
+    R -->|last 40| I
+    P --> I
+    N[New question] --> I
+    I --> G[Grounding checks in code]
+    G -->|grounded| S[Scoped plan or ReAct loop]
+    G -->|ungrounded| D[Identifier dropped,<br/>or rules interpret instead]
+```
+
+| Input | Contents | Never included |
+|---|---|---|
+| Earlier questions | Up to 6, each as asked and as the session resolved it | Answers, explanations, or any model-written text |
+| Entity register | Up to 40 entries: copies, packages, versions, and advisories that `find_findings`, `list_instances`, `get_production_exposure`, `get_direct_parents`, `get_direct_dependencies`, `get_advisory`, and `simulate_override` returned, each with its turn and a short note such as "direct parent of node_modules/retire" | Hypothetical versions from a simulation, and advisory text |
+| Pending question | The clarifying question the agent is waiting on | |
+
+This keeps [design rule 4](#design-rules): the register holds identifiers that tools returned, never sentences. A follow-up such as "What else does its parent depend on?" (`CONV-007`) resolves to a copy that only an earlier result named. Any version, install path, or advisory ID in the interpretation must appear in the question, the earlier questions, or the register. An inferred one is dropped with a warning, and an invented what-if version rejects the interpretation, so the rules interpret the question instead.
+
+The session defers a reference to the interpreter only when the rules find no subject for it and a model is set. Without a model, the rule rewrite and its "which one?" question apply as before. A known weakness: the register can carry an earlier package into a fresh question about the whole application, as `CONV-005` shows in [case study 02](../case-study/02-plan-and-execute-vs-react/).
+
 ## When to persist and summarize
 
 | Moment | Action | LLM used? |
@@ -298,6 +331,8 @@ src/depgraph/agent/
     context.py     build_plan_context, build_compose_context, build_repair_context
     results.py     Result store, handles, and expand
     memory.py      Turn ledger, focus, scenarios, and turn selection
+                   (built so far: in-memory session, entity register, pending approval)
+    scope.py       Built: ConversationContext, the register's entities, and the interpreter prompt
 ```
 
 `AgentState` drops `messages` with `add_messages`, and adds `cards`, `session_id`, and `context_report`. Messages are rebuilt for each LLM call.
@@ -319,7 +354,7 @@ Each run adds a context report to its trace:
 | 1 | Evidence changes, cards, result store, and `expand` | Q1 needs these, even in a single run |
 | 2 | Turn ledger, focus, and turn selection through `depgraph chat --session <id>` | Partly built: `depgraph chat` keeps an in-memory session with no `--session` |
 
-`depgraph ask` stays stateless, so `REPEAT-002` remains valid.
+`depgraph ask` stays stateless, so `REPEAT-002` remains valid. Only `depgraph chat` builds a conversation context for the scoped agents.
 
 ## Tests
 

@@ -2,15 +2,16 @@
 
 Generation turns tool results into an answer. It uses a LangGraph state machine in which the LLM selects tools for open-ended questions and writes the explanation. Rule-based code supplies every fact and checks the final text.
 
-> **Status:** Implemented in `src/depgraph/agent`, with the differences below. Rule mode, scripted models, and `compose` on `deepseek-r1:8b` have run. Free-form planning has only run on scripted models. The model is not selected.
+> **Status:** Implemented in `src/depgraph/agent`. Gemini (`gemini-3.5-flash`) is the primary model and `qwen3:8b` on Ollama the fallback. Every version has been benchmarked on Gemini: see the [case studies](../case-study/README.md). The state machine, state, and nodes below describe the code as built.
 >
-> Differences from this document:
+> Differences from the original design:
 >
 > - `fixed_plan` and `llm_plan` run their own tools, so there is no `execute_tools` node, and `handle_error` is part of `template_explain`.
 > - A plan can ask a clarifying question, which ends the run with `answer_mode` set to `clarify`.
 > - The [golden catalog](07-golden-dataset-guidelines.md#5-scenario-catalog) sets the rule plans, not the routing table below.
 > - The verifier adds the checks in [limits found in live runs](#limits-found-in-live-runs).
 > - With a model and `INTENT_ROUTER=llm`, the model classifies the intent after the rule guards, and the rules below are the fallback. See [intent routing](../README.md#intent-routing).
+> - One graph serves six versions, chosen by `AGENT_VARIANT`. `routed` is the design below. `v1`, `v2`, and `v3` are ablations from [case study 01](../case-study/01-planner-and-rewriting-ablation/). `plan_execute` and `react` replace routing with a scoped interpreter and stop at an approval gate before an over-budget read. They are described in [plan-and-execute against ReAct](10-plan-execute-vs-react.md).
 
 ## Design goals
 
@@ -35,13 +36,25 @@ sequenceDiagram
     participant L as LLM
 
     U->>G: Question
-    G->>G: Rule-based routing
-    alt Known intent
+    G->>G: Rule guards
+    alt routed, known intent
+        G->>L: Question only
+        L-->>G: Intent and entities
         G->>T: Fixed tool plan
-    else Free-form question
+    else routed, free-form question
         G->>L: Question and tool schemas
         L-->>G: Tool calls
         G->>T: Validated tool calls
+    else plan_execute or react
+        G->>L: Question, earlier questions, entity register
+        L-->>G: Interpretation, and a plan for plan_execute
+        G->>G: Ground every identifier
+        G->>T: COUNT queries for the next read
+        alt Over the scan budget
+            G-->>U: Approval request, and the run ends
+        else Within budget, or approved
+            G->>T: Scoped tool calls, by plan or one ReAct step at a time
+        end
     end
     T->>N: Read-only Cypher
     N-->>T: Records
@@ -59,79 +72,116 @@ sequenceDiagram
 
 ## LangGraph state machine
 
+This is the graph `Agent._build()` compiles. Each version takes one retrieval branch out of `route`, and every version shares the nodes from `render_facts` on.
+
 ```mermaid
 stateDiagram-v2
+    direction TB
     [*] --> load_context
-    load_context --> route
-    route --> fixed_plan: known intent
-    route --> llm_plan: free-form and LLM on
-    route --> unsupported: free-form and LLM off
-    route --> unsupported: out of scope
-    fixed_plan --> execute_tools
-    llm_plan --> execute_tools: tool calls
-    llm_plan --> unsupported: no valid tool
-    execute_tools --> llm_plan: needs more, under limit
-    execute_tools --> render_facts: enough evidence
-    execute_tools --> handle_error: tool failed
-    render_facts --> compose: LLM on
-    render_facts --> template_explain: LLM off
-    compose --> verify
+    load_context --> route: snapshot found
+    load_context --> finalize: no snapshot
+    route --> unsupported: refused, clarify, or out of scope
+    route --> fixed_plan: route has a plan
+    route --> llm_plan: routed or v2, free-form, LLM on
+    route --> rewrite: v3, LLM on
+    route --> retrieve: v1
+    route --> interpret: plan_execute or react
+    route --> unsupported: free-form, LLM off
+    fixed_plan --> unsupported: plan asks a question
+    fixed_plan --> render_facts
+    rewrite --> llm_plan
+    llm_plan --> render_facts
+    retrieve --> render_facts
+    interpret --> unsupported: clarify or refused
+    interpret --> execute: plan_execute
+    interpret --> react: react
+    execute --> finalize: approval required
+    react --> finalize: approval required
+    execute --> render_facts
+    react --> render_facts
+    render_facts --> compose: LLM on, results and cards
+    render_facts --> template_explain: otherwise
+    compose --> verify: draft returned
+    compose --> template_explain: LLM failed or context too large
     verify --> finalize: passed
     verify --> repair: failed, under limit
     verify --> template_explain: failed, limit reached
     repair --> verify
     template_explain --> finalize
-    handle_error --> finalize
     unsupported --> finalize
     finalize --> [*]
 ```
 
+The original design had `execute_tools` and `handle_error` nodes. Each plan node now runs its own tools through the tool runner, and `template_explain` turns failures into plain messages.
+
 ### State
 
+`AgentState` in `agent/models.py` is a `TypedDict` with `total=False`, so each node writes only its own keys:
+
 ```python
-class AgentState(TypedDict):
+class AgentState(TypedDict, total=False):
     question: str
+    overrides: dict[str, str] | None
+    followup: str | None
     snapshot_id: str
     graph_fingerprint: str
-    llm_enabled: bool
+    runner: Any                       # ToolRunner, or GatedRunner for the scoped agents
+    log: Any                          # RunLog
 
-    intent: Intent | None
-    route_source: Literal["rule", "llm"] | None
-    entities: QuestionEntities
+    route: Route
+    plan_question: str                # v3's rewrite
 
-    messages: Annotated[list[BaseMessage], add_messages]
-    tool_calls_made: list[ToolCallRecord]
-    tool_results: list[ToolResult]
-    evidence: dict[str, Evidence]
-    tool_rounds: int
+    # The scoped agents, plan_execute and react.
+    context: Any                      # ConversationContext: earlier questions and the entity register
+    approval: Any                     # PendingApproval being resumed
+    interpretation: Any
+    interpretation_source: str        # model, rules, rules_after_failure, or rules_after_rejection
+    plan_steps: list[Any]
+    compose_question: str
+    pending_approval: Any             # Set when the gate stops the run
+
+    results: list[ToolResult]
+    failures: list[str]
+    route_source: Literal["rule", "llm"]
 
     facts_markdown: str
-    explanation: ExplanationDraft | None
-    verification: VerificationReport | None
+    cards: list[Card]
+    draft: ExplanationDraft | None
+    issues: list[Issue]
     repair_attempts: int
+    explanation: list[str]
+    context_report: dict[str, Any]
+    llm_calls: int
+    prompt_tokens: int | None
 
-    answer: FinalAnswer | None
-    answer_mode: Literal["llm_verified", "template", "error", "unsupported"] | None
+    answer: str
+    answer_mode: Literal["llm_verified", "template", "error", "unsupported", "clarify",
+                         "approval_required", "declined"]
     warnings: list[str]
 ```
 
+There is no `messages` field: each model call gets a prompt built for that step, as [context and memory](08-context-and-memory.md) describes.
+
 ### Nodes
 
-| Node | Type | LLM | Responsibility |
-|---|---|---|---|
-| `load_context` | Rule | No | Select the snapshot and read its fingerprint |
-| `route` | Rule | No | Classify intent and extract entities |
-| `fixed_plan` | Rule | No | Choose the tool sequence for a known intent |
-| `llm_plan` | Agent | Yes | Choose tools for a free-form question |
-| `execute_tools` | Rule | No | Validate, run, and collect evidence |
-| `render_facts` | Rule | No | Build the facts section from tool results |
-| `compose` | Agent | Yes | Write a structured explanation |
-| `verify` | Rule | No | Check the explanation |
-| `repair` | Agent | Yes | Fix listed verification errors once |
-| `template_explain` | Rule | No | Write the rule-based explanation |
-| `handle_error` | Rule | No | Convert failures into plain messages |
-| `unsupported` | Rule | No | Explain what can be asked |
-| `finalize` | Rule | No | Assemble output and write the trace |
+| Node | Type | LLM | Versions | Responsibility |
+|---|---|---|---|---|
+| `load_context` | Rule | No | All | Select the snapshot and create the tool runner, gated for the scoped agents |
+| `route` | Rule or agent | `routed` only | All | Apply the rule guards. `routed` then classifies the intent and extracts entities. |
+| `fixed_plan` | Rule | No | All, for a planned route | Run the tool sequence for a known intent |
+| `llm_plan` | Agent | Yes | `routed`, `v2`, `v3` | Choose tools for a free-form question |
+| `rewrite` | Agent | Yes | `v3` | Rewrite the question for the planner |
+| `retrieve` | Rule | No | `v1` | Graph RAG retrieval from string-matched entities |
+| `interpret` | Agent | Yes | `plan_execute`, `react` | Interpret the question in its conversation, ground it, and build the plan |
+| `execute` | Rule | No | `plan_execute` | Run the plan level by level, or stop for approval |
+| `react` | Agent | Yes | `react` | Choose each call from the results so far, until a stop rule ends the loop, or stop for approval |
+| `render_facts` | Rule | No | All | Build cards and the facts section from tool results |
+| `compose` | Agent | Yes | All | Write a structured explanation |
+| `verify` | Rule | No | All | Check the explanation |
+| `repair` | Agent | Yes | All | Fix listed verification errors once |
+| `template_explain` | Rule | No | All | Write the rule-based explanation, including tool failures |
+| `unsupported` | Rule | No | All | Return a refusal, a clarifying question, or what can be asked |
+| `finalize` | Rule | No | All | Assemble the answer. `Agent.ask` then writes the trace. |
 
 ## Routing
 
@@ -173,6 +223,8 @@ Safeguards around it:
 | Call limit | `MAX_TOOL_CALLS`, default 12 |
 | Duplicate calls | Reused from state, not rerun |
 | Failed validation | The error returns to the model and uses a round |
+
+These limits are what stop the `v2` and `v3` planner, which rarely stops by itself ([case study 01](../case-study/01-planner-and-rewriting-ablation/)). The `react` agent instead stops by design, through a checklist, a `finish` tool, blocked repeats, and no-progress rules, with its own caps only as a backstop. See [ReAct's stop rules](10-plan-execute-vs-react.md).
 
 ## Facts section
 
@@ -450,10 +502,17 @@ The switch is per call, so one answer can mix models. A reply that fails verific
 | `MAX_TOOL_ROUNDS` | `4` | Planning limit |
 | `MAX_TOOL_CALLS` | `12` | Tool call limit |
 | `MAX_REPAIR_ATTEMPTS` | `1` | Repair limit |
+| `INTENT_ROUTER` | `llm` | `llm` or `rules`, for the `routed` agent |
+| `AGENT_VARIANT` | `routed` | `routed`, `v1`, `v2`, `v3`, `plan_execute`, or `react` |
+| `SCAN_BUDGET_ROWS` | `200` | Rows the scoped agents read per question before asking for approval |
+| `SCAN_MAX_CALLS` | `40` | Tool calls the scoped agents make per question before asking |
+| `REACT_MAX_ROUNDS` | `6` | ReAct's backstop round cap |
+| `REACT_MAX_CALLS` | `20` | ReAct's backstop call cap |
+| `AGENT_DEBUG` | off | `1` writes every stage of each question to `runs/debug/` |
 
 These defaults are starting values. Benchmarking may change them. `LLM_PROVIDER=none` still runs the system without a model.
 
-The `build_llm` factory leaves room for another provider later. Phase 1 needs no paid service.
+The `build_llm` factory leaves room for another provider later. With `LLM_PROVIDER=ollama` or `none`, the project needs no paid service.
 
 Temperature 0 and a seed reduce variation, but do not guarantee identical text across hardware or model versions. Repeatability targets therefore apply to facts and verification results, not to exact wording.
 
@@ -476,6 +535,8 @@ Use a fixed question set covering each intent, then measure:
 
 Targets are proposals to be confirmed against the first results. If no model meets them, keep rule-based routing for known intents and consider using the LLM for composition only.
 
+**Outcome:** `qwen3:8b` missed the targets for free-form tool selection (66.7%) and verified answers (76.2%), so it became the fallback, and Gemini, `gemini-3.5-flash`, is the primary model. See [open items](01-architecture-decisions.md#open-items).
+
 ## Security
 
 | Threat | Control |
@@ -485,7 +546,8 @@ Targets are proposals to be confirmed against the first results. If no model mee
 | Model-generated query | No Cypher tool |
 | Model changes the graph | No write tools; `execute_read` transactions |
 | Credentials in output | Secrets stay in environment variables; none are in the prompt |
-| Data leaving the machine | Ollama and Neo4j bind to localhost in Phase 1 |
+| Data leaving the machine | Ollama and Neo4j bind to localhost. Gemini prompts go to Google; set `LLM_PROVIDER=ollama` or `none` to keep everything local. |
+| Unbounded reads | The scoped agents count rows first and ask before a read over the scan budget |
 | Invented evidence | IDs are checked against the state registry |
 
 Answers are printed as text, so links inside advisory content are shown literally. The CLI does not fetch them.
@@ -504,38 +566,38 @@ Answers are printed as text, so links inside advisory content are shown literall
 | Verification failure | Attempt repair, then template | `template` |
 | Planner limit reached | Answer from gathered evidence or say it cannot | `template` or `unsupported` |
 | Free-form question, no LLM | List supported questions | `unsupported` |
+| Interpreter fails, or returns an ungrounded what-if version | The rule router interprets the question instead | Continues |
+| Read over the scan budget (scoped agents) | Stop, say how large the read is, and ask | `approval_required` |
+| User declines that read | Retrieve nothing and suggest a narrower question | `declined` |
+| ReAct loop ends with facts missing | Answer from what was fetched, with a warning naming the gap | Continues |
 
 The CLI always shows the mode and any warnings, so a fallback is visible.
 
 ## Observability
 
-Each run writes one JSON Lines record:
+Each run appends one JSON Lines record to `runs/trace.jsonl`. Settings and credentials are never included:
 
 ```json
 {
   "run_id": "...",
   "question": "...",
+  "agent_variant": "plan_execute",
   "snapshot_id": "snap_b9ed49893a9d",
-  "graph_fingerprint": "...",
   "intent": "production_impact",
-  "route_source": "rule",
-  "tool_calls": [
-    {"tool": "get_production_exposure", "duration_ms": 41, "returned": 7}
-  ],
-  "evidence_ids": ["ev_3fa91c20"],
-  "llm": {
-    "provider": "ollama",
-    "model": "...",
-    "calls": 1,
-    "duration_ms": 8200
-  },
-  "verification": {"passed": true, "errors": [], "repair_attempts": 0},
+  "route_source": "plan_execute",
+  "interpretation_source": "model",
+  "tool_calls": [{"tool": "get_production_exposure", "arguments": {"packages": ["marked"]}, "...": "..."}],
+  "llm_calls": 1,
+  "prompt_tokens": 2140,
+  "context": {"...": "the compose context report"},
+  "verification": {"errors": [], "repair_attempts": 0},
   "answer_mode": "llm_verified",
-  "warnings": []
+  "warnings": [],
+  "seconds": 9.4
 }
 ```
 
-The duration and ID values above are illustrative. `ask --trace` prints the same steps during a demonstration, so a reviewer can follow the route from question to tools to answer.
+The values above are illustrative. `ask --trace` prints the same steps during a demonstration, so a reviewer can follow the route from question to tools to answer. `ask --debug`, or `AGENT_DEBUG=1`, writes every event in full to its own file in `runs/debug/` as it happens: each prompt and reply, each tool call and its data, the planner's digests, the cards, and verification. Evaluations keep the full event log of every scenario.
 
 ## CLI
 
@@ -555,6 +617,9 @@ depgraph why node_modules/marked GHSA-vfvf-mqq8-rwqc
 depgraph ask "Which installed copies are affected?"
 depgraph ask q2 --override node_modules/lodash=4.17.21
 depgraph ask q3 --trace
+depgraph ask "Which copies of lodash are affected?" --agent plan_execute --debug
+depgraph ask "List every dependency path to each affected copy." --agent react --approve
+depgraph chat
 depgraph eval
 ```
 

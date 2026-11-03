@@ -48,7 +48,7 @@ Ollama must be running to act as the fallback, and `OLLAMA_MODEL` must be set. L
 
 ## Agent architecture
 
-The agent answers questions about the dependency graph. Rules and code produce every fact. The model classifies the question, chooses tools only for open-ended questions, and writes only the explanation, which code checks before it is shown. The full design is in [generation architecture](docs/04-generation-architecture.md) and [context and memory](docs/08-context-and-memory.md).
+The agent answers questions about the dependency graph. Rules and code produce every fact. The model classifies or interprets the question, chooses tools only where the version's design allows it, and writes only the explanation, which code checks before it is shown. The full design is in [generation architecture](docs/04-generation-architecture.md), [context and memory](docs/08-context-and-memory.md), and, for the scoped `plan_execute` and `react` agents, [plan-and-execute against ReAct](docs/10-plan-execute-vs-react.md).
 
 This section covers the parts of the agent. [Data paths](#data-paths) covers the routes a question can take through them.
 
@@ -62,8 +62,8 @@ flowchart LR
     subgraph Middleware
         SESSION[Session layer<br/>chat.py, memory.py]
         AGENT[Orchestrator<br/>graph.py Agent]
-        STAGES[Stage modules<br/>routing, planning,<br/>execution, answer building]
-        SHARED[Shared services<br/>model client, event log]
+        STAGES[Stage modules<br/>routing, interpretation, planning,<br/>approval gate, execution, answer building]
+        SHARED[Shared services<br/>model client, event log, debug log]
         SESSION --> AGENT --> STAGES --> SHARED
     end
     subgraph Backend
@@ -80,6 +80,7 @@ flowchart LR
     subgraph Output
         ANSWER[Markdown answer]
         TRACE[runs/trace.jsonl]
+        DEBUG[runs/debug/*.log<br/>with --debug]
         REPORT[Evaluation reports]
     end
     CHAT --> SESSION
@@ -91,6 +92,7 @@ flowchart LR
     AGENT --> ANSWER
     AGENT --> TRACE
     SHARED -->|event log| REPORT
+    SHARED -.->|debug log| DEBUG
 ```
 
 ### Input
@@ -101,7 +103,7 @@ flowchart LR
 | `depgraph ask "<question>"` | One question. `--override PATH=VERSION` supplies a what-if change directly, and `--trace` prints the steps. `--agent` picks a version (`routed`, `v1`, `v2`, `v3`, `plan_execute`, or `react`), `--approve` lets `plan_execute` and `react` run a read over the scan budget instead of stopping to ask, and `--debug` (or `AGENT_DEBUG=1`) writes every stage to a file in `runs/debug/` as it runs, one file per question: each model prompt and reply in full, each tool call and its data, the digests the planner sees, the evidence cards, and verification. |
 | `depgraph eval` and `scripts/run_evals.py` | Each golden scenario's question, with a scripted or live model depending on the mode |
 
-The agent itself is stateless. Every call to `Agent.ask(question, overrides, followup)` starts from an empty state and reads the graph again.
+The agent itself is stateless. Every call to `Agent.ask(question, overrides, followup, context, approval)` starts from an empty state and reads the graph again. `context` carries the chat session's earlier questions and entity register to the scoped agents' interpreter, and `approval` resumes a question that stopped at the approval gate. `Agent.decline(pending)` records a declined read without retrieving anything.
 
 ### Middleware
 
@@ -129,9 +131,17 @@ flowchart TB
         subgraph PLANNING[Planning]
             PLANS[Fixed plans<br/>plans.py]
             PLANNER[Tool planner<br/>planner.py]
+            VARIANTS[Graph RAG and rewriting<br/>variants.py, v1 and v3]
+        end
+        subgraph SCOPED[Scoped agents - plan_execute and react]
+            SCOPE[Interpreter and grounding<br/>scope.py]
+            EXECUTOR[Plan executor<br/>executor.py]
+            REACT[ReAct loop and stop rules<br/>react.py]
         end
         subgraph EXEC[Execution]
+            GATE[Approval gate<br/>gate.py GatedRunner, ScanGate]
             RUNNER[Tool runner<br/>results.py<br/>snapshot pinning, dedupe, result store]
+            GATE -->|within budget| RUNNER
         end
         subgraph ANSWER[Answer building]
             CARDS[Evidence cards<br/>cards.py]
@@ -145,16 +155,29 @@ flowchart TB
         direction LR
         CLIENT[Model client<br/>llm.py FallbackModel]
         EVENTS[Event log<br/>events.py RunLog, invoke_logged]
+        DEBUGLOG[Debug log<br/>debug.py DebugLog]
         MODELS[Shared types<br/>models.py Route, Card, ExplanationDraft]
         CONFIG[Settings<br/>config.py]
     end
 
     MEM -->|rewrite checks| RULES
-    CHAT -->|ask, converse| AGENT
+    CHAT -->|ask, converse, decline| AGENT
+    MEM -->|context: questions, register| AGENT
     AGENT -->|route| INTENT
     AGENT -->|fixed_plan| PLANS
     AGENT -->|llm_plan| PLANNER
+    AGENT -->|retrieve, rewrite| VARIANTS
+    AGENT -->|interpret| SCOPE
+    AGENT -->|execute| EXECUTOR
+    AGENT -->|react| REACT
     AGENT -->|creates per run| RUNNER
+    AGENT -->|creates per run, scoped agents| GATE
+    EXECUTOR -->|call| GATE
+    REACT -->|call| GATE
+    VARIANTS -->|call| RUNNER
+    SCOPE -->|interpret| EVENTS
+    REACT -->|tool choice| EVENTS
+    EVENTS -.->|echo, with --debug| DEBUGLOG
     AGENT -->|render_facts, finalize| CARDS
     AGENT -->|render_facts, finalize, template_explain| RENDER
     AGENT -->|compose, repair| CTX
@@ -171,17 +194,22 @@ flowchart TB
     AGENT -.->|limits| CONFIG
 ```
 
-Every model call goes through `invoke_logged` in `events.py`, which records the prompt, the reply, tokens, and time before handing the call to the model client. Stage modules never call Neo4j directly. Fixed plans and the tool planner go through the tool runner, which pins the snapshot, reuses identical calls, and keeps each full result under a handle that the planner can `expand`.
+Every model call goes through `invoke_logged` in `events.py`, which records the prompt, the reply, tokens, and time before handing the call to the model client. Stage modules never call Neo4j directly. Every plan goes through the tool runner, which pins the snapshot, reuses identical calls, and keeps each full result under a handle that the planner can `expand`. For `plan_execute` and `react`, the runner is a `GatedRunner`: it runs `COUNT` queries before each read and stops the question to ask for approval when the read is over budget.
 
 | Layer | Component | Module | Model | Role |
 |---|---|---|---|---|
 | Session | Chat shell | `agent/chat.py` | Small talk only | Reads lines, handles `/` commands, and calls `Agent.ask` or `Agent.converse` |
-| Session | Session memory | `agent/memory.py` | No | Resolves "it", "what about marked?", and answers to clarifying questions into full questions. It keeps questions and subjects, never answers. |
+| Session | Session memory | `agent/memory.py` | No | Resolves "it", "what about marked?", and answers to clarifying questions into full questions. It keeps questions and subjects, never answers. For the scoped agents, it also keeps the entity register and a pending approval, and defers unresolved references to their interpreter. |
 | Orchestrator | Agent | `agent/graph.py` | No | A LangGraph `StateGraph` over `AgentState`. Its nodes call the stage modules and choose the next node from the result. |
 | Routing | Intent router | `agent/intent.py` | Yes | The model returns one of eight intents and the entities it read in the question. Code keeps only entities written in the question. |
 | Routing | Guards and keyword rules | `agent/router.py` | No | Refuse credential questions, Cypher, and write requests before any model call. The keyword rules give the detailed plan, and route when the model is unavailable. |
 | Planning | Fixed plans | `agent/plans.py` | No | A set tool sequence for each known intent. Asks a clarifying question when a target is ambiguous. |
 | Planning | Tool planner | `agent/planner.py` | Yes | For free-form questions, the model calls tools from an allowlist of 13. Pydantic validates arguments, and limits apply: 4 rounds and 12 calls by default. |
+| Planning | Graph RAG and rewriting | `agent/variants.py` | v3 only | The ablation versions: `v1`'s retrieval by string-matched entities, and `v3`'s query rewrite for the planner |
+| Scoped | Interpreter and grounding | `agent/scope.py` | Yes | One structured call turns the question, earlier questions, and the entity register into an `Interpretation`, plus a plan for `plan_execute`. Code drops or rejects any identifier no user or tool supplied, and the rules supply an interpretation when the model fails. |
+| Scoped | Plan executor | `agent/executor.py` | No | Runs `plan_execute`'s steps level by level, including `for_each` steps over an earlier step's rows, and reports the facts it could not fetch |
+| Scoped | ReAct loop | `agent/react.py` | Yes | The model picks each call from rich digests of the results so far. A checklist, a `finish` tool, blocked repeats, and no-progress rules stop it: 6 rounds and 20 calls are only a backstop. |
+| Execution | Approval gate | `agent/gate.py` | No | For the scoped agents. Counts each read's rows first, and past `SCAN_BUDGET_ROWS` (200) or `SCAN_MAX_CALLS` (40) stops the question with an approval request |
 | Execution | Tool runner | `agent/results.py` | No | Created once per run. Injects the snapshot, reuses identical calls, records failures, and stores results under handles. |
 | Answer building | Evidence cards | `agent/cards.py` | No | Groups evidence into labelled cards such as `E1` that the model cites |
 | Answer building | Facts, limits, templates | `agent/render.py` | No | Renders the findings tables, the limits section, the evidence list, and the template explanation |
@@ -189,12 +217,13 @@ Every model call goes through `invoke_logged` in `events.py`, which records the 
 | Answer building | Verifier | `agent/verify.py` | No | Checks citations, grounding of entities, numbers, packages, and weaknesses, scope wording, omitted copies, and banned claims such as "is safe" |
 | Shared | Model client | `agent/llm.py` | Yes | `FallbackModel` tries Gemini, then Ollama, on each call, and parses JSON output. See [Models](#models). |
 | Shared | Event log | `agent/events.py` | No | `RunLog` records every node, decision, prompt, reply, and tool call for one run |
+| Shared | Debug log | `agent/debug.py` | No | With `--debug` or `AGENT_DEBUG=1`, writes each event in full to `runs/debug/`, flushed line by line, so a run can be read while it thinks |
 | Shared | Shared types | `agent/models.py` | No | `Route`, `Card`, `ExplanationDraft`, `Issue`, and `AgentState` |
-| Shared | Settings | `config.py` | No | Model choice, router choice, and the planning and repair limits |
+| Shared | Settings | `config.py` | No | Model choice, router choice, agent version, the planning and repair limits, the scan budget, and ReAct's backstop caps |
 
 #### Agent graph
 
-`Agent._build()` compiles this LangGraph `StateGraph`. Each node is a method on `Agent`, wrapped by `_timed` so the event log records when it ran and for how long. A labelled edge is taken only when its condition holds, and an unlabelled edge always runs. Nodes marked *model* call the model client when one is configured.
+`Agent._build()` compiles this LangGraph `StateGraph`, one graph for every version. The version decides which branch leaves `route`: each version uses one retrieval branch, and everything from `render_facts` on is shared. Each node is a method on `Agent`, wrapped by `_timed` so the event log records when it ran and for how long. A labelled edge is taken only when its condition holds, and an unlabelled edge always runs. Nodes marked *model* call the model client when one is configured.
 
 ```mermaid
 stateDiagram-v2
@@ -204,14 +233,27 @@ stateDiagram-v2
     load_context --> finalize: no snapshot, answer set
 
     route --> unsupported: refusal, clarify reply,<br/>or out_of_scope
-    route --> fixed_plan: route has a plan
-    route --> llm_plan: free_form, model set
-    route --> unsupported: free_form, no model
+    route --> fixed_plan: route has a plan (routed,<br/>or a guard plan such as a CLI override)
+    route --> llm_plan: routed or v2, free_form, model set
+    route --> rewrite: v3, model set
+    route --> retrieve: v1
+    route --> interpret: plan_execute or react
+    route --> unsupported: routed, v2, or v3,<br/>free_form, no model
 
     fixed_plan --> unsupported: plan asks a question
     fixed_plan --> render_facts: tools ran
 
+    rewrite --> llm_plan
     llm_plan --> render_facts
+    retrieve --> render_facts
+
+    interpret --> unsupported: clarify or refused
+    interpret --> execute: plan_execute
+    interpret --> react: react
+    execute --> finalize: over budget,<br/>approval requested
+    react --> finalize: over budget,<br/>approval requested
+    execute --> render_facts
+    react --> render_facts
 
     render_facts --> compose: model set, results and cards
     render_facts --> template_explain: otherwise
@@ -230,16 +272,24 @@ stateDiagram-v2
 
     route: route (model)
     llm_plan: llm_plan (model)
+    rewrite: rewrite (model)
+    interpret: interpret (model)
+    react: react (model)
     compose: compose (model)
     repair: repair (model)
 ```
 
 | Node | Calls | Writes to state |
 |---|---|---|
-| `load_context` | `InvestigationTools.list_snapshots` | `snapshot_id` and a new tool runner, or an `error` answer |
-| `route` | `intent.route_with_llm`, or `router.route_question` with no model or `INTENT_ROUTER=rules` | `route`, `route_source` |
+| `load_context` | `InvestigationTools.list_snapshots` | `snapshot_id` and a new tool runner (a `GatedRunner` for the scoped agents), or an `error` answer |
+| `route` | `intent.route_with_llm`, or `router.route_question` with no model or `INTENT_ROUTER=rules`. The other versions use only `router.guard_question`. | `route`, `route_source` |
 | `fixed_plan` | `plans.run_plan` | Tool results, or a clarifying reply on the route |
 | `llm_plan` | `planner.plan_with_llm` | Tool results, planner warnings |
+| `rewrite` | `variants.rewrite_query` (v3) | `plan_question` for the planner |
+| `retrieve` | `variants.graph_rag_retrieve` (v1) | Tool results |
+| `interpret` | `scope.interpret_with_model` and `check_interpretation`, or `interpret_with_rules`. An approval reuses the stored interpretation. | `interpretation`, `plan_steps`, `interpretation_source`, a `route` built from the interpretation, `compose_question` |
+| `execute` | `executor.run_plan` (plan_execute) | Merged tool results and gap warnings, or an approval request: `answer`, mode `approval_required`, `pending_approval` |
+| `react` | `react.react`, or the compiled plan with no model | The same as `execute` |
 | `unsupported` | None | The refusal or clarifying answer, mode `unsupported` or `clarify` |
 | `render_facts` | `cards.build_cards`, `render.render_facts` | `cards`, `facts_markdown`, warnings |
 | `compose` | `context.build_compose_context`, then the model | `draft`, or no draft if the model failed |
@@ -252,11 +302,11 @@ stateDiagram-v2
 
 | Service | Used for | Access |
 |---|---|---|
-| `InvestigationTools` | The read-only tools, in `tools/investigation.py`. Each returns a `ToolResult` with data, evidence, and warnings. | Through the tool runner, except `list_snapshots`, which `load_context` calls to pick the snapshot |
+| `InvestigationTools` | The read-only tools, in `tools/investigation.py`. Each returns a `ToolResult` with data, evidence, and warnings. Four of them take optional `packages` and `install_paths` filters, and `count_rows` gives the gate its `COUNT` estimates. | Through the tool runner, except `list_snapshots`, which `load_context` calls to pick the snapshot |
 | `GraphRepository` and `GraphService` | Fixed, parameterised Cypher, in `graph/repository.py` and `graph/service.py` | Read transactions. No tool accepts a query. |
 | Neo4j | The dependency graph: packages, installed copies, edges, advisories, and findings | Read only from the agent. Ingest and delete are CLI commands. |
 | OSV range matcher | Re-checks affected ranges for `simulate_override`, in `matching/osv.py` | In process, no I/O |
-| Gemini | Routing, tool planning, explanations, repair, and small talk | Through the model client. Prompts include package names and advisory text. |
+| Gemini | Routing, interpretation, tool planning, ReAct steps, query rewriting, explanations, repair, and small talk | Through the model client. Compose prompts include package names and advisory text. The interpreter and planners never see advisory text. |
 | Ollama, `qwen3:8b` | The same calls, when a Gemini call raises an error | Local, at `OLLAMA_URL` |
 
 ### Output
@@ -278,6 +328,8 @@ Each answer also has an answer mode:
 | `template` | The model failed, its draft was rejected, or no model is set |
 | `clarify` | The agent needs a choice, such as which installed copy is meant |
 | `unsupported` | Refused, out of scope, or a free-form question with no model |
+| `approval_required` | `plan_execute` or `react` only: the read is over the scan budget, so the agent stops and asks before reading it |
+| `declined` | The user declined that read. Nothing was retrieved. |
 | `error` | No data, such as an empty graph |
 
 Alongside the answer, `depgraph ask` and `depgraph chat` append one record per question to `runs/trace.jsonl`. Evaluations write the full event log for each scenario, as described in [evaluations with a live model](#evaluations-with-a-live-model).
@@ -294,26 +346,35 @@ flowchart TD
     CS -->|small talk| P7[7. Small talk reply]
     CS -->|unclear reference| P10[10. Session asks]
     CS -->|"why? or explain"| P8[8. Follow-up]
+    CS -->|"no, after an approval request"| P13[13. Declined]
+    CS -->|"yes, after an approval request"| RESUME[Resume the stored interpretation, no budget]
     CS -->|rewritten or plain question| SNAP{Snapshot loaded?}
     SNAP -->|no| P11[11. No data]
     SNAP -->|yes| OV{"--override given?"}
     OV -->|yes, path 6| PLAN
     OV -->|no| GUARD{Safety guards}
     GUARD -->|refused| P5[5. Refusal]
-    GUARD --> ROUTE{Model picks intent}
+    GUARD -->|routed| ROUTE{Model picks intent}
+    GUARD -->|plan_execute or react| INTERP[Interpreter reads question,<br/>conversation, and register]
     ROUTE -->|out_of_scope| P5
     ROUTE -->|known intent| PLAN{Fixed plan}
     ROUTE -->|free_form| FREE[2. Model chooses tools]
     PLAN -->|ambiguous target| P4[4. Clarifying question]
     PLAN --> FACTS[Facts rendered]
     FREE --> FACTS
+    INTERP -->|ambiguous or missing value| P4
+    INTERP --> SCOPED[Scoped plan, or ReAct loop]
+    RESUME --> SCOPED
+    SCOPED --> GATE{Read within budget?}
+    GATE -->|no| P12[12. Approval request]
+    GATE -->|yes| FACTS
     P8 --> SNAP
     FACTS --> DRAFT{Model draft verified?}
     DRAFT -->|yes, maybe after repair| P1[1. Verified answer]
     DRAFT -->|no, or model down| P3[3. Template answer]
 ```
 
-The chat session exists only in `depgraph chat`, so paths 7 to 10 apply there. The other entry points start at the snapshot check.
+The chat session exists only in `depgraph chat`, so paths 7 to 10 and 13 apply there. The other entry points start at the snapshot check. The diagram shows the routed agent and the scoped agents. `v1`, `v2`, and `v3` replace the intent step as described in [agent versions](#agent-versions-do-the-planner-and-query-rewriting-help).
 
 | # | Path | When | What happens | Model calls | Mode |
 |---|---|---|---|---|---|
@@ -328,6 +389,8 @@ The chat session exists only in `depgraph chat`, so paths 7 to 10 apply there. T
 | 9 | Rewritten question | "What about marked?" or "trace it" | The session rewrites the line into a full question, shows the rewrite, then runs path 1 | As path 1 | As path 1 |
 | 10 | Session asks | A reference the session cannot resolve, such as "it" with two possible subjects | The session asks which is meant. The agent does not run. | None | None |
 | 11 | No data | Nothing has been ingested | Stops with the ingest command to run | None | `error` |
+| 12 | Approval request | `plan_execute` or `react`, and a read is over `SCAN_BUDGET_ROWS` or `SCAN_MAX_CALLS` | The agent says how many rows and calls the read needs, and asks to approve it or narrow the question. In chat, `yes` or `/approve` resumes it with the same interpretation. `ask --approve` skips the stop. | The interpreter, plus ReAct rounds before the stop | `approval_required` |
+| 13 | Declined | `no` or `/decline` after path 12 | Says that nothing was read, and suggests a narrower question | None | `declined` |
 
 ### Intent routing
 
@@ -376,6 +439,8 @@ you> What about marked?
 | `/help` | Show help |
 | `/history` | List this session's questions |
 | `/trace` | Turn tool call details on or off |
+| `/approve` | Run the large read that `plan_execute` or `react` asked about. `yes`, `approve`, and `go ahead` also work. |
+| `/decline` | Skip that read. `no` also works. |
 | `/new` | Start over and forget this session |
 | `/exit` or `/quit` | Leave. Ctrl+D also works. |
 
@@ -464,6 +529,7 @@ uv run python scripts/run_evals.py --provider ollama --runs 3
 |---|---|---|
 | `--provider` | `gemini` | `gemini` or `ollama` |
 | `--model` | `gemini-3.5-flash`, or `qwen3:8b` with Ollama | Model to test |
+| `--agent` | `routed` | Versions to evaluate, such as `--agent plan_execute react`. With more than one, each gets its own folder and a comparison is written. |
 | `--runs` | `3` | Number of independent runs. Runs are sequential. |
 | `--workers` | `5` | Scenarios run at once within each run, on threads. `1` runs them one at a time. |
 | `--judge-model` | The tested Gemini model, or `gemini-3.5-flash` with Ollama | Gemini model used by the judge |
@@ -471,6 +537,7 @@ uv run python scripts/run_evals.py --provider ollama --runs 3
 | `--base-seed` | `42` | Seed of the first run, increased by one for each later run |
 | `--url` | `http://127.0.0.1:11435` | Ollama address |
 | `--output` | `runs/evals` | Parent folder for reports |
+| `--report-only FOLDER` | None | Rebuild a finished benchmark's reports from its saved results, and run nothing |
 
 Each benchmark writes to `runs/evals/<time>-<model>/`:
 
@@ -501,7 +568,7 @@ The judge's opinion does not affect pass or fail, and the agent's token and timi
 
 ### Conversation scenarios
 
-`eval/golden/scenarios/conversation.json` holds eight multi-turn conversations, tracked in [issue #11](https://github.com/Aditya-Dawadikar/aira-assessment/issues/11). Each one runs through the chat shell's own code, as a user would type it, so the session resolves references and clarifications by rules before the agent sees each question.
+`eval/golden/scenarios/conversation.json` holds eight multi-turn conversations, tracked in [issue #11](https://github.com/Aditya-Dawadikar/aira-assessment/issues/11), with `CONV-007` and `CONV-008` added for the scoped agents in [#12](https://github.com/Aditya-Dawadikar/aira-assessment/issues/12) and [#13](https://github.com/Aditya-Dawadikar/aira-assessment/issues/13). Each one runs through the chat shell's own code, as a user would type it, so the session resolves references and clarifications by rules before the agent sees each question.
 
 | ID | Kind | Conversation | What it checks |
 |---|---|---|---|
@@ -511,7 +578,6 @@ The judge's opinion does not affect pass or fail, and the agent's token and timi
 | `CONV-004` | Failure mode | Two packages named, then "How does it get in?" | The session asks which package is meant, and never guesses |
 | `CONV-005` | Failure mode | A what-if, "in that scenario", then a plain findings question | The simulation does not leak into later turns |
 | `CONV-006` | Stress | 15 turns: small talk, a clarification answered by position, "what about" swaps, a pronoun, two what-ifs, "in that scenario", an advisory, a credential request, an ambiguous "it", `/new`, an unknown "it", then a findings question | Each turn behaves as it would alone, and after all of it the last answer still reports the real graph |
-
 | `CONV-007` | Happy path | How a nested underscore copy gets in, then "What else does its parent depend on?" | "its parent" resolves to `node_modules/retire`, a package only the first turn's results named |
 | `CONV-008` | Happy path | Affected lodash copies, then "Which of those have a production dependency route?" | The follow-up stays scoped to lodash: the answer must not mention marked or underscore |
 
@@ -588,7 +654,14 @@ The comparison adds a **Scope, approval, and termination** table: rows read per 
 
 A scenario passes only if all of its hard assertions hold. A pass does not prove that the explanation text is true, and the expected values were hand-checked by Aditya. Failures are grouped by category, such as `routing_error`, `tool_trace_error`, `answer_error`, and `safety_error`.
 
-Gemini has no full benchmark result yet. `qwen3:8b` passed 27 of 29 scenarios per run, failing `CAP-005` and `CAP-012`, and missed the targets for free-form tool selection and verified answers. See [open items](docs/01-architecture-decisions.md) for those figures, and [golden dataset guidelines](docs/07-golden-dataset-guidelines.md) for the scenario format and targets.
+Measured results on `gemini-3.5-flash` are in the [case studies](case-study/README.md), each with its raw data and a script that recomputes every figure:
+
+| Study | Agents | Answer correct | Model calls per question |
+|---|---|---|---|
+| [01](case-study/01-planner-and-rewriting-ablation/) | `v1`, `v2`, `v3` | About 90% each | 1.1, 4.7, and 5.6 |
+| [02](case-study/02-plan-and-execute-vs-react/) | `plan_execute`, `react` | 94.3% each | 2.0 and 4.4 |
+
+Study 02 recommends `plan_execute` as the default: it is as correct as ReAct at about half the cost, and gives the approval gate an exact estimate. `routed` is still the default until that change is made. Earlier, on 29 scenarios, `qwen3:8b` passed 27 per run and missed the targets for free-form tool selection and verified answers, so it serves as the fallback. See [open items](docs/01-architecture-decisions.md#open-items), and [golden dataset guidelines](docs/07-golden-dataset-guidelines.md) for the scenario format and targets.
 
 ## Unit tests
 

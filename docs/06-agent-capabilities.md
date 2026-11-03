@@ -3,6 +3,8 @@
 This document lists what the agent can answer from the current knowledge graph, and maps each question to the query that should run underneath.
 
 > **Status:** The tools exist in `src/depgraph/tools/investigation.py`, and the queries in `src/depgraph/graph/repository.py`. Those queries add some evidence fields to the ones shown here. The agent is built, and its rule plans cover the assessment scenarios. Other questions go to the LLM planner, so they need a model with tool support. The listed results were measured on the NodeGoat graph on 2026-10-31.
+>
+> **Scoped filters.** C2, C7, C8, and C12 also take optional `packages` and `install_paths` lists, so the `plan_execute` and `react` agents read only the copies a question names. A null list keeps the unfiltered query shown here. Each of the four has a matching `COUNT` query that the approval gate runs first. See [scoped tool filters](03-retrieval-architecture.md) and [plan-and-execute against ReAct](10-plan-execute-vs-react.md).
 
 ## How to read this document
 
@@ -80,19 +82,22 @@ ORDER BY package, install_path;
 
 **Route:** `investigate_findings`
 
-**Parameters:** `package` and `advisory` are optional filters.
+**Parameters:** `package`, `advisory`, `install_path`, `packages`, and `install_paths` are optional filters.
 
 ```json
-{"snapshot": "snap_b9ed49893a9d", "package": null, "advisory": null}
+{"snapshot": "snap_b9ed49893a9d", "package": null, "advisory": null, "packages": ["lodash"], "install_paths": null}
 ```
 
-**Query:**
+**Query:** simplified. The repository also returns each finding's source document and matched range.
 
 ```cypher
 MATCH (i:Instance {snapshot_id: $snapshot})-[:HAS_FINDING]->(f:Finding {status: 'active'})
 MATCH (f)-[:OF_ADVISORY]->(a:Advisory)
 WHERE ($package IS NULL OR i.name = $package)
-  AND ($advisory IS NULL OR a.id = $advisory)
+  AND ($packages IS NULL OR i.name IN $packages)
+  AND ($advisory IS NULL OR a.id = $advisory OR $advisory IN a.aliases)
+  AND ($install_path IS NULL OR i.install_path = $install_path)
+  AND ($install_paths IS NULL OR i.install_path IN $install_paths)
 RETURN i.name AS package, i.version AS version, i.install_path AS install_path,
        i.dev AS dev_only, a.id AS advisory, a.aliases AS aliases,
        a.severity_label AS severity, f.rule_text AS matched_rule

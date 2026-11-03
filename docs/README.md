@@ -2,7 +2,7 @@
 
 This folder describes the knowledge graph and the agent that investigates it.
 
-> **Status: partly implemented.** Ingestion, version matching, the graph service, the query repository, the read-only tools with the override simulation, the LangGraph agent, and the evaluator exist in `src/depgraph`. The fixed inputs load into Neo4j with `depgraph ingest all`. Run the agent with `depgraph ask q1`, talk to it with `depgraph chat`, and run the golden scenarios with `depgraph eval`. Delete commands and persistent session memory are still design. Graph and data figures were measured on the fixed assessment inputs.
+> **Status: partly implemented.** Ingestion, version matching, the graph service, the query repository, the read-only tools with the override simulation, the LangGraph agent, and the evaluator exist in `src/depgraph`. The fixed inputs load into Neo4j with `depgraph ingest all`. Run the agent with `depgraph ask q1`, talk to it with `depgraph chat`, and run the golden scenarios with `depgraph eval`. Six agent versions share one LangGraph graph: the default `routed` agent, the `v1` to `v3` ablations, and the scoped `plan_execute` and `react` agents with the approval gate. Measured results are in the [case studies](../case-study/README.md). Delete commands and persistent session memory are still design. Graph and data figures were measured on the fixed assessment inputs.
 >
 > Two ingestion rules are currently stricter than the retrieval document: an advisory with a `limit` event or an explicit `versions` list is rejected rather than evaluated.
 
@@ -36,7 +36,8 @@ flowchart LR
     end
     DB[(Neo4j)]
     subgraph Agent["LangGraph agent"]
-        P[Route and plan]
+        P[Route or interpret,<br/>then plan]
+        G{Approval gate:<br/>COUNT first}
         C[Compose explanation]
         V[Verify answer]
     end
@@ -48,14 +49,20 @@ flowchart LR
     I --> DB
     I --> M
     M --> DB
+    P -->|tool calls| G
+    G -->|within budget| T
+    G -.->|over budget: ask| U
     DB --> T
     T --> P
+    P <--> LLM
     P --> C
     C <--> LLM
     C --> V
     V --> U
     U --> P
 ```
+
+The approval gate applies to `plan_execute` and `react`. The other versions call the tools directly.
 
 Three rules hold across the whole design:
 

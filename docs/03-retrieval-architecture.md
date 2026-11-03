@@ -31,31 +31,32 @@ flowchart TD
     F --> R3
 ```
 
-### Proposed module layout
+### Module layout
+
+The modules as built. The original proposal split resolution, version parsing, the override, and evidence into modules of their own; they were folded into the modules below.
 
 ```text
 src/depgraph/
     config.py                 Settings from environment
     cli.py                    Command entry points
-    models.py                 Typed domain objects
+    evaluation.py             Golden scenario runner
+    judge.py                  LLM judge for live evaluations
     ingest/
         loader.py             Read, hash, parse, validate
-        lockfile.py           Parse packages into instances
-        resolver.py           Nearest-ancestor resolution
+        lockfile.py           Parse packages into instances, with nearest-ancestor resolution
         advisories.py         Parse OSV records
         pipeline.py           Orchestrate one ingest
     matching/
-        versions.py           Version parsing and comparison
-        osv.py                Evaluate OSV ranges
+        osv.py                Evaluate OSV ranges with nodesemver
     graph/
         schema.py             Constraints and indexes
+        service.py            Connections, read and write transactions, generic CRUD
         writer.py             Transactional writes
-        repository.py         All read Cypher
+        repository.py         All read Cypher, including the COUNT queries for the approval gate
+        saved_queries.py      Exploration and validation queries
     tools/
-        schemas.py            Tool input and output models
-        investigate.py        Findings, paths, exposure
-        override.py           Hypothetical simulation
-        evidence.py           Evidence creation and resolution
+        schemas.py            Tool input and output models, and evidence
+        investigation.py      Every read-only tool, including simulate_override and count_rows
     agent/                    See the generation document
 ```
 

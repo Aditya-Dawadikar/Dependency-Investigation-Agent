@@ -217,6 +217,8 @@ v1's `shown_but_missing` rows are `CORE-001` and `OVER-013`, where the total `51
 4. Should a plan with no tool calls be treated as a refusal, and answered as `unsupported`, rather than as `error`?
 5. What is the cheapest stopping rule that keeps correctness? For example, 2 rounds with a "done" check.
 
+**Follow-up:** [Case study 02](../02-plan-and-execute-vs-react/) tests questions 1, 2, 3, and 5 in the `react` agent. Its digest shows versions and advisory IDs, the runner blocks a repeated call and says so, the interpreter lists the facts each part of the question needs, and a checklist with a `finish` tool ends the loop. It stopped by its own rules in all 102 loops, with no repeated call and 2.5 rounds on average. `INTENT-011` passed in every `react` run, and in 2 of 3 `plan_execute` runs. Question 4 is still open.
+
 ## Measurement notes and caveats
 
 - **The judge graded its own model.** The judge and the agent are both `gemini-3.5-flash`. Treat judge figures as relative between versions, not absolute.
