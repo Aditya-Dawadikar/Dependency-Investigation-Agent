@@ -10,7 +10,7 @@ Generation turns tool results into an answer. It uses a LangGraph state machine 
 > - A plan can ask a clarifying question, which ends the run with `answer_mode` set to `clarify`.
 > - The [golden catalog](07-golden-dataset-guidelines.md#5-scenario-catalog) sets the rule plans, not the routing table below.
 > - The verifier adds the checks in [limits found in live runs](#limits-found-in-live-runs).
-> - With a model and `INTENT_ROUTER=llm`, the model classifies the intent after the rule guards, and the rules below are the fallback. See [intent routing](../README.md#intent-routing).
+> - With a model and `INTENT_ROUTER=llm`, the model classifies the intent after the rule guards, and the rules below are the fallback. See [intent routing](../About.md#intent-routing).
 > - One graph serves six versions, chosen by `AGENT_VARIANT`. `routed` is the design below. `v1`, `v2`, and `v3` are ablations from [case study 01](../case-study/01-planner-and-rewriting-ablation/). `plan_execute` and `react` replace routing with a scoped interpreter and stop at an approval gate before an over-budget read. They are described in [plan-and-execute against ReAct](10-plan-execute-vs-react.md).
 
 ## Design goals

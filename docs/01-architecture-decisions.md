@@ -174,7 +174,7 @@ Planning upfront is as correct at about half the cost, and lets the gate quote t
 1. **LLM model. Resolved.** The machine has an RTX 4060 with 8 GB of VRAM, 32 GB of RAM, and 24 logical CPUs. Qwen3 8B and Qwen2.5 7B were the local candidates, measured against [these criteria](04-generation-architecture.md#model-selection-benchmark). `gemini-3.5-flash` is the primary model, and `qwen3:8b` the fallback.
 2. **Local model results.** `qwen3:8b` runs in the `llm` Compose profile on port 11435, entirely on GPU at 6.19 GB. `scripts/run_evals.py` measured it on 2026-10-31. It missed the targets for free-form tool selection (66.7%) and verified answers (76.2%), so it serves as the fallback. Those three runs were identical, because a seed has no effect at temperature 0, so they show repeatability and not variance. Gemini has since been benchmarked on every agent version, in the [case studies](../case-study/README.md).
 3. **Default agent.** Case study 02 recommends `plan_execute` as the default. First fix the interpreter's scope rules, which fail `CORE-003` and `CONV-005` in both scoped agents, then rerun `routed` on the new scenarios to compare.
-4. **Reviewer setup.** Docker and a model download add steps. The README must list them, along with no-LLM mode.
+4. **Reviewer setup.** Docker and a model download add steps. [About.md](../About.md) lists them, along with no-LLM mode.
 5. **Neo4j licensing.** Search results for the Community licence were only third-party. Confirm it on Neo4j's licensing page before relying on it.
 6. **Issue tracker.** The GitHub issues still describe the earlier in-memory Node design and need updating.
 
