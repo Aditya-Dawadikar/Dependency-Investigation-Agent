@@ -19,7 +19,7 @@ Run this from the repository root:
 uv run python scripts/setup_project.py
 ```
 
-On a machine without a GPU, skip the fallback:
+On a machine without an NVIDIA GPU, skip Ollama:
 
 ```sh
 uv run python scripts/setup_project.py --no-llm
@@ -27,12 +27,11 @@ uv run python scripts/setup_project.py --no-llm
 
 The script is safe to repeat. It does the following:
 
-1. Creates `.env` with a generated Neo4j password, and keeps an existing `.env` unchanged.
-2. Installs the dependencies.
-3. Starts Neo4j, loads the fixed inputs, and checks the graph.
-4. Starts Ollama and downloads `qwen3:8b`, unless you pass `--no-llm`.
-
-Then set `GEMINI_API_KEY` in `.env`.
+1. Creates `.env` with a generated Neo4j password. An existing password is kept.
+2. Sets the model. By default, `qwen3:8b` on Ollama is the only model, even if a Gemini key is set, and the evaluation judge uses it too. With `--gemini`, Gemini answers and Ollama is the fallback; this needs `GEMINI_API_KEY` in `.env`. With `--no-llm`, the agent runs rule-based (`LLM_PROVIDER=none`).
+3. Installs the dependencies.
+4. Starts Neo4j, loads the fixed inputs, and checks the graph.
+5. Unless you pass `--no-llm`, starts Ollama and downloads `qwen3:8b`.
 
 ## Models
 
@@ -532,7 +531,7 @@ uv run python scripts/run_evals.py --provider ollama --runs 3
 | `--agent` | `routed` | Versions to evaluate, such as `--agent plan_execute react`. With more than one, each gets its own folder and a comparison is written. |
 | `--runs` | `3` | Number of independent runs. Runs are sequential. |
 | `--workers` | `5` | Scenarios run at once within each run, on threads. `1` runs them one at a time. |
-| `--judge-model` | The tested Gemini model, or `gemini-3.5-flash` with Ollama | Gemini model used by the judge |
+| `--judge-model` | The tested Gemini model, or `gemini-3.5-flash` with Ollama. Without a Gemini key, the Ollama model. | Model used by the judge |
 | `--only` | all | Run one scenario ID. Can repeat. |
 | `--base-seed` | `42` | Seed of the first run, increased by one for each later run |
 | `--url` | `http://127.0.0.1:11435` | Ollama address |
@@ -554,7 +553,7 @@ The script exits with status 1 if any scenario fails. The report's **Fallback mo
 
 ### LLM judge
 
-Rules can check that a sentence is well formed and cited, but not that it is true. The judge is part of every live evaluation, and runs immediately after the agent answers. It is a Gemini model, even when the benchmark tests Ollama, so `GEMINI_API_KEY` is required and a run without it stops before its first scenario. It reads each sentence of a model-written answer against the evidence the agent held, and compares the final answer with the scenario's expected facts, required statements, and forbidden claims.
+Rules can check that a sentence is well formed and cited, but not that it is true. The judge is part of every live evaluation, and runs immediately after the agent answers. With `GEMINI_API_KEY` set, it is a Gemini model, even when the benchmark tests Ollama. Without a key, or when the agent itself runs on Ollama, it is the local Ollama model, so a run needs no credentials, but the model then marks its own work. `scripts/run_evals.py --provider ollama` still uses a Gemini judge when a key is set. It reads each sentence of a model-written answer against the evidence the agent held, and compares the final answer with the scenario's expected facts, required statements, and forbidden claims.
 
 ```sh
 uv run python scripts/run_evals.py --runs 1 --judge-model gemini-3.1-flash-lite

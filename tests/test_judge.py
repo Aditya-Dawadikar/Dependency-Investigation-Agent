@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,7 @@ from depgraph.judge import (
     build_judge,
     build_judge_context,
     describe_judgement,
+    judge_choice,
     judge_answer,
     render_judge_section,
     summarize_judgements,
@@ -142,11 +144,12 @@ def test_summary_with_nothing_judged_has_no_rate():
     assert "n/a" in "\n".join(render_judge_section(summary, "judge-model"))
 
 
-def test_the_judge_is_gemini_even_when_ollama_is_tested():
+def test_a_named_gemini_judge_scores_an_ollama_benchmark():
     settings = Settings(
         "bolt://unused", "neo4j", "unused", llm_provider="ollama", llm_model="qwen3:8b", gemini_api_key="key",
     )
-    assert [name for name, _ in build_judge(settings)._models] == [DEFAULT_GEMINI_MODEL]
+    judge = build_judge(settings, DEFAULT_GEMINI_MODEL)
+    assert [name for name, _ in judge._models] == [DEFAULT_GEMINI_MODEL]
 
 
 def test_the_judge_never_uses_the_fallback():
@@ -228,12 +231,17 @@ def test_deterministic_evals_never_build_the_judge(tools, tmp_path, monkeypatch)
     assert json.loads(output.read_text(encoding="utf-8"))["judge"] is None
 
 
-def test_a_live_eval_without_a_gemini_key_stops_before_any_scenario(tools, tmp_path):
+def test_the_judge_follows_the_agent_model():
     settings = Settings("bolt://unused", "neo4j", "unused", llm_provider="ollama", llm_model="local")
-    output = tmp_path / "latest.json"
-    with pytest.raises(ConfigurationError, match="GEMINI_API_KEY"):
-        evaluation.evaluate(tools, settings, ["live"], output)
-    assert not output.exists()
+    assert judge_choice(settings) == ("ollama", "local")
+    # An Ollama setup never calls Gemini, even with a key in .env.
+    keyed = replace(settings, gemini_api_key="key")
+    assert judge_choice(keyed) == ("ollama", "local")
+    # A Gemini judge model cannot run without a key, so the local model judges instead.
+    assert judge_choice(settings, "gemini-3.5-flash") == ("ollama", "local")
+    # Named explicitly with a key, as the Ollama benchmark does, Gemini judges.
+    assert judge_choice(keyed, "gemini-3.5-flash") == ("gemini", "gemini-3.5-flash")
+    assert judge_choice(replace(keyed, llm_provider="gemini", llm_model="gemini-x")) == ("gemini", "gemini-x")
 
 
 def test_a_progress_line_describes_each_outcome():

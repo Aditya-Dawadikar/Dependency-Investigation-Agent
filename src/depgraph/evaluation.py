@@ -16,11 +16,13 @@ from langchain_core.messages import AIMessage
 
 from depgraph.agent.chat import Chat
 from depgraph.agent.graph import Agent
-from depgraph.agent.llm import DEFAULT_GEMINI_MODEL, build_llm
+from depgraph.agent.llm import build_llm
 from depgraph.agent.render import GAPS
 from depgraph.agent.verify import is_negated
 from depgraph.config import Settings
-from depgraph.judge import build_judge, describe_judgement, judge_answer, render_judge_section, summarize_judgements
+from depgraph.judge import (
+    build_judge, describe_judgement, judge_answer, judge_name, render_judge_section, summarize_judgements,
+)
 from depgraph.tools.investigation import InvestigationTools
 from depgraph.tools.schemas import ToolError, ToolResult
 
@@ -568,13 +570,10 @@ def evaluate(
     """Run scenarios in the chosen modes and report by category.
 
     Each live answer goes to the LLM judge as soon as the agent produces it. No other mode
-    calls the judge.
+    calls the judge. The judge uses the same provider as the agent: Gemini or Ollama.
 
     Returns:
         The number of failed scenario runs.
-
-    Raises:
-        ConfigurationError: If live scenarios would run and the judge has no Gemini key.
     """
     settings = replace(settings, max_repair_attempts=1)
     snapshots = tools.list_snapshots().data
@@ -644,8 +643,7 @@ def evaluate(
         print("Failures by category:", dict(categories))
     judged = summarize_judgements(rows) if judge else None
     if judged:
-        name = judge_model or (settings.llm_provider == "gemini" and settings.llm_model) or DEFAULT_GEMINI_MODEL
-        print("\n".join(render_judge_section(judged, name)))
+        print("\n".join(render_judge_section(judged, judge_name(settings, judge_model))))
     output.parent.mkdir(parents=True, exist_ok=True)
     report = {"fingerprint": fingerprint, "results": rows, "judge": judged}
     output.write_text(json.dumps(report, indent=2), encoding="utf-8")

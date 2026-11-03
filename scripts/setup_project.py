@@ -1,11 +1,16 @@
-"""Set up the project so that the only step left is running the evaluations.
+"""Set up the project so that the only step left is asking questions or running the evaluations.
 
 Safe to repeat. An existing .env password is kept, because Neo4j stores the password it
 first started with.
 
+By default the agent uses only qwen3:8b on a local Ollama, even if a Gemini key is present.
+Gemini is used only with --gemini.
+
 Usage:
-    uv run python scripts/setup_project.py              Set up everything, including the model
-    uv run python scripts/setup_project.py --no-llm     Skip the Ollama fallback, for machines without a GPU
+    uv run python scripts/setup_project.py           Neo4j, the graph, the dependencies, and Ollama
+    uv run python scripts/setup_project.py --gemini  Gemini as the model, with Ollama as the fallback.
+                                                     Needs GEMINI_API_KEY in .env.
+    uv run python scripts/setup_project.py --no-llm  Skip Ollama, for machines without an NVIDIA GPU
 
 Uses only the standard library, so it also runs before the dependencies are installed.
 """
@@ -23,6 +28,7 @@ ENV_FILE = ROOT / ".env"
 ENV_EXAMPLE = ROOT / ".env.example"
 PLACEHOLDER = "change-me-to-at-least-8-characters"
 DEFAULT_MODEL = "qwen3:8b"
+GEMINI_MODEL = "gemini-3.5-flash"
 OLLAMA_WAIT_SECONDS = 60
 
 
@@ -46,20 +52,51 @@ def _check_tools() -> None:
         raise SystemExit("Docker is not running. Start it and try again.")
 
 
-def _prepare_env() -> None:
-    """Create .env if needed, and replace the placeholder password with a random one."""
-    if ENV_FILE.exists():
-        text = ENV_FILE.read_text(encoding="utf-8")
+def _get(text: str, key: str) -> str:
+    match = re.search(rf"^{key}=(.*)$", text, re.MULTILINE)
+    return match.group(1).strip() if match else ""
+
+
+def _set(text: str, key: str, value: str) -> str:
+    if re.search(rf"^{key}=", text, re.MULTILINE):
+        return re.sub(rf"^{key}=.*$", f"{key}={value}", text, flags=re.MULTILINE)
+    return f"{text.rstrip()}\n{key}={value}\n"
+
+
+def _prepare_env(provider: str, model: str) -> str:
+    """Create .env if needed, then set the model.
+
+    provider is "ollama" (the default), "gemini" (Ollama as the fallback), or "none".
+
+    Returns:
+        A description of the model the agent will use.
+    """
+    created = not ENV_FILE.exists()
+    text = ENV_EXAMPLE.read_text(encoding="utf-8") if created else ENV_FILE.read_text(encoding="utf-8")
+    if PLACEHOLDER in text:
+        text = text.replace(PLACEHOLDER, secrets.token_urlsafe(18))
+        print("Generated a Neo4j password.")
+    if provider == "gemini":
+        if not _get(text, "GEMINI_API_KEY"):
+            raise SystemExit("--gemini needs GEMINI_API_KEY in .env. Set it and run this setup again.")
+        text = _set(text, "LLM_PROVIDER", "gemini")
+        text = _set(text, "LLM_MODEL", GEMINI_MODEL)
+        text = _set(text, "OLLAMA_MODEL", model)
+        chosen = f"Gemini ({GEMINI_MODEL}), with {model} on Ollama as the fallback"
+    elif provider == "ollama":
+        text = _set(text, "LLM_PROVIDER", "ollama")
+        text = _set(text, "LLM_MODEL", model)
+        text = _set(text, "OLLAMA_MODEL", "")
+        chosen = f"{model} on Ollama, running locally"
     else:
-        text = ENV_EXAMPLE.read_text(encoding="utf-8")
-    if PLACEHOLDER in text or not ENV_FILE.exists():
-        ENV_FILE.write_text(text.replace(PLACEHOLDER, secrets.token_urlsafe(18)), encoding="utf-8")
-        print("Wrote .env with a generated Neo4j password.")
-    else:
-        print("Kept the existing .env.")
-    match = re.search(r"^NEO4J_PASSWORD=(.*)$", ENV_FILE.read_text(encoding="utf-8"), re.MULTILINE)
-    if match is None or len(match.group(1).strip()) < 8:
+        text = _set(text, "LLM_PROVIDER", "none")
+        text = _set(text, "OLLAMA_MODEL", "")
+        chosen = "none, rule-based answers"
+    ENV_FILE.write_text(text, encoding="utf-8")
+    print(f"{'Wrote' if created else 'Updated'} .env. Model: {chosen}.")
+    if len(_get(text, "NEO4J_PASSWORD")) < 8:
         raise SystemExit("NEO4J_PASSWORD in .env must have at least 8 characters.")
+    return chosen
 
 
 def _start_model(model: str) -> None:
@@ -80,15 +117,18 @@ def _start_model(model: str) -> None:
 def main() -> None:
     """Run every setup step in order."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--no-llm", action="store_true", help="Skip Ollama, the fallback model")
-    parser.add_argument("--model", default=DEFAULT_MODEL, help="Fallback model to download")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--gemini", action="store_true", help="Use Gemini, with Ollama as the fallback. Needs GEMINI_API_KEY in .env.")
+    choice.add_argument("--no-llm", action="store_true", help="Skip Ollama, for machines without an NVIDIA GPU")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model to download")
     args = parser.parse_args()
 
     _step("Checking prerequisites")
     _check_tools()
 
     _step("Preparing .env")
-    _prepare_env()
+    provider = "gemini" if args.gemini else "none" if args.no_llm else "ollama"
+    chosen = _prepare_env(provider, args.model)
 
     _step("Installing dependencies")
     _run("uv", "sync")
@@ -106,14 +146,12 @@ def main() -> None:
     _run("uv", "run", "depgraph", "validate")
 
     if not args.no_llm:
-        _step(f"Starting the fallback, Ollama with {args.model}")
+        _step(f"Starting Ollama with {args.model}. The first download is about 5.2 GB.")
         _start_model(args.model)
 
-    print("\nSetup complete. Run the evaluations:\n")
-    print("    uv run depgraph eval")
-    print("    uv run python scripts/run_evals.py --runs 3")
-    if not re.search(r"^GEMINI_API_KEY=[ \t]*\S", ENV_FILE.read_text(encoding="utf-8"), re.MULTILINE):
-        print("\nSet GEMINI_API_KEY in .env first. Gemini is the primary model.")
+    print(f"\nSetup complete. Model: {chosen}.")
+    print("\n    uv run depgraph chat     Ask questions")
+    print("    uv run depgraph eval     Run the evaluations. Slow with a model: read the README first.")
 
 
 if __name__ == "__main__":

@@ -72,11 +72,36 @@ class Judgement(BaseModel):
     concision: int = Field(ge=1, le=5)
 
 
+DEFAULT_OLLAMA_JUDGE = "qwen3:8b"
+
+
+def judge_choice(settings: Settings, model: str | None = None) -> tuple[str, str]:
+    """Pick the judge's provider and model.
+
+    The judge follows the agent: Gemini judges when the agent uses Gemini, and Ollama when it
+    uses Ollama, so an Ollama setup never calls Gemini. A Gemini judge model named explicitly
+    is used only with a key, as in a benchmark of Ollama judged by Gemini.
+    """
+    local = (settings.llm_model if settings.llm_provider == "ollama" else "") or settings.ollama_model or DEFAULT_OLLAMA_JUDGE
+    if model:
+        gemini = settings.llm_provider == "gemini" or model.startswith("gemini")
+        if gemini and settings.gemini_api_key:
+            return "gemini", model
+        return "ollama", local if model.startswith("gemini") else model
+    if settings.llm_provider == "gemini" and settings.gemini_api_key:
+        return "gemini", settings.llm_model or DEFAULT_GEMINI_MODEL
+    return "ollama", local
+
+
+def judge_name(settings: Settings, model: str | None = None) -> str:
+    """The judge's model name, for reports."""
+    return judge_choice(settings, model)[1]
+
+
 def build_judge(settings: Settings, model: str | None = None) -> Any:
-    """Return the Gemini judge. It has no fallback, so one model scores a whole run."""
-    tested = settings.llm_model if settings.llm_provider == "gemini" else ""
-    name = model or tested or DEFAULT_GEMINI_MODEL
-    return build_llm(replace(settings, llm_provider="gemini", llm_model=name, ollama_model=""))
+    """Return the judge, chosen by judge_choice. It has no fallback, so one model scores a whole run."""
+    provider, name = judge_choice(settings, model)
+    return build_llm(replace(settings, llm_provider=provider, llm_model=name, ollama_model=""))
 
 
 def _evidence(state: dict[str, Any]) -> str:

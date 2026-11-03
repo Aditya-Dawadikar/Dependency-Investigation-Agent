@@ -68,6 +68,7 @@ from depgraph.judge import (
     build_judge,
     describe_judgement,
     judge_answer,
+    judge_name,
     render_judge_section,
     summarize_judgements,
 )
@@ -977,7 +978,10 @@ def main() -> None:
     gemini = args.provider == "gemini"
     model = args.model or (DEFAULT_GEMINI_MODEL if gemini else DEFAULT_OLLAMA_MODEL)
     settings = replace(load_settings(), llm_provider=args.provider, llm_model=model, ollama_url=args.url)
-    judge_model = args.judge_model or (model if gemini else DEFAULT_GEMINI_MODEL)
+    # The benchmark of Ollama is judged by Gemini when a key exists, so the judge does not mark its own model.
+    judge_model = judge_name(
+        settings, args.judge_model or (model if gemini else DEFAULT_GEMINI_MODEL if settings.gemini_api_key else None)
+    )
     try:
         build_llm(settings)
         judge = build_judge(settings, judge_model)
